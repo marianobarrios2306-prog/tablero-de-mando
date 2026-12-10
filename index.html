@@ -87,17 +87,26 @@ header{height:86px;flex:none;display:flex;align-items:center;gap:28px;padding:0 
 a.pr:hover,a.pr:focus-visible{background:#E6EEFF;outline:none}
 .pr .im{font:700 16px "Roboto Condensed",Arial;text-align:right;color:#6B7A82}.pr .im.gana{font-size:17px}
 .pr span{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pr b{font:700 17px "Roboto Condensed",Arial;text-align:right}.pr em{font-style:normal;font-size:15px;text-align:right;color:#33414A}
-.pv{flex:1 1 0;min-height:0;display:grid;grid-template-columns:150px minmax(0,1fr) 96px 104px 104px 112px 68px 72px 170px 14px;column-gap:6px;align-items:stretch;border-radius:4px;padding:0 4px;color:inherit;text-decoration:none}
+.pv{flex:1 1 0;min-height:0;display:grid;grid-template-columns:150px 82px 86px 100px 92px 116px 124px minmax(0,1fr) 74px 14px;column-gap:5px;align-items:stretch;border-radius:4px;padding:0 4px;color:inherit;text-decoration:none}
 .pv>*{display:flex;align-items:center;justify-content:flex-end;border-radius:3px;padding:0 8px;min-width:0}
 .pv>span:first-child{justify-content:flex-start;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:2px}
 .pv .n{font:700 18px "Roboto Condensed",Arial;font-variant-numeric:tabular-nums}
-.pv .pb{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:8px;padding:0}.pv .pb .bar{align-self:center}
-.pv .im{font:700 17px "Roboto Condensed",Arial;color:#6B7A82}.pv .im.gana{font-size:19px}
-.pv .df{position:relative;justify-content:center;padding:0}.pv .df i{position:absolute;top:50%;height:12px;margin-top:-6px;border-radius:2px}.pv .df::before{content:"";position:absolute;left:50%;top:15%;bottom:15%;border-left:1px solid #9AA6AD}
-.pv .df b{position:absolute;font:700 15px "Roboto Condensed",Arial;background:rgba(255,255,255,.85);padding:0 4px;border-radius:3px}
-.pv.ph{flex:none;align-items:end}.pv.ph em{font-style:normal;flex-direction:column;align-items:flex-end;justify-content:flex-end;line-height:1.1}.pv.ph b{font-size:15px}.pv.ph small{font-size:12px;color:#6B7A82;white-space:nowrap}
+.pv .ex{position:relative;justify-content:flex-end}.pv .ex i{position:absolute;left:6px;top:50%;height:8px;margin-top:-4px;border-radius:2px;background:#9DB8FF}.pv .ex b{position:relative;font:700 18px "Roboto Condensed",Arial;font-variant-numeric:tabular-nums}
+.pv .db{position:relative;padding:0 30px}.pv .db>div{position:relative;width:100%;height:100%}
+.pv .db .ln{position:absolute;top:50%;height:3px;margin-top:-1.5px;background:#BDCCD4}
+.pv .db .pt{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid #fff}
+.pv .db .lb{position:absolute;top:50%;transform:translateY(-50%);font:700 15px "Roboto Condensed",Arial;white-space:nowrap}
+.pv .db .gl{position:absolute;top:8%;bottom:8%;border-left:1px dashed #DDE3E6}
+.pv .vt{font:700 18px "Roboto Condensed",Arial}
+.pv.pg{flex:none;height:24px}.pv.pg em{font-style:normal;justify-content:center;font:700 13px Roboto,Arial;letter-spacing:.04em;text-transform:uppercase;color:#4A565C;border-bottom:2px solid #BDCCD4;border-radius:0;margin:0 2px}.pv.pg em.gi{color:#004DFF;border-color:#004DFF}
+.pv.ph{flex:none;align-items:end;padding-bottom:2px}.pv.ph em{font-style:normal;white-space:nowrap;flex-direction:column;align-items:flex-end;justify-content:flex-end;line-height:1.1}.pv.ph b{font-size:15px;color:#33414A}.pv.ph small{font-size:12px;color:#6B7A82;white-space:nowrap}
+.pv.ph em.dh{align-items:center}.pv.ph em.dh b{font-size:14px}
 .pv.ph>span:first-child b{font-size:15px;color:#33414A}
-.pv.tot{flex:1.2 1 0;background:#EEF2FF;border:1px solid #C9D6FF}.pv.tot>span:first-child{font-weight:700}
+.pv.tot{flex:1.15 1 0;background:#EEF2FF;box-shadow:inset 0 0 0 1px #C9D6FF}.pv.tot>span:first-child{font-weight:700}
+.lec{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.lec>div{background:#fff;border:2px solid #DDE3E6;border-left:5px solid #004DFF;border-radius:8px;padding:8px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center}
+.lec b{font:700 34px/1 "Roboto Condensed",Arial;color:#004DFF;white-space:nowrap}.lec span{font-size:15px;line-height:1.25;color:#1A1A1A}.lec span small{display:block;font-size:12.5px;color:#6B7A82;margin-top:2px}
+.lec>div.m{border-left-color:#D6408F}.lec>div.m b{color:#D6408F}
 a.pv:hover,a.pv:focus-visible{background:#E6EEFF;outline:none}
 .bar{height:12px;background:#EEF1F3;border-radius:2px}.bar i{display:block;height:12px;border-radius:2px}
 .fd{width:12px;height:12px;border-radius:50%}
@@ -134,10 +143,12 @@ footer>i{flex:none;padding:0 20px;font-style:normal;font-size:14px;color:#9FB4E8
 <div class="scr" id="p2">
 <section class="k"><div class="kh"><h2>Imagen política</h2><span id="imgCorte"></span></div><div class="cand" id="cand"></div>
 <div class="cd mano"><div class="kh" style="border:0;padding:0"><h3 style="margin:0;font:700 20px 'Roboto Condensed',Arial">Imagen negativa en la misma encuesta</h3><span><b style="color:#004DFF">●</b> Kicillof <b style="color:#D6408F">●</b> Milei</span></div><div class="mano" id="mano"></div></div></section>
-<section class="k" style="grid-column:span 2"><div class="kh"><h2>Provincias</h2><span>ordenadas por pobreza · color: posición relativa entre provincias · clic: abre la ficha</span></div>
-<div class="pv ph"><span><b>Provincia</b></span><em style="color:#33414A"><b>Pobreza</b><small>% personas · 1S 26</small></em><em style="color:#33414A"><b>Indigencia</b><small>% · 1S 26</small></em><em style="color:#33414A"><b>Desocupación</b><small>% · 2T 26</small></em><em style="color:#33414A"><b>Morosidad</b><small>% familias · jun 26</small></em><em style="color:#33414A"><b>Empleo privado</b><small>var. i.a. · ago 26</small></em><em style="color:#D6408F"><b>Milei</b><small>imagen +</small></em><em style="color:#004DFF"><b>Kicillof</b><small>imagen +</small></em><em style="color:#33414A"><b>Diferencia</b><small>Kicillof − Milei</small></em><span></span></div>
-<div class="lista" id="provT" style="gap:3px"></div>
-<span id="provPie" style="font-size:13px;color:#4A565C"></span></section>
+<section class="k" style="grid-column:span 2"><div class="kh"><h2>Provincias</h2><span>ordenadas por pobreza · color: posición frente a las demás provincias · clic: abre la ficha</span></div>
+<div class="lec" id="lec"></div>
+<div class="pv pg"><span></span><em style="grid-column:2/5">Condiciones sociales</em><em style="grid-column:5/7">Crédito y empleo</em><em style="grid-column:7/8">Producción</em><em style="grid-column:8/10" class="gi">Imagen positiva</em><span></span></div>
+<div class="pv ph"><span><b>Provincia</b></span><em><b>Pobreza</b><small>% personas · 1S 26</small></em><em><b>Indigencia</b><small>% · 1S 26</small></em><em><b>Desocupación</b><small>% · 2T 26</small></em><em><b>Morosidad</b><small>% familias · jun 26</small></em><em><b>Empleo privado</b><small>var. i.a. · ago 26</small></em><em><b>Exportaciones</b><small>USD M · 2025</small></em><em class="dh"><span><b style="color:#D6408F">● Milei</b>  <b style="color:#004DFF">● Kicillof</b></span><small id="escala"></small></em><em><b>Ventaja</b><small>Kicillof − Milei</small></em><span></span></div>
+<div class="lista" id="provT" style="gap:2px"></div>
+<span id="provPie" style="font-size:13px;color:#4A565C;line-height:1.35"></span></section>
 </div>
 <footer><b>Novedades</b><div id="tkw"><div id="tk"></div></div><i id="pie"></i></footer>
 </div>
@@ -265,26 +276,43 @@ function pintarP2() {
   $('cand').innerHTML = [['Axel Kicillof', im.kicillof, '#004DFF'], ['Javier Milei', im.milei, '#D6408F']].map(([n, x, c]) => `<div class="cd"><b>${n}</b><div class="nums"><div><small>Negativa</small><span class="ng" style="color:${c}">${f1(x.neg)} %</span></div><div><small>Positiva</small><span class="ps">${f1(x.pos)} %</span></div></div><small>Negativa entre ${f1(x.rango_neg[0])} y ${f1(x.rango_neg[1])} % (${x.n} encuestas)</small></div>`).join('');
   const X = (v) => Math.max(0, Math.min(100, (v - 45) / 20 * 100));
   $('mano').innerHTML = `<div class="mr" style="flex:none"><span></span><span style="display:flex;justify-content:space-between;font-size:13px;color:#4A565C"><span>45 %</span><span>55 %</span><span>65 %</span></span><b style="font:400 13px Roboto;color:#4A565C">brecha</b></div>` + im.mano.map((r) => `<div class="mr"><span>${esc(r.c)}</span><div class="trk"><i style="top:6px;height:3px;left:${X(Math.min(r.k, r.m))}%;width:${Math.abs(X(r.m) - X(r.k))}%;background:#BDCCD4"></i><i style="top:0;width:14px;height:14px;border-radius:50%;margin-left:-7px;left:${X(r.k)}%;background:#004DFF"></i><i style="top:0;width:14px;height:14px;border-radius:50%;margin-left:-7px;left:${X(r.m)}%;background:#D6408F"></i></div><b>${sgn(r.m - r.k, 1)}</b></div>`).join('');
-  const ps = seg.provincias.slice().sort((a, b) => b.pob - a.pob), ip = seg.img_prov || {}, ep = seg.emp_prov || {};
-  const col = (k) => ps.map(k).filter((v) => v != null), rng = (arr) => [Math.min(...arr), Math.max(...arr)];
-  const R = { pob: rng(col((p) => p.pob)), indg: rng(col((p) => p.indg)), des: rng(col((p) => p.des)), mor: rng(col((p) => p.mor)) };
-  const eMax = Math.max(...col((p) => p.emp && Math.abs(p.emp.sipa_ia)));
-  const dif = (p) => p.img && p.img.kicillof_pos != null && p.img.milei_pos != null ? p.img.kicillof_pos - p.img.milei_pos : null, dMax = Math.max(...col((p) => dif(p) != null ? Math.abs(dif(p)) : null));
-  const malo = (v, k) => { if (v == null) return ''; const [a, b] = R[k], t = (v - a) / ((b - a) || 1); return `background:rgba(224,85,157,${(0.06 + 0.5 * t).toFixed(2)})`; };
-  const emp = (v) => v == null ? '' : `background:${v < 0 ? `rgba(224,85,157,${(0.08 + 0.5 * Math.abs(v) / eMax).toFixed(2)})` : `rgba(72,195,235,${(0.15 + 0.5 * v / eMax).toFixed(2)})`}`;
-  const fila = (p, tot) => { const pba = p.p === 'Buenos Aires', c = tot ? '#004DFF' : pba ? '#1A1A1A' : p.pob >= 32.3 ? '#E0559D' : '#5C8BFF';
-    const im = p.img || {}, mv = im.milei_pos, kv = im.kicillof_pos, d = dif(p), e = p.emp ? p.emp.sipa_ia : null;
-    const cel = (v, g, cl) => `<span class="im${g ? ' gana' : ''}" style="${g ? 'color:' + cl : ''}">${v == null ? '—' : f1(v)}</span>`;
-    const dfc = d == null ? '<span class="df"></span>' : `<span class="df"><i style="${d >= 0 ? 'left:50%' : 'right:50%'};width:${Math.abs(d) / dMax * 48}%;background:${d >= 0 ? '#004DFF' : '#D6408F'}"></i><b style="${d >= 0 ? 'right:53%' : 'left:53%'};color:${d >= 0 ? '#004DFF' : '#D6408F'}">${sgn(d, 1)}</b></span>`;
+  const ps = seg.provincias.slice().sort((a, b) => b.pob - a.pob), ip = seg.img_prov || {}, ep = seg.emp_prov || {}, xp = seg.expo_prov || {};
+  const vals = (k) => ps.map(k).filter((v) => v != null && !isNaN(v)), rng = (arr) => [Math.min(...arr), Math.max(...arr)];
+  const R = { indg: rng(vals((p) => p.indg)), des: rng(vals((p) => p.des)), mor: rng(vals((p) => p.mor)), pob: rng(vals((p) => p.pob)) };
+  const eMax = Math.max(...vals((p) => p.emp && Math.abs(p.emp.sipa_ia))), xMax = Math.max(...vals((p) => p.expo && p.expo.expo));
+  const mpos = (p) => p.img && p.img.milei_pos, kpos = (p) => p.img && p.img.kicillof_pos, vent = (p) => mpos(p) != null && kpos(p) != null ? kpos(p) - mpos(p) : null;
+  const allImg = vals(mpos).concat(vals(kpos)), lo = Math.floor(Math.min(...allImg) / 10) * 10, hi = Math.ceil(Math.max(...allImg) / 10) * 10, XI = (v) => (v - lo) / (hi - lo) * 100;
+  $('escala').textContent = `escala ${lo} a ${hi} %`;
+  const malo = (v, k) => { if (v == null) return ''; const [a, b] = R[k], t = (v - a) / ((b - a) || 1); return `background:rgba(224,85,157,${(0.05 + 0.5 * t).toFixed(2)})`; };
+  const emp = (v) => v == null ? '' : `background:${v < 0 ? `rgba(224,85,157,${(0.07 + 0.5 * Math.abs(v) / eMax).toFixed(2)})` : `rgba(72,195,235,${(0.15 + 0.5 * v / eMax).toFixed(2)})`}`;
+  const db = (m, k) => { if (m == null || k == null) return '<span class="db"></span>'; const a = Math.min(m, k), b = Math.max(m, k), ca = m < k ? '#D6408F' : '#004DFF', cb = m < k ? '#004DFF' : '#D6408F';
+    const gl = [lo + 10, lo + 20, lo + 30, lo + 40].filter((g) => g < hi).map((g) => `<i class="gl" style="left:${XI(g)}%"></i>`).join('');
+    return `<span class="db"><div>${gl}<i class="ln" style="left:${XI(a)}%;width:${XI(b) - XI(a)}%"></i><i class="pt" style="left:${XI(m)}%;background:#D6408F"></i><i class="pt" style="left:${XI(k)}%;background:#004DFF"></i>`
+      + `<span class="lb" style="right:calc(${100 - XI(a)}% + 11px);color:${ca}">${f1(a)}</span><span class="lb" style="left:calc(${XI(b)}% + 11px);color:${cb}">${f1(b)}</span></div></span>`; };
+  const fila = (p, tot) => { const pba = p.p === 'Buenos Aires', e = p.emp ? p.emp.sipa_ia : null, x = p.expo ? p.expo.expo : null, v = vent(p);
     const tag = p.url ? 'a' : 'div', href = p.url ? ` href="${esc(p.url)}" target="_blank" rel="noopener" title="Abrir la ficha de ${esc(p.p)}"` : '';
     return `<${tag} class="pv${tot ? ' tot' : ''}"${href} style="${pba ? 'background:#FDF3C4' : ''}"><span style="font-weight:${pba || tot ? 700 : 400}">${esc(p.p === 'Ciudad de Buenos Aires' ? 'CABA' : p.p)}</span>`
-      + `<span class="pb"><div class="bar"><i style="width:${p.pob / 50 * 100}%;background:${c}"></i></div><span class="n" style="justify-content:flex-end;display:flex">${f1(p.pob)}</span></span>`
-      + `<span class="n" style="${tot ? '' : malo(p.indg, 'indg')}">${f1(p.indg)}</span><span class="n" style="${tot ? '' : malo(p.des, 'des')}">${f1(p.des)}</span><span class="n" style="${tot ? '' : malo(p.mor, 'mor')}">${p.mor == null ? '—' : f1(p.mor)}</span>`
-      + `<span class="n" style="${tot ? '' : emp(e)}">${e == null ? '—' : sgn(e, 1) + ' %'}</span>${cel(mv, mv != null && kv != null && mv > kv, '#D6408F')}${cel(kv, mv != null && kv != null && kv > mv, '#004DFF')}${dfc}`
+      + `<span class="n" style="${tot ? '' : malo(p.pob, 'pob')}">${f1(p.pob)}</span><span class="n" style="${tot ? '' : malo(p.indg, 'indg')}">${f1(p.indg)}</span><span class="n" style="${tot ? '' : malo(p.des, 'des')}">${f1(p.des)}</span><span class="n" style="${tot ? '' : malo(p.mor, 'mor')}">${p.mor == null ? '—' : f1(p.mor)}</span>`
+      + `<span class="n" style="${tot ? '' : emp(e)}">${e == null ? '—' : sgn(e, 1) + ' %'}</span>`
+      + `<span class="ex">${x == null || tot ? '' : `<i style="width:${Math.max(2, Math.sqrt(x / xMax) * 46)}px"></i>`}<b>${x == null ? '—' : nf(x)}</b></span>`
+      + db(mpos(p), kpos(p)) + `<span class="vt" style="color:${v == null ? '#6B7A82' : v >= 0 ? '#004DFF' : '#D6408F'}">${v == null ? '—' : sgn(v, 1)}</span>`
       + `<span class="fd" style="align-self:center;padding:0;background:${p.ficha ? '#004DFF' : p.url ? '#BDCCD4' : 'transparent'}"></span></${tag}>`; };
-  const tot = { p: 'Total país', pob: 32.3, indg: 7.5, des: 7.9, mor: null, emp: { sipa_ia: -2.1 }, img: { milei_pos: im.milei.pos, kicillof_pos: im.kicillof.pos } };
+  const tot = { p: 'Total país', pob: 32.3, indg: 7.5, des: 7.9, mor: null, emp: { sipa_ia: -2.1 }, expo: { expo: xp.total || null }, img: { milei_pos: im.milei.pos, kicillof_pos: im.kicillof.pos } };
   $('provT').innerHTML = fila(tot, true) + ps.map((p) => fila(p)).join('');
-  $('provPie').innerHTML = `Pobreza, indigencia y desocupación: INDEC, EPH (aglomerado principal de cada provincia) · Morosidad de las familias: Mapa de la Deuda · Empleo privado registrado: ${esc(ep.fuente ? 'SIPA, desestacionalizado' : '—')} · Imagen positiva: ${esc(ip.fuente ? ip.fuente + ', ' + ip.campo : '—')}; total país = mediana de ${im.n} encuestas nacionales · <b style="color:#004DFF">●</b> ficha al día <b style="color:#BDCCD4">●</b> por actualizar`;
+  /* lecturas automáticas */
+  const conImg = ps.filter((p) => vent(p) != null), kGana = conImg.filter((p) => vent(p) > 0).length;
+  const pr = (() => { const xs = conImg.map((p) => p.pob), ys = conImg.map(vent), n = xs.length, mx = xs.reduce((a, b) => a + b, 0) / n, my = ys.reduce((a, b) => a + b, 0) / n;
+    const c = xs.reduce((a, x, i) => a + (x - mx) * (ys[i] - my), 0), sx = Math.sqrt(xs.reduce((a, x) => a + (x - mx) ** 2, 0)), sy = Math.sqrt(ys.reduce((a, y) => a + (y - my) ** 2, 0)); return c / (sx * sy); })();
+  const conE = ps.filter((p) => p.emp), caen = conE.filter((p) => p.emp.sipa_ia < 0), peor = conE.slice().sort((a, b) => a.emp.sipa_ia - b.emp.sipa_ia)[0];
+  const conX = ps.filter((p) => p.expo).sort((a, b) => b.expo.expo - a.expo.expo), top3 = conX.slice(0, 3), sh3 = xp.total ? top3.reduce((a, p) => a + p.expo.expo, 0) / xp.total * 100 : null;
+  const rTxt = Math.abs(pr) < 0.3 ? 'La pobreza casi no explica la ventaja de uno u otro' : pr > 0 ? 'A más pobreza, más ventaja de Kicillof' : 'A más pobreza, más ventaja de Milei';
+  $('lec').innerHTML = [
+    ['', `${kGana}/${conImg.length}`, `provincias donde Kicillof tiene más imagen positiva que Milei`, `CB Global Data, ${ip.campo || ''}`],
+    [Math.abs(pr) >= 0.3 && pr < 0 ? 'm' : '', `r = ${pr >= 0 ? '' : '−'}${nf(Math.abs(pr), 2)}`, rTxt, 'correlación entre pobreza y ventaja de imagen positiva'],
+    ['m', `${caen.length}/${conE.length}`, `provincias con menos empleo privado registrado que hace un año`, peor ? `la peor: ${peor.p} ${sgn(peor.emp.sipa_ia, 1)} %` : ''],
+    ['', sh3 == null ? '—' : nf(sh3, 0) + ' %', `de las exportaciones 2025 salen de ${top3.map((p) => p.p).join(', ').replace(/, ([^,]*)$/, ' y $1')}`, `total USD ${nf(xp.total)} M · INDEC`]
+  ].map(([c, b, t, sm]) => `<div class="${c}"><b>${esc(b)}</b><span>${esc(t)}<small>${esc(sm)}</small></span></div>`).join('');
+  $('provPie').innerHTML = `Pobreza, indigencia y desocupación: INDEC, EPH (aglomerado principal de cada provincia) · Morosidad de las familias: Mapa de la Deuda · Empleo privado registrado: SIPA, desestacionalizado · Exportaciones: INDEC, origen provincial (ICA dic. 2025) · Imagen positiva: ${esc(ip.fuente ? ip.fuente + ', ' + ip.campo : '—')}; en Total país, mediana de ${im.n} encuestas nacionales · <b style="color:#004DFF">●</b> ficha al día <b style="color:#BDCCD4">●</b> por actualizar`;
 }
 
 /* ---- cabecera, cinta, rotación ---- */
