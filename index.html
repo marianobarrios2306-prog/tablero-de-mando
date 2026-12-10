@@ -101,7 +101,7 @@ header{height:86px;flex:none;display:flex;align-items:center;gap:28px;padding:0 
 a.pr:hover,a.pr:focus-visible{background:#E6EEFF;outline:none}
 .pr .im{font:700 16px "Roboto Condensed",Arial;text-align:right;color:#6B7A82}.pr .im.gana{font-size:17px}
 .pr span{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pr b{font:700 17px "Roboto Condensed",Arial;text-align:right}.pr em{font-style:normal;font-size:15px;text-align:right;color:#33414A}
-.pv{flex:1 1 0;min-height:0;display:grid;grid-template-columns:150px 82px 86px 100px 92px 116px 124px minmax(0,1fr) 74px 14px;column-gap:5px;align-items:stretch;border-radius:4px;padding:0 4px;color:inherit;text-decoration:none}
+.pv{flex:1 1 0;min-height:0;display:grid;grid-template-columns:150px 82px 86px 100px 92px 116px minmax(0,1fr) 74px 14px;column-gap:5px;align-items:stretch;border-radius:4px;padding:0 4px;color:inherit;text-decoration:none}
 .pv>*{display:flex;align-items:center;justify-content:flex-end;border-radius:3px;padding:0 8px;min-width:0}
 .pv>span:first-child{justify-content:flex-start;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:2px}
 .pv .n{font:700 18px "Roboto Condensed",Arial;font-variant-numeric:tabular-nums}
@@ -117,7 +117,7 @@ a.pr:hover,a.pr:focus-visible{background:#E6EEFF;outline:none}
 .pv.ph em.dh{align-items:center}.pv.ph em.dh b{font-size:14px}
 .pv.ph>span:first-child b{font-size:15px;color:#33414A}
 .pv.tot{flex:1.15 1 0;background:#EEF2FF;box-shadow:inset 0 0 0 1px #C9D6FF}.pv.tot>span:first-child{font-weight:700}
-.lec{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lec{flex:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .lec>div{background:#fff;border:2px solid #DDE3E6;border-left:5px solid #004DFF;border-radius:8px;padding:8px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center}
 .lec b{font:700 34px/1 "Roboto Condensed",Arial;color:#004DFF;white-space:nowrap}.lec span{font-size:15px;line-height:1.25;color:#1A1A1A}.lec span small{display:block;font-size:12.5px;color:#6B7A82;margin-top:2px}
 .lec>div.m{border-left-color:#D6408F}.lec>div.m b{color:#D6408F}
@@ -184,8 +184,8 @@ html.tc,html.tc body{background:#E9EEF8}
 <div class="cd mano"><div class="kh" style="border:0;padding:0"><h3 style="margin:0;font:700 20px 'Roboto Condensed',Arial">Imagen negativa en la misma encuesta</h3><span><b style="color:#004DFF">●</b> Kicillof <b style="color:#D6408F">●</b> Milei</span></div><div class="mano" id="mano"></div></div></section>
 <section class="k" style="grid-column:span 2"><div class="kh"><h2>Provincias</h2><span>ordenadas por pobreza · color: posición frente a las demás provincias · clic: descarga la ficha en PDF</span></div>
 <div class="lec" id="lec"></div>
-<div class="pv pg"><span></span><em style="grid-column:2/5">Condiciones sociales</em><em style="grid-column:5/7">Crédito y empleo</em><em style="grid-column:7/8">Producción</em><em style="grid-column:8/10" class="gi">Imagen positiva</em><span></span></div>
-<div class="pv ph"><span><b>Provincia</b></span><em><b>Pobreza</b><small>% personas · 1S 26</small></em><em><b>Indigencia</b><small>% · 1S 26</small></em><em><b>Desocupación</b><small>% · 2T 26</small></em><em><b>Morosidad</b><small>% del monto · oct 26</small></em><em><b>Empleo privado</b><small>var. i.a. · ago 26</small></em><em><b>Exportaciones</b><small>USD M · 2025</small></em><em class="dh"><span><b style="color:#D6408F">● Milei</b>  <b style="color:#004DFF">● Kicillof</b></span><small id="escala"></small></em><em><b>Ventaja</b><small>Kicillof − Milei</small></em><span></span></div>
+<div class="pv pg"><span></span><em style="grid-column:2/5">Condiciones sociales</em><em style="grid-column:5/7">Crédito y empleo</em><em style="grid-column:7/9" class="gi">Imagen positiva</em><span></span></div>
+<div class="pv ph"><span><b>Provincia</b></span><em><b>Pobreza</b><small>% personas · 1S 26</small></em><em><b>Indigencia</b><small>% · 1S 26</small></em><em><b>Desocupación</b><small>% · 2T 26</small></em><em><b>Morosidad</b><small>% del monto · oct 26</small></em><em><b>Empleo privado</b><small>var. i.a. · ago 26</small></em><em class="dh"><span><b style="color:#D6408F">● Milei</b>  <b style="color:#004DFF">● Kicillof</b></span><small id="escala"></small></em><em><b>Ventaja</b><small>Kicillof − Milei</small></em><span></span></div>
 <div class="lista" id="provT" style="gap:2px"></div>
 <span id="provPie" style="font-size:13px;color:#4A565C;line-height:1.35"></span></section>
 </div>
@@ -331,7 +331,6 @@ function pintarP2() {
     return `<${tag} class="pv${tot ? ' tot' : ''}"${href} style="${pba ? 'background:#FDF3C4' : ''}"><span style="font-weight:${pba || tot ? 700 : 400}">${esc(p.p === 'Ciudad de Buenos Aires' ? 'CABA' : p.p)}</span>`
       + `<span class="n" style="${tot ? '' : malo(p.pob, 'pob')}">${f1(p.pob)}</span><span class="n" style="${tot ? '' : malo(p.indg, 'indg')}">${f1(p.indg)}</span><span class="n" style="${tot ? '' : malo(p.des, 'des')}">${f1(p.des)}</span><span class="n" style="${tot ? '' : malo(p.mor, 'mor')}">${p.mor == null ? '—' : f1(p.mor)}</span>`
       + `<span class="n" style="${tot ? '' : emp(e)}">${e == null ? '—' : sgn(e, 1) + ' %'}</span>`
-      + `<span class="ex">${x == null || tot ? '' : `<i style="width:${Math.max(2, Math.sqrt(x / xMax) * 46)}px"></i>`}<b>${x == null ? '—' : nf(x)}</b></span>`
       + db(mpos(p), kpos(p)) + `<span class="vt" style="color:${v == null ? '#6B7A82' : v >= 0 ? '#004DFF' : '#D6408F'}">${v == null ? '—' : sgn(v, 1)}</span>`
       + `<span class="fd" style="align-self:center;padding:0;background:${p.ficha ? '#004DFF' : p.url ? '#BDCCD4' : 'transparent'}"></span></${tag}>`; };
   const tot = { p: 'Total país', pob: 32.3, indg: 7.5, des: 7.9, mor: (seg.mora_prov || {}).nacional ?? null, emp: { sipa_ia: -2.1 }, expo: { expo: xp.total || null }, img: { milei_pos: im.milei.pos, kicillof_pos: im.kicillof.pos } };
@@ -342,10 +341,9 @@ function pintarP2() {
   const conX = ps.filter((p) => p.expo).sort((a, b) => b.expo.expo - a.expo.expo), top3 = conX.slice(0, 3), sh3 = xp.total ? top3.reduce((a, p) => a + p.expo.expo, 0) / xp.total * 100 : null;
   $('lec').innerHTML = [
     ['', `${kGana}/${conImg.length}`, `provincias donde Kicillof tiene más imagen positiva que Milei`, `CB Global Data, ${ip.campo || ''}`],
-    ['m', `${caen.length}/${conE.length}`, `provincias con menos empleo privado registrado que hace un año`, peor ? `la peor: ${peor.p} ${sgn(peor.emp.sipa_ia, 1)} %` : ''],
-    ['', sh3 == null ? '—' : nf(sh3, 0) + ' %', `de las exportaciones 2025 salen de ${top3.map((p) => p.p).join(', ').replace(/, ([^,]*)$/, ' y $1')}`, `total USD ${nf(xp.total)} M · INDEC`]
+    ['m', `${caen.length}/${conE.length}`, `provincias con menos empleo privado registrado que hace un año`, peor ? `la peor: ${peor.p} ${sgn(peor.emp.sipa_ia, 1)} %` : '']
   ].map(([c, b, t, sm]) => `<div class="${c}"><b>${esc(b)}</b><span>${esc(t)}<small>${esc(sm)}</small></span></div>`).join('');
-  $('provPie').innerHTML = `Pobreza, indigencia y desocupación: INDEC, EPH (aglomerado principal de cada provincia) · Morosidad: Mapa de la Deuda (CEC y Fundación Friedrich Ebert), mora sobre el monto prestado a familias · Empleo privado registrado: SIPA, desestacionalizado · Exportaciones: INDEC, origen provincial (ICA dic. 2025) · Imagen positiva: ${esc(ip.fuente ? ip.fuente + ', ' + ip.campo : '—')}; en Total país, mediana de ${im.n} encuestas nacionales · <b style="color:#004DFF">●</b> ficha al día <b style="color:#BDCCD4">●</b> por actualizar`;
+  $('provPie').innerHTML = `Pobreza, indigencia y desocupación: INDEC, EPH (aglomerado principal de cada provincia) · Morosidad: Mapa de la Deuda (CEC y Fundación Friedrich Ebert), mora sobre el monto prestado a familias · Empleo privado registrado: SIPA, desestacionalizado · Imagen positiva: ${esc(ip.fuente ? ip.fuente + ', ' + ip.campo : '—')}; en Total país, mediana de ${im.n} encuestas nacionales · <b style="color:#004DFF">●</b> ficha al día <b style="color:#BDCCD4">●</b> por actualizar`;
 }
 
 /* ---- cabecera, cinta, rotación ---- */
