@@ -48,7 +48,24 @@
      ],
      "su": "% i.a.",
      "px": "17/12",
-     "ch": "▼ 0,6 % trim."
+     "ch": "▼ 0,6 % trim.",
+     "ds": {
+      "id": "4.2_OGP_2004_T_17",
+      "idd": "3.2_OGP_D_2004_T_17",
+      "f": "q",
+      "tipo": "stock",
+      "pre": "$ ",
+      "su": "M de 2004",
+      "dec": 0,
+      "lect": [
+       "ia",
+       "mmd",
+       "anu",
+       "desest",
+       "nivel"
+      ],
+      "def": "ia"
+     }
     },
     {
      "n": "EMAE",
@@ -91,7 +108,24 @@
      ],
      "su": "% i.a.",
      "px": "21/12",
-     "ch": "▲ 1,1 % mens."
+     "ch": "▲ 1,1 % mens.",
+     "ds": {
+      "id": "143.3_NO_PR_2004_A_21",
+      "idd": "143.3_NO_PR_2004_A_31",
+      "f": "m",
+      "tipo": "stock",
+      "su": "pts. (2004=100)",
+      "dec": 1,
+      "lect": [
+       "ia",
+       "mmd",
+       "anu",
+       "acumia",
+       "desest",
+       "nivel"
+      ],
+      "def": "ia"
+     }
     },
     {
      "n": "PBI nominal",
@@ -129,7 +163,22 @@
      ],
      "su": "bill. $",
      "px": "17/12",
-     "ch": ""
+     "ch": "",
+     "ds": {
+      "id": "4.4_OGP_2004_T_17",
+      "f": "q",
+      "tipo": "stock",
+      "pre": "$ ",
+      "su": "bill.",
+      "k": 1e-06,
+      "dec": 0,
+      "lect": [
+       "nivel",
+       "ia",
+       "real"
+      ],
+      "def": "nivel"
+     }
     },
     {
      "n": "PBI per cápita",
@@ -236,7 +285,22 @@
      ],
      "su": "$",
      "px": "15/12",
-     "ch": "▲ 3,5 % mens."
+     "ch": "▲ 3,5 % mens.",
+     "ds": {
+      "id": "150.1_CSTA_BATAL_0_D_20",
+      "f": "m",
+      "tipo": "stock",
+      "pre": "$ ",
+      "dec": 0,
+      "lect": [
+       "nivel",
+       "mm",
+       "ia",
+       "real",
+       "iar"
+      ],
+      "def": "nivel"
+     }
     },
     {
      "n": "Salario real",
@@ -278,7 +342,23 @@
      ],
      "su": "% real i.a.",
      "px": "16/12",
-     "ch": "reg. −1,6 %"
+     "ch": "reg. −1,6 %",
+     "ds": {
+      "id": "149.1_TL_INDIIOS_OCTU_0_21",
+      "f": "m",
+      "tipo": "stock",
+      "su": "pts. (oct-16=100)",
+      "dec": 1,
+      "lect": [
+       "iar",
+       "real",
+       "ia",
+       "mm",
+       "nivel"
+      ],
+      "def": "iar",
+      "fuente": "INDEC, Índice de salarios (total), deflactado por IPC"
+     }
     }
    ]
   },
@@ -323,7 +403,23 @@
      ],
      "su": "bill. $",
      "px": "~16/12",
-     "ch": "▲ 134 % i.a."
+     "ch": "▲ 134 % i.a.",
+     "ds": {
+      "id": "379.9_SUPERAVIT_017__23_94",
+      "f": "m",
+      "tipo": "flujo",
+      "pre": "$ ",
+      "su": "bill.",
+      "k": 1e-06,
+      "dec": 2,
+      "lect": [
+       "nivel",
+       "real",
+       "acum",
+       "u12"
+      ],
+      "def": "nivel"
+     }
     },
     {
      "n": "Resultado financiero",
@@ -361,7 +457,23 @@
      ],
      "su": "bill. $",
      "px": "~16/12",
-     "ch": "▲ 205 % i.a."
+     "ch": "▲ 205 % i.a.",
+     "ds": {
+      "id": "379.9_RESULTADO_017__18_38",
+      "f": "m",
+      "tipo": "flujo",
+      "pre": "$ ",
+      "su": "bill.",
+      "k": 1e-06,
+      "dec": 2,
+      "lect": [
+       "nivel",
+       "real",
+       "acum",
+       "u12"
+      ],
+      "def": "nivel"
+     }
     },
     {
      "n": "Gasto primario",
@@ -399,7 +511,25 @@
      ],
      "su": "bill. $",
      "px": "~16/12",
-     "ch": "−7,2 % real"
+     "ch": "−7,2 % real",
+     "ds": {
+      "id": "379.9_GTOS_PRIMA017__37_33",
+      "f": "m",
+      "tipo": "flujo",
+      "pre": "$ ",
+      "su": "bill.",
+      "k": 1e-06,
+      "dec": 2,
+      "lect": [
+       "nivel",
+       "iar",
+       "real",
+       "acum",
+       "acumia",
+       "u12"
+      ],
+      "def": "nivel"
+     }
     },
     {
      "n": "Recaudación (ARCA)",
@@ -442,7 +572,26 @@
      ],
      "su": "bill. $",
      "px": "~2/1",
-     "ch": "▲ 31,4 % i.a."
+     "ch": "▲ 31,4 % i.a.",
+     "ds": {
+      "id": "172.3_TL_RECAION_M_0_0_17",
+      "f": "m",
+      "tipo": "flujo",
+      "pre": "$ ",
+      "su": "bill.",
+      "k": 1e-06,
+      "dec": 2,
+      "lect": [
+       "nivel",
+       "ia",
+       "iar",
+       "real",
+       "acum",
+       "acumia",
+       "u12"
+      ],
+      "def": "nivel"
+     }
     },
     {
      "n": "Presión tributaria",
@@ -703,7 +852,21 @@
      ],
      "su": "USD M",
      "px": "18/12",
-     "ch": ""
+     "ch": "",
+     "ds": {
+      "id": "74.3_ISC_0_M_19",
+      "f": "m",
+      "tipo": "flujo",
+      "pre": "USD ",
+      "su": "M",
+      "dec": 0,
+      "lect": [
+       "nivel",
+       "acum",
+       "u12"
+      ],
+      "def": "nivel"
+     }
     },
     {
      "n": "Cuenta corriente",
@@ -741,7 +904,21 @@
      ],
      "su": "USD M",
      "px": "22/12",
-     "ch": "≈ 1,1 % PBI"
+     "ch": "≈ 1,1 % PBI",
+     "ds": {
+      "id": "160.2_TL_CUENNTE_0_T_22",
+      "f": "q",
+      "tipo": "flujo",
+      "pre": "USD ",
+      "su": "M",
+      "dec": 0,
+      "lect": [
+       "nivel",
+       "acum",
+       "u12"
+      ],
+      "def": "nivel"
+     }
     }
    ]
   },
@@ -776,7 +953,21 @@
      ],
      "su": "%",
      "px": "18/12",
-     "ch": "▲ 0,3 p.p."
+     "ch": "▲ 0,3 p.p.",
+     "ds": {
+      "id": "45.2_ECTDT_0_T_33",
+      "f": "q",
+      "tipo": "tasa",
+      "su": "%",
+      "k": 100,
+      "dec": 1,
+      "lect": [
+       "nivel",
+       "dia",
+       "dper"
+      ],
+      "def": "nivel"
+     }
     },
     {
      "n": "Tasa de actividad",
@@ -788,7 +979,21 @@
      "url": "https://www.indec.gob.ar/uploads/informesdeprensa/mercado_trabajo_eph_2trim26433FCBC5A8.pdf",
      "px": "18/12",
      "nota": "31 aglomerados urbanos.",
-     "ch": ""
+     "ch": "",
+     "ds": {
+      "id": "43.2_ECTAT_0_T_33",
+      "f": "q",
+      "tipo": "tasa",
+      "su": "%",
+      "k": 100,
+      "dec": 1,
+      "lect": [
+       "nivel",
+       "dia",
+       "dper"
+      ],
+      "def": "nivel"
+     }
     },
     {
      "n": "Tasa de empleo",
@@ -800,7 +1005,21 @@
      "url": "https://www.indec.gob.ar/uploads/informesdeprensa/mercado_trabajo_eph_2trim26433FCBC5A8.pdf",
      "px": "18/12",
      "nota": "31 aglomerados urbanos.",
-     "ch": ""
+     "ch": "",
+     "ds": {
+      "id": "44.2_ECTET_0_T_30",
+      "f": "q",
+      "tipo": "tasa",
+      "su": "%",
+      "k": 100,
+      "dec": 1,
+      "lect": [
+       "nivel",
+       "dia",
+       "dper"
+      ],
+      "def": "nivel"
+     }
     },
     {
      "n": "Empleo privado registrado",
@@ -843,7 +1062,23 @@
      ],
      "su": "M",
      "ch": "▼ 74 mil",
-     "nc": "Empleo privado reg."
+     "nc": "Empleo privado reg.",
+     "ds": {
+      "id": "151.1_AARIADODAD_2012_M_31",
+      "idd": "151.1_AARIADOTAC_2012_M_26",
+      "f": "m",
+      "tipo": "stock",
+      "su": "M",
+      "k": 0.001,
+      "dec": 2,
+      "lect": [
+       "desest",
+       "mmd",
+       "ia",
+       "nivel"
+      ],
+      "def": "desest"
+     }
     },
     {
      "n": "Informalidad",
@@ -1021,7 +1256,24 @@
      ],
      "su": "% i.a.",
      "px": "17/12",
-     "ch": "▼ 0,8 % trim."
+     "ch": "▼ 0,8 % trim.",
+     "ds": {
+      "id": "4.2_DGIT_2004_T_25",
+      "idd": "3.2_DGI_D_2004_T_19",
+      "f": "q",
+      "tipo": "stock",
+      "pre": "$ ",
+      "su": "M de 2004",
+      "dec": 0,
+      "lect": [
+       "ia",
+       "mmd",
+       "anu",
+       "desest",
+       "nivel"
+      ],
+      "def": "ia"
+     }
     },
     {
      "n": "Crédito privado / PBI",
@@ -1102,7 +1354,23 @@
      "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf",
      "proximo": "18/12",
      "px": "18/12",
-     "ch": "▲ 26,4 % i.a."
+     "ch": "▲ 26,4 % i.a.",
+     "ds": {
+      "id": "74.3_IET_0_M_16",
+      "f": "m",
+      "tipo": "flujo",
+      "pre": "USD ",
+      "su": "M",
+      "dec": 0,
+      "lect": [
+       "nivel",
+       "ia",
+       "acum",
+       "acumia",
+       "u12"
+      ],
+      "def": "nivel"
+     }
     },
     {
      "n": "Importaciones",
@@ -1114,7 +1382,23 @@
      "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf",
      "proximo": "18/12",
      "px": "18/12",
-     "ch": "▼ 6,7 % i.a."
+     "ch": "▼ 6,7 % i.a.",
+     "ds": {
+      "id": "74.3_IIT_0_M_25",
+      "f": "m",
+      "tipo": "flujo",
+      "pre": "USD ",
+      "su": "M",
+      "dec": 0,
+      "lect": [
+       "nivel",
+       "ia",
+       "acum",
+       "acumia",
+       "u12"
+      ],
+      "def": "nivel"
+     }
     },
     {
      "n": "Exportaciones / PBI",

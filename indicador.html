@@ -84,7 +84,9 @@ const GOB = [['De la Rúa', '1999-12-10', '2001-12-20'], ['Duhalde', '2002-01-02
 const HITOS = [['2001-12-20', 'Renuncia De la Rúa'], ['2002-01-06', 'Fin de la convertibilidad'], ['2011-10-31', 'Cepo cambiario'], ['2015-12-17', 'Salida del cepo'], ['2018-06-07', 'Acuerdo con el FMI'], ['2019-08-11', 'PASO 2019'], ['2019-09-01', 'Vuelve el cepo'], ['2020-03-20', 'Cuarentena'], ['2023-12-13', 'Devaluación'], ['2025-04-14', 'Fin del cepo a personas'], ['2025-10-26', 'Legislativas 2025']];
 const BC = (id, desde = '2003-01-01') => async () => { const r = await J(`https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/${id}?desde=${desde}&limit=3000`); return ((r.results || [{}])[0].detalle || []).map((x) => ({ d: D(x.fecha), v: x.valor })).reverse(); };
 const AD = (path, k = 'venta') => async () => (await J('https://api.argentinadatos.com/v1/' + path)).map((x) => ({ d: D(x.fecha), v: x[k] ?? x.valor }));
-const DS = (id) => async () => { const r = await J(`https://apis.datos.gob.ar/series/api/series/?ids=${encodeURIComponent(id)}&limit=5000&format=json`); return (r.data || []).filter((x) => x[1] != null).map((x) => ({ d: D(x[0]), v: x[1] })); };
+let SERIES = null;
+const DS = (id) => async () => { try { SERIES = SERIES || await J('series.json?t=' + Date.now()); const x = (SERIES.series || {})[id]; if (x && x.length) return x.map(([d, v]) => ({ d: D(d), v })); } catch (e) {}
+  const r = await J(`https://apis.datos.gob.ar/series/api/series/?ids=${encodeURIComponent(id)}&limit=5000&format=json`); return (r.data || []).filter((x) => x[1] != null).map((x) => ({ d: D(x[0]), v: x[1] })); };
 const intradia = (k) => { try { return (JSON.parse(localStorage.getItem('serie-' + hoyStr())) || []).filter((p) => p[k] != null).map((p) => { const [h, m] = p.t.split(':'); const d = new Date(); d.setHours(+h, +m, 0, 0); return { d, v: p[k] }; }); } catch (e) { return []; } };
 const P = (d) => (v) => '$ ' + nf(v, d), PCT = (d = 1) => (v) => nf(v, d) + ' %', BCRA_URL = 'https://www.bcra.gob.ar/PublicacionesEstadisticas/Principales_variables.asp';
 /* tipo: precio (nivel en $, admite pesos constantes y variación), indice, tasa (en %), stock, flujo */
@@ -120,7 +122,7 @@ async function desdeMacro(nombre) {
     const dec0 = dec, mkU = (dec) => (v) => su === '$' ? '$ ' + nf(v, dec) : su.startsWith('USD') ? 'USD ' + nf(v, dec) + su.slice(3) : su === 'bill. $' ? '$ ' + nf(v, dec) + ' bill.' : nf(v, dec) + (su ? ' ' + su : '');
     const malo = ['Desempleo', 'Informalidad', 'Pobreza (personas)', 'Indigencia', 'Coeficiente de Gini', 'Deuda bruta / PBI', 'Vencimientos 2027', 'Canasta básica total', 'Presión tributaria'].includes(i.n) ? -1 : 1;
     if (i.ds) { try { const ds = i.ds, [a, b2] = await Promise.all([DS(ds.id)(), ds.idd ? DS(ds.idd)().catch(() => []) : []]);
-      if (a.length > 4) { base2 = b2; const dd = ds.dec ?? dec0; return { t: i.n, b: b.nombre, u: () => i.v, uS: mkU(dd), dec: dd, pp: su.includes('%') || ds.tipo === 'tasa', bueno: malo, tipo: ds.tipo, ds, mens: 1, f: ds.fuente || i.fuente || 'datos.gob.ar', url: i.url || '', nota: i.nota || '', per: i.p, chg: i.c, prox: i.proximo, s: async () => a }; } } catch (e) { /* sin serie oficial: queda la versión de puntos */ } }
+      if (a.length > 4) { base2 = b2; const dd = ds.dec ?? dec0; return { t: i.n, b: b.nombre, u: () => i.v, uS: (v) => (ds.pre || '') + nf(v, dd) + (ds.su ? ' ' + ds.su : ''), dec: dd, pp: su.includes('%') || ds.tipo === 'tasa', bueno: malo, tipo: ds.tipo, ds, mens: 1, f: (ds.fuente || i.fuente || 'datos.gob.ar') + ' · serie: Series de Tiempo, datos.gob.ar', url: i.url || '', nota: i.nota || '', per: i.p, chg: i.c, prox: i.proximo, s: async () => a }; } } catch (e) { /* sin serie oficial: queda la versión de puntos */ } }
     const uS = (v) => su === '$' ? '$ ' + nf(v, dec) : su.startsWith('USD') ? 'USD ' + nf(v, dec) + su.slice(3) : su === 'bill. $' ? '$ ' + nf(v, dec) + ' bill.' : nf(v, dec) + (su ? (su.startsWith('%') ? ' ' : ' ') + su : '');
     return { t: i.n, b: b.nombre, u: () => i.v, uS, dec, pp: su.includes('%'), bueno: ['Desempleo', 'Informalidad', 'Pobreza (personas)', 'Indigencia', 'Coeficiente de Gini', 'Deuda bruta / PBI', 'Vencimientos 2027', 'Canasta básica total', 'Presión tributaria'].includes(i.n) ? -1 : 1, tipo: 'macro', f: i.fuente || 'valor de referencia, a validar', url: i.url || '', nota: i.nota || '', per: i.p, chg: i.c, sinFechas: 1, s: async () => s, prox: i.proximo };
   }
@@ -144,7 +146,7 @@ function transformar(s) {
   if (trf === 'acum') { let a = 0; return s.map((p) => ({ d: p.d, v: (a += p.v) })); }
   return s;
 }
-const fmtT = () => trf === 'acy' ? PCT(1) : def.ds ? (NIVELES.includes(trf) ? (trf === 'real' ? (v) => def.uS(v) + ' (de hoy)' : def.uS) : ['dia', 'dper'].includes(trf) ? (v) => sgn(v, 1) + ' p.p.' : (v) => sgn(v, 1) + ' %') : ({ ia: (v) => sgn(v, 1) + ' %', var: (v) => sgn(v, 1) + ' %', brecha: (v) => sgn(v, 1) + ' %', a3: PCT(1), rreal: (v) => sgn(v, 1) + ' %', real: def.u, acum: def.u, nivel: def.uS || def.u })[trf] || def.u;
+const fmtT = () => trf === 'acy' ? PCT(1) : def.ds ? (NIVELES.includes(trf) ? (trf === 'real' && def.ds.pre === '$ ' ? (v) => def.uS(v) + ' de hoy' : def.uS) : ['dia', 'dper'].includes(trf) ? (v) => sgn(v, 1) + ' p.p.' : (v) => sgn(v, 1) + ' %') : ({ ia: (v) => sgn(v, 1) + ' %', var: (v) => sgn(v, 1) + ' %', brecha: (v) => sgn(v, 1) + ' %', a3: PCT(1), rreal: (v) => sgn(v, 1) + ' %', real: def.u, acum: def.u, nivel: def.uS || def.u })[trf] || def.u;
 const LECT = { nivel: 'Nivel', desest: 'Desestacionalizado', mm: 'Var. % mensual', mmd: 'Var. % mensual desest.', ia: 'Var. % i.a.', anu: 'Anualizada', acum: 'Acumulado del año', acumia: 'Acum. del año, var. % i.a.', u12: 'Últimos 12 meses', real: 'En pesos de hoy', iar: 'Var. % i.a. real', dia: 'Dif. i.a. (p.p.)', dper: 'Dif. vs. dato anterior (p.p.)' };
 const LECTQ = { mm: 'Var. % trimestral', mmd: 'Var. % trim. desest.', u12: 'Últimos 4 trimestres', dper: 'Dif. vs. trimestre anterior (p.p.)' };
 const NIVELES = ['nivel', 'desest', 'acum', 'u12', 'real'];
@@ -155,7 +157,7 @@ function trDS(k) {
   const idx = (ser) => { const m = {}; ser.forEach((p) => { m[mk(p.d)] = p.v; }); return m; };
   const B = base, M = idx(B), B2 = base2.length ? base2 : base, M2 = idx(B2);
   const pct = (ser, mp, l) => ser.map((p) => { const a = mp[mk(p.d) - l]; return { d: p.d, v: a ? (p.v / a - 1) * 100 : null }; });
-  const ipcM = (d) => { if (!ipc) return null; const c = mk(d) + (q ? 1 : 0); return ipc.idx[c] ?? (c > ipc.ult ? ipc.idx[ipc.ult] : null); };
+  const ipcM = (d) => { if (!ipc) return null; const c = mk(d) + (q ? 1 : 0); return ipc.idx[c] ?? null; };
   let r;
   if (k === 'nivel') r = B.map((p) => ({ d: p.d, v: p.v * kk }));
   else if (k === 'desest') r = B2.map((p) => ({ d: p.d, v: p.v * kk }));
@@ -163,8 +165,8 @@ function trDS(k) {
   else if (k === 'mmd') r = pct(B2, M2, lag);
   else if (k === 'ia') r = pct(B, M, 12);
   else if (k === 'anu') r = pct(B2, M2, lag).map((p) => ({ d: p.d, v: p.v == null ? null : ((1 + p.v / 100) ** n - 1) * 100 }));
-  else if (k === 'dia') r = B.map((p) => { const a = M[mk(p.d) - 12]; return { d: p.d, v: a != null ? p.v - a : null }; });
-  else if (k === 'dper') r = B.map((p) => { const a = M[mk(p.d) - lag]; return { d: p.d, v: a != null ? p.v - a : null }; });
+  else if (k === 'dia') r = B.map((p) => { const a = M[mk(p.d) - 12]; return { d: p.d, v: a != null ? (p.v - a) * kk : null }; });
+  else if (k === 'dper') r = B.map((p) => { const a = M[mk(p.d) - lag]; return { d: p.d, v: a != null ? (p.v - a) * kk : null }; });
   else if (k === 'acum' || k === 'acumia') { let y = null, a = 0; const ac = B.map((p) => { if (p.d.getFullYear() !== y) { y = p.d.getFullYear(); a = 0; } a += p.v; return { d: p.d, v: a * kk }; });
     if (k === 'acum') r = ac; else { const MA = idx(ac); r = ac.map((p) => { const a0 = MA[mk(p.d) - 12]; return { d: p.d, v: a0 ? (p.v / a0 - 1) * 100 : null }; }); } }
   else if (k === 'u12') r = B.map((p) => { let t = 0; for (let j = 0; j < n; j++) { const v = M[mk(p.d) - j * lag]; if (v == null) return { d: p.d, v: null }; t += v; } return { d: p.d, v: t * kk }; });
@@ -174,7 +176,7 @@ function trDS(k) {
   return (cacheDS[k] = r.filter((p) => p.v != null && isFinite(p.v)));
 }
 function opcionesTrf() {
-  if (def.ds) return def.ds.lect.filter((k) => !['real', 'iar'].includes(k) || ipc).filter((k) => !['desest', 'mmd'].includes(k) || base2.length).map((k) => [k, (def.ds.f === 'q' && LECTQ[k]) || LECT[k]]);
+  if (def.ds) return def.ds.lect.filter((k) => !['real', 'iar'].includes(k) || ipc).filter((k) => !['desest', 'mmd'].includes(k) || base2.length).map((k) => [k, k === 'real' && def.ds.pre !== '$ ' ? 'Real (deflactado por IPC)' : (def.ds.f === 'q' && LECTQ[k]) || LECT[k]]);
   const o = [['nivel', 'Nivel']];
   if (def.tipo === 'precio' || def.tipo === 'indice' || def.tipo === 'stock') o.push(['ia', 'Var. % i.a.'], ['var', def.diario ? 'Var. % 30 días' : 'Var. % mensual']);
   if (def.tipo === 'precio' && ipc) o.push(['real', 'En pesos de hoy']);
@@ -187,6 +189,7 @@ function opcionesTrf() {
 
 /* ---- dibujo ---- */
 let ultimaS = [];
+const fP = (d) => def.ds ? (def.ds.f === 'q' ? (Math.floor(d.getMonth() / 3) + 1) + 'T ' + String(d.getFullYear()).slice(2) : fM(d)) : fD(d);
 function pintar(animar) {
   const svg = $('svg'), W = svg.clientWidth, H = svg.clientHeight; if (!W || !base.length) return;
   let s = base;
@@ -219,7 +222,7 @@ function pintar(animar) {
     const a = svg.querySelector('#ar'), c = svg.querySelector('#pt'); a.style.opacity = 0; c.style.opacity = 0; setTimeout(() => { a.style.transition = c.style.transition = 'opacity .5s'; a.style.opacity = 1; c.style.opacity = 1; }, 700); }
   svg.onmousemove = (e) => { const r = svg.getBoundingClientRect(), x = e.clientX - r.left; let bi = 0, bd = 1e9; pts.forEach((q, i) => { const dd = Math.abs(q[0] - x); if (dd < bd) { bd = dd; bi = i; } });
     const q = pts[bi], c = svg.querySelector('#cx'); c.setAttribute('x1', q[0]); c.setAttribute('x2', q[0]); c.setAttribute('visibility', 'visible');
-    const tp = $('tip'); tp.style.display = 'block'; tp.innerHTML = `<b>${esc(fmt(s[bi].v))}</b><br>${esc(def.sinFechas ? (s[bi].l || 'registro ' + (bi + 1)) : rango === 'hoy' ? s[bi].d.toTimeString().slice(0, 5) : fD(s[bi].d))}`;
+    const tp = $('tip'); tp.style.display = 'block'; tp.innerHTML = `<b>${esc(fmt(s[bi].v))}</b><br>${esc(def.sinFechas ? (s[bi].l || 'registro ' + (bi + 1)) : rango === 'hoy' ? s[bi].d.toTimeString().slice(0, 5) : fP(s[bi].d))}`;
     tp.style.left = Math.max(0, Math.min(q[0] + 14, W - tp.offsetWidth - 4)) + 'px'; tp.style.top = Math.max(0, q[1] - 64) + 'px'; };
   svg.onmouseleave = () => { $('tip').style.display = 'none'; const c = svg.querySelector('#cx'); if (c) c.setAttribute('visibility', 'hidden'); };
   metricas(s, fmt, animar);
@@ -229,7 +232,7 @@ function pintar(animar) {
 function metricas(s, fmt, animar) {
   const vs = s.map((p) => p.v), n = vs.length, ini = vs[0], fin = vs[n - 1], mx = Math.max(...vs), mn = Math.min(...vs), iMx = vs.indexOf(mx), iMn = vs.indexOf(mn);
   const prom = vs.reduce((a, b) => a + b, 0) / n, sd = Math.sqrt(vs.reduce((a, b) => a + (b - prom) ** 2, 0) / n);
-  const cu = (i) => def.sinFechas ? (s[i].l || '') : rango === 'hoy' ? s[i].d.toTimeString().slice(0, 5) : fD(s[i].d);
+  const cu = (i) => def.sinFechas ? (s[i].l || '') : rango === 'hoy' ? s[i].d.toTimeString().slice(0, 5) : fP(s[i].d);
   const nivel = def.ds ? NIVELES.includes(trf) : trf === 'nivel' || trf === 'real';
   const anios = def.sinFechas ? 0 : (+s[n - 1].d - +s[0].d) / 3.156e10;
   const tarj = [];
@@ -267,7 +270,9 @@ async function iniciar() {
     if (!def) def = await desdeMacro(decodeURIComponent(ID.replace(/^m:/, '')));
     document.title = def.t + ' · Tablero de mando'; $('titulo').textContent = def.t; $('bloque').textContent = def.b;
     const extra = [];
-    if (def.tipo === 'precio' || (def.ds && def.ds.lect.some((k) => k === 'real' || k === 'iar'))) extra.push(BC(27)().then((a) => { const idx = {}; let v = 100, ult = 0; a.forEach((p) => { v *= 1 + p.v / 100; const k = p.d.getFullYear() * 12 + p.d.getMonth(); idx[k] = v; ult = Math.max(ult, k); }); ipc = { idx, ult }; }).catch(() => {}));
+    const ipcDe = (a) => { const idx = {}; let ult = 0; a.forEach((p) => { const k = p.d.getFullYear() * 12 + p.d.getMonth(); idx[k] = p.v; ult = Math.max(ult, k); }); ipc = { idx, ult }; };
+    if (def.ds && def.ds.lect.some((k) => k === 'real' || k === 'iar')) extra.push(DS('148.3_INIVELNAL_DICI_M_26')().then(ipcDe).catch(() => {}));
+    else if (def.tipo === 'precio') extra.push(BC(27)().then((a) => { const idx = {}; let v = 100, ult = 0; a.forEach((p) => { v *= 1 + p.v / 100; const k = p.d.getFullYear() * 12 + p.d.getMonth(); idx[k] = v; ult = Math.max(ult, k); }); ipc = { idx, ult }; }).catch(() => {}));
     if (def.brecha) extra.push(AD('cotizaciones/dolares/mayorista')().then((a) => { may = a; }).catch(() => {}));
     if (def.real) extra.push(BC(28)().then((a) => { infia = a; }).catch(() => {}));
     base = (await def.s()).filter((p) => p.v != null && isFinite(p.v)); await Promise.all(extra);
