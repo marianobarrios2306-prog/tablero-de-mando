@@ -1,0 +1,601 @@
+{
+ "actualizado": "2026-12-09",
+ "ejemplo": true,
+ "ultimo_dato": "Inflación de octubre 2,2 %: sube por segundo mes (BCRA)",
+ "proximo": {
+  "nombre": "IPC noviembre",
+  "fecha": "2026-12-10T16:00:00"
+ },
+ "bloques": [
+  {
+   "l": "A",
+   "nombre": "Actividad",
+   "freq": "Trimestral",
+   "items": [
+    {
+     "n": "Crecimiento del PBI",
+     "v": "+2,0 %",
+     "p": "2.º trim. 26",
+     "c": "▼ −0,6 % trimestral",
+     "g": -1,
+     "s": [
+      1.2,
+      2.1,
+      3.0,
+      2.6,
+      1.8,
+      -0.4,
+      -1.1,
+      0.6,
+      1.9,
+      2.4,
+      2.2,
+      2.0
+     ]
+    },
+    {
+     "n": "PBI nominal",
+     "v": "—",
+     "p": "a calcular",
+     "c": "precios corrientes",
+     "g": 0
+    },
+    {
+     "n": "PBI per cápita",
+     "v": "—",
+     "p": "a calcular",
+     "c": "PBI / población",
+     "g": 0
+    }
+   ]
+  },
+  {
+   "l": "B",
+   "nombre": "Precios e ingresos",
+   "freq": "Mensual",
+   "items": [
+    {
+     "n": "Inflación mensual",
+     "v": "2,2 %",
+     "p": "oct. 26",
+     "c": "▼ 0,3 p.p. vs sept.",
+     "g": 1,
+     "s": [
+      3.1,
+      2.8,
+      2.7,
+      2.9,
+      2.6,
+      2.4,
+      2.5,
+      2.7,
+      2.4,
+      2.3,
+      2.5,
+      2.2
+     ],
+     "nuevo": true
+    },
+    {
+     "n": "Inflación interanual",
+     "v": "33,1 %",
+     "p": "oct. 26",
+     "c": "▼ 1,2 p.p.",
+     "g": 1,
+     "s": [
+      41,
+      39.5,
+      38.2,
+      37.4,
+      36.6,
+      35.9,
+      35.1,
+      34.8,
+      34.6,
+      34.2,
+      34.3,
+      33.1
+     ]
+    },
+    {
+     "n": "Canasta básica total",
+     "v": "$ 546.926",
+     "p": "oct. 26",
+     "c": "▲ 3,5 % mensual",
+     "g": -1,
+     "s": [
+      380,
+      395,
+      410,
+      421,
+      436,
+      448,
+      462,
+      478,
+      492,
+      509,
+      528,
+      547
+     ]
+    },
+    {
+     "n": "Salario real",
+     "v": "−0,9 % i.a.",
+     "p": "sept. 26",
+     "c": "▼ 3 meses en baja",
+     "g": -1,
+     "s": [
+      100,
+      99.1,
+      98.4,
+      99.2,
+      99.8,
+      99.1,
+      98.6,
+      98.9,
+      99.4,
+      99.0,
+      98.7,
+      98.2
+     ]
+    }
+   ]
+  },
+  {
+   "l": "C",
+   "nombre": "Cuentas públicas",
+   "freq": "Mensual",
+   "items": [
+    {
+     "n": "Resultado primario",
+     "v": "+$ 1,93 bill.",
+     "p": "oct. 26",
+     "c": "▲ 1,4 % PBI acumulado",
+     "g": 1,
+     "s": [
+      1.1,
+      0.6,
+      1.4,
+      0.9,
+      1.7,
+      1.2,
+      0.8,
+      1.5,
+      1.1,
+      1.6,
+      1.3,
+      1.93
+     ]
+    },
+    {
+     "n": "Resultado financiero",
+     "v": "+$ 1,58 bill.",
+     "p": "oct. 26",
+     "c": "▲ 0,4 % PBI acumulado",
+     "g": 1,
+     "s": [
+      0.5,
+      -0.2,
+      0.9,
+      0.3,
+      1.1,
+      0.4,
+      -0.1,
+      0.8,
+      0.5,
+      1.0,
+      0.6,
+      1.58
+     ]
+    },
+    {
+     "n": "Gasto primario",
+     "v": "$ 13,79 bill.",
+     "p": "oct. 26",
+     "c": "▲ 23,6 % i.a. nominal",
+     "g": 0,
+     "s": [
+      9.1,
+      9.4,
+      10.2,
+      10.0,
+      10.8,
+      11.3,
+      11.6,
+      12.1,
+      12.4,
+      12.9,
+      13.2,
+      13.79
+     ]
+    },
+    {
+     "n": "Presión tributaria",
+     "v": "—",
+     "p": "a calcular",
+     "c": "recaudación / PBI",
+     "g": 0
+    }
+   ]
+  },
+  {
+   "l": "D",
+   "nombre": "Deuda",
+   "freq": "Trimestral",
+   "items": [
+    {
+     "n": "Deuda bruta / PBI",
+     "v": "71,4 %",
+     "p": "2.º trim. 26",
+     "c": "▼ 0,1 p.p. · Adm. Central",
+     "g": 1,
+     "s": [
+      88,
+      84,
+      79,
+      76,
+      74,
+      73,
+      72.5,
+      72,
+      71.8,
+      71.6,
+      71.5,
+      71.4
+     ]
+    },
+    {
+     "n": "Vencimientos 2027",
+     "v": "—",
+     "p": "a calcular",
+     "c": "capital + intereses",
+     "g": 0
+    }
+   ]
+  },
+  {
+   "l": "E",
+   "nombre": "Sector externo",
+   "freq": "Diario y mensual",
+   "items": [
+    {
+     "n": "Reservas brutas",
+     "v": "USD 49.167 M",
+     "p": "3/12 · BCRA",
+     "c": "serie diaria BCRA",
+     "g": 1,
+     "s": [
+      44.1,
+      45.0,
+      46.2,
+      45.8,
+      46.9,
+      47.4,
+      47.0,
+      47.9,
+      48.3,
+      48.6,
+      48.8,
+      49.17
+     ]
+    },
+    {
+     "n": "Reservas netas",
+     "v": "—",
+     "p": "a calcular",
+     "c": "método a definir",
+     "g": 0
+    },
+    {
+     "n": "Exportaciones",
+     "v": "USD 10.061 M",
+     "p": "oct. 26",
+     "c": "▲ acum. USD 87.328 M",
+     "g": 1,
+     "s": [
+      7.1,
+      7.4,
+      7.9,
+      8.6,
+      9.2,
+      9.0,
+      8.8,
+      9.4,
+      9.7,
+      9.5,
+      9.9,
+      10.06
+     ]
+    },
+    {
+     "n": "Importaciones",
+     "v": "USD 6.668 M",
+     "p": "oct. 26",
+     "c": "acum. USD 62.760 M",
+     "g": 0,
+     "s": [
+      5.4,
+      5.9,
+      6.1,
+      6.0,
+      6.4,
+      6.6,
+      6.2,
+      6.5,
+      6.3,
+      6.7,
+      6.4,
+      6.67
+     ]
+    },
+    {
+     "n": "Saldo comercial",
+     "v": "+USD 3.394 M",
+     "p": "oct. 26",
+     "c": "▲ acum. USD 24.568 M",
+     "g": 1,
+     "s": [
+      1.8,
+      2.2,
+      2.6,
+      2.0,
+      2.9,
+      3.1,
+      2.7,
+      2.4,
+      2.8,
+      3.0,
+      3.2,
+      3.39
+     ]
+    },
+    {
+     "n": "Cuenta corriente",
+     "v": "+USD 2.214 M",
+     "p": "2.º trim. 26",
+     "c": "▲ 1,1 % del PBI",
+     "g": 1,
+     "s": [
+      -1.2,
+      -0.4,
+      0.6,
+      1.1,
+      0.3,
+      -0.2,
+      0.9,
+      1.4,
+      0.8,
+      1.6,
+      1.9,
+      2.21
+     ]
+    }
+   ]
+  },
+  {
+   "l": "F",
+   "nombre": "Trabajo",
+   "freq": "Mensual y trimestral",
+   "items": [
+    {
+     "n": "Desempleo",
+     "v": "7,9 %",
+     "p": "2.º trim. 26",
+     "c": "▲ 0,1 p.p.",
+     "g": -1,
+     "s": [
+      6.2,
+      6.4,
+      7.0,
+      7.6,
+      7.2,
+      6.9,
+      7.4,
+      7.7,
+      7.5,
+      7.6,
+      7.8,
+      7.9
+     ]
+    },
+    {
+     "n": "Empleo privado registrado",
+     "v": "6,10 M",
+     "p": "ago. 26 · SIPA",
+     "c": "▼ 74 mil desde dic. 25",
+     "g": -1,
+     "s": [
+      6.21,
+      6.2,
+      6.19,
+      6.18,
+      6.17,
+      6.16,
+      6.15,
+      6.14,
+      6.13,
+      6.12,
+      6.11,
+      6.1
+     ]
+    },
+    {
+     "n": "Informalidad",
+     "v": "—",
+     "p": "a calcular",
+     "c": "EPH",
+     "g": 0
+    }
+   ]
+  },
+  {
+   "l": "G",
+   "nombre": "Pobreza y distribución",
+   "freq": "Semestral",
+   "items": [
+    {
+     "n": "Pobreza (personas)",
+     "v": "32,3 %",
+     "p": "1.er sem. 26",
+     "c": "▼ 1,1 p.p.",
+     "g": 1,
+     "s": [
+      40.1,
+      41.7,
+      52.9,
+      38.1,
+      31.6,
+      33.4,
+      32.3
+     ]
+    },
+    {
+     "n": "Indigencia",
+     "v": "7,5 %",
+     "p": "1.er sem. 26",
+     "c": "▼ 0,3 p.p.",
+     "g": 1,
+     "s": [
+      9.3,
+      11.9,
+      18.1,
+      8.2,
+      6.9,
+      7.8,
+      7.5
+     ]
+    },
+    {
+     "n": "Coeficiente de Gini",
+     "v": "0,428",
+     "p": "2.º trim. 26",
+     "c": "▼ 0,003",
+     "g": 1,
+     "s": [
+      0.446,
+      0.437,
+      0.467,
+      0.43,
+      0.424,
+      0.431,
+      0.428
+     ]
+    }
+   ]
+  },
+  {
+   "l": "H",
+   "nombre": "Inversión y crédito",
+   "freq": "Trim. y mensual",
+   "items": [
+    {
+     "n": "Inversión bruta fija",
+     "v": "−11,1 % i.a.",
+     "p": "2.º trim. 26",
+     "c": "▼ −0,8 % trimestral",
+     "g": -1,
+     "s": [
+      -4,
+      -9,
+      -15,
+      -12,
+      3,
+      18,
+      22,
+      12,
+      4,
+      -3,
+      -8,
+      -11.1
+     ]
+    },
+    {
+     "n": "Crédito privado / PBI",
+     "v": "—",
+     "p": "a calcular",
+     "c": "stock / PBI nominal",
+     "g": 0
+    },
+    {
+     "n": "Productividad laboral",
+     "v": "—",
+     "p": "a calcular",
+     "c": "PBI / ocupados",
+     "g": 0
+    }
+   ]
+  },
+  {
+   "l": "I",
+   "nombre": "Inserción comercial",
+   "freq": "Trimestral",
+   "items": [
+    {
+     "n": "Exportaciones / PBI",
+     "v": "—",
+     "p": "a calcular",
+     "c": "bienes y servicios",
+     "g": 0
+    }
+   ]
+  }
+ ],
+ "columnas": [
+  [
+   "A",
+   "B"
+  ],
+  [
+   "C",
+   "D",
+   "I"
+  ],
+  [
+   "E"
+  ],
+  [
+   "F",
+   "G"
+  ],
+  [
+   "H",
+   "agenda"
+  ]
+ ],
+ "agenda": [
+  {
+   "d": "Hoy 16 h",
+   "t": "INDEC: inflación de noviembre"
+  },
+  {
+   "d": "Vie 11",
+   "t": "Economía: resultado fiscal de noviembre"
+  },
+  {
+   "d": "18/12",
+   "t": "INDEC: desempleo del 3.er trimestre"
+  },
+  {
+   "d": "22/12",
+   "t": "Córdoba vota su presupuesto"
+  }
+ ],
+ "novedades": [
+  {
+   "f": "INDEC",
+   "x": "Hoy a las 16 h: inflación de noviembre. Octubre fue 2,2 %, 0,3 puntos más que septiembre"
+  },
+  {
+   "f": "BCRA",
+   "x": "Reservas brutas USD 49.167 M al 3/12, USD 997 M menos que un mes antes"
+  },
+  {
+   "f": "Fiscal",
+   "x": "Superávit primario de octubre: $ 1,93 billones (dato a validar)"
+  },
+  {
+   "f": "Empleo",
+   "x": "Asalariados privados: 74 mil menos que en diciembre de 2025 (dato a validar)"
+  }
+ ]
+}

@@ -1,0 +1,317 @@
+{
+ "imagen": {
+  "corte": "Datos al 30 de noviembre",
+  "n": 19,
+  "kicillof": {
+   "pos": 39.0,
+   "neg": 52.4,
+   "rango_neg": [
+    49.0,
+    59.0
+   ],
+   "n": 13
+  },
+  "milei": {
+   "pos": 35.9,
+   "neg": 58.0,
+   "rango_neg": [
+    52.0,
+    64.1
+   ],
+   "n": 19
+  },
+  "mano": [
+   {
+    "c": "Delfos",
+    "k": 49.0,
+    "m": 61.0
+   },
+   {
+    "c": "Zuban Córdoba",
+    "k": 52.4,
+    "m": 64.1
+   },
+   {
+    "c": "Tendencias",
+    "k": 53.5,
+    "m": 63.8
+   },
+   {
+    "c": "AtlasIntel / Bloomberg",
+    "k": 54.0,
+    "m": 62.0
+   },
+   {
+    "c": "QSocial (QMonitor)",
+    "k": 49.0,
+    "m": 57.0
+   },
+   {
+    "c": "Pulso Research",
+    "k": 52.0,
+    "m": 58.7
+   },
+   {
+    "c": "Management & Fit",
+    "k": 49.2,
+    "m": 54.1
+   },
+   {
+    "c": "Analogías",
+    "k": 52.2,
+    "m": 56.7
+   },
+   {
+    "c": "Zentrix",
+    "k": 54.0,
+    "m": 58.0
+   },
+   {
+    "c": "Giacobbe",
+    "k": 53.5,
+    "m": 56.8
+   },
+   {
+    "c": "D'Alessio IROL–Berensztein",
+    "k": 59.0,
+    "m": 62.0
+   },
+   {
+    "c": "Arena Pública",
+    "k": 50.0,
+    "m": 53.0
+   },
+   {
+    "c": "Proyección Consultores",
+    "k": 55.0,
+    "m": 56.1
+   }
+  ],
+  "k_menos_rechazo": 13
+ },
+ "demandas": {
+  "corte": "2026-09",
+  "publicado": "2026-10-27",
+  "alertas": [
+   {
+    "prov": "Buenos Aires",
+    "tema": "Sin agua",
+    "pct": "+650%",
+    "q": "corte de agua bahia blanca",
+    "nota": "El salto lo explican cortes localizados: Bahía Blanca y Almirante Brown. Parte de la serie arrastra búsquedas ajenas («sin marca de agua»), por eso conviene confirmarlo en medios locales."
+   },
+   {
+    "prov": "Córdoba",
+    "tema": "Sin agua",
+    "pct": "+200%",
+    "q": "cooperativa de agua villa maria",
+    "nota": "Señal chica: apunta a cooperativas de agua de Villa María y Mina Clavero."
+   },
+   {
+    "prov": "Buenos Aires",
+    "tema": "Paro docente",
+    "pct": "salto",
+    "q": "paro docente 7 y 8 de septiembre",
+    "nota": "Paros con fecha: 12 y 26 de agosto, 7 y 8 de septiembre, y uno anunciado para el 1 de octubre."
+   },
+   {
+    "prov": "Buenos Aires",
+    "tema": "Alquiler",
+    "pct": "+350%",
+    "q": "desalojo express",
+    "nota": "La suba viene del debate sobre desalojos («desalojo express», «ley de desalojo») y del cálculo de aumentos por IPC."
+   },
+   {
+    "prov": "Ciudad de Buenos Aires",
+    "tema": "Alquiler",
+    "pct": "+170%",
+    "q": "desalojo express",
+    "nota": "Mismo patrón que en Buenos Aires: desalojo express y ajuste por IPC."
+   },
+   {
+    "prov": "Chaco",
+    "tema": "Deudas",
+    "pct": "salto",
+    "q": "consolidación de la deuda",
+    "nota": "Tema mixto: además de deudas personales aparece «consolidación de la deuda». En todo el país «deudas» mezcla central de deudores y deudas de patente."
+   },
+   {
+    "prov": "Buenos Aires",
+    "tema": "Tarifa de luz",
+    "pct": "salto",
+    "q": "cortes de luz la plata",
+    "nota": "Lo que crece en torno a la luz son cortes en La Plata, más que la tarifa."
+   }
+  ]
+ },
+ "provincias": [
+  {
+   "p": "Buenos Aires",
+   "pob": 36.9,
+   "des": 8.8,
+   "indg": 9.9,
+   "ficha": ""
+  },
+  {
+   "p": "Ciudad de Buenos Aires",
+   "pob": 11.1,
+   "des": 5.6,
+   "indg": 1.5,
+   "ficha": ""
+  },
+  {
+   "p": "Catamarca",
+   "pob": 37.3,
+   "des": 6.4,
+   "indg": 8.3,
+   "ficha": ""
+  },
+  {
+   "p": "Chaco",
+   "pob": 48.6,
+   "des": 7.5,
+   "indg": 17.3,
+   "ficha": ""
+  },
+  {
+   "p": "Chubut",
+   "pob": 37.2,
+   "des": 9.2,
+   "indg": 3.7,
+   "ficha": ""
+  },
+  {
+   "p": "Córdoba",
+   "pob": 31.1,
+   "des": 10.5,
+   "indg": 7.0,
+   "ficha": "6/12"
+  },
+  {
+   "p": "Corrientes",
+   "pob": 41.0,
+   "des": 9.1,
+   "indg": 8.6,
+   "ficha": ""
+  },
+  {
+   "p": "Entre Ríos",
+   "pob": 34.3,
+   "des": 6.7,
+   "indg": 6.0,
+   "ficha": ""
+  },
+  {
+   "p": "Formosa",
+   "pob": 29.9,
+   "des": 4.8,
+   "indg": 5.9,
+   "ficha": ""
+  },
+  {
+   "p": "Jujuy",
+   "pob": 27.6,
+   "des": 3.4,
+   "indg": 1.4,
+   "ficha": ""
+  },
+  {
+   "p": "La Pampa",
+   "pob": 25.4,
+   "des": 6.7,
+   "indg": 4.9,
+   "ficha": ""
+  },
+  {
+   "p": "La Rioja",
+   "pob": 38.4,
+   "des": 4.5,
+   "indg": 4.7,
+   "ficha": ""
+  },
+  {
+   "p": "Mendoza",
+   "pob": 36.9,
+   "des": 8.1,
+   "indg": 7.3,
+   "ficha": ""
+  },
+  {
+   "p": "Misiones",
+   "pob": 42.2,
+   "des": 5.9,
+   "indg": 8.2,
+   "ficha": ""
+  },
+  {
+   "p": "Neuquén",
+   "pob": 19.6,
+   "des": 3.2,
+   "indg": 2.8,
+   "ficha": ""
+  },
+  {
+   "p": "Río Negro",
+   "pob": 33.2,
+   "des": 0.7,
+   "indg": 5.2,
+   "ficha": "8/12"
+  },
+  {
+   "p": "Salta",
+   "pob": 29.7,
+   "des": 4.3,
+   "indg": 4.4,
+   "ficha": ""
+  },
+  {
+   "p": "San Juan",
+   "pob": 36.8,
+   "des": 3.2,
+   "indg": 1.6,
+   "ficha": ""
+  },
+  {
+   "p": "San Luis",
+   "pob": 35.7,
+   "des": 2.6,
+   "indg": 3.1,
+   "ficha": ""
+  },
+  {
+   "p": "Santa Cruz",
+   "pob": 25.6,
+   "des": 8.8,
+   "indg": 2.6,
+   "ficha": ""
+  },
+  {
+   "p": "Santa Fe",
+   "pob": 23.1,
+   "des": 11.5,
+   "indg": 6.2,
+   "ficha": ""
+  },
+  {
+   "p": "Santiago del Estero",
+   "pob": 38.5,
+   "des": 0.9,
+   "indg": 3.9,
+   "ficha": ""
+  },
+  {
+   "p": "Tierra del Fuego",
+   "pob": 25.9,
+   "des": 8.1,
+   "indg": 3.1,
+   "ficha": ""
+  },
+  {
+   "p": "Tucumán",
+   "pob": 27.9,
+   "des": 5.5,
+   "indg": 4.4,
+   "ficha": ""
+  }
+ ]
+}
