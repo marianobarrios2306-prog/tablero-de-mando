@@ -61,7 +61,7 @@ header{height:86px;flex:none;display:flex;align-items:center;gap:28px;padding:0 
 .ag{flex:1 1 0;min-height:0;display:flex;gap:12px;align-items:center;background:#031A57;border-radius:6px;padding:4px 12px}
 .ag b{flex:none;width:62px;font:700 19px "Roboto Condensed",Arial;color:#48C3EB}.ag span{font-size:15px;line-height:1.25}
 .up{color:#48C3EB}.dn{color:#F794C5}.ne{color:#AFC2F0}
-#p2{display:none;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1fr);gap:18px;padding:16px 20px 12px}
+#p2{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:18px;padding:16px 20px 12px}
 #p2.on{display:grid}
 .k{display:flex;flex-direction:column;gap:10px;min-height:0}
 .kh{flex:none;display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:2px solid #004DFF;padding-bottom:4px}
@@ -122,12 +122,14 @@ footer>i{flex:none;padding:0 20px;font-style:normal;font-size:14px;color:#9FB4E8
 <div class="scr" id="p2">
 <section class="k"><div class="kh"><h2>Imagen política</h2><span id="imgCorte"></span></div><div class="cand" id="cand"></div>
 <div class="cd mano"><div class="kh" style="border:0;padding:0"><h3 style="margin:0;font:700 20px 'Roboto Condensed',Arial">Imagen negativa en la misma encuesta</h3><span><b style="color:#004DFF">●</b> Kicillof <b style="color:#D6408F">●</b> Milei</span></div><div class="mano" id="mano"></div></div></section>
-<section class="k"><div class="kh"><h2>Encuestas nuevas</h2><span>Google Noticias · cada 10 min</span></div><div id="encs" style="display:flex;flex-direction:column;gap:8px"></div>
-<div class="kh"><h2>Demandas sociales</h2><span id="demCorte" style="color:#9A5B00;font-weight:700"></span></div><div class="lista" id="dem"></div></section>
-<section class="k"><div class="kh"><h2>Provincias</h2><span id="provSrc">pobreza EPH · imagen negativa</span></div>
+<section class="k"><div class="kh"><h2>Imagen positiva por provincia</h2><span id="provSrcPos"></span></div>
 <div class="pr" style="flex:none"><span style="font-size:13px;color:#4A565C">Provincia</span><span style="font-size:13px;color:#4A565C">Pobreza</span><em style="font-size:13px;color:#4A565C">%</em><em style="font-size:13px;color:#D6408F;font-weight:700">Milei</em><em style="font-size:13px;color:#004DFF;font-weight:700">Kicillof</em><span></span></div>
-<div class="lista" id="provs" style="gap:4px"></div>
-<span id="provPie" style="font-size:13px;color:#4A565C"><b style="color:#004DFF">●</b> ficha al día · <b style="color:#BDCCD4">●</b> por actualizar · clic: abre la ficha</span></section>
+<div class="lista" id="provsPos" style="gap:4px"></div>
+<span style="font-size:13px;color:#4A565C">en negrita, quien mide más · <b style="color:#004DFF">●</b> ficha al día · <b style="color:#BDCCD4">●</b> por actualizar · clic: abre la ficha</span></section>
+<section class="k"><div class="kh"><h2>Imagen negativa por provincia</h2><span id="provSrcNeg"></span></div>
+<div class="pr" style="flex:none"><span style="font-size:13px;color:#4A565C">Provincia</span><span style="font-size:13px;color:#4A565C">Pobreza</span><em style="font-size:13px;color:#4A565C">%</em><em style="font-size:13px;color:#D6408F;font-weight:700">Milei</em><em style="font-size:13px;color:#004DFF;font-weight:700">Kicillof</em><span></span></div>
+<div class="lista" id="provsNeg" style="gap:4px"></div>
+<span style="font-size:13px;color:#4A565C">en negrita, quien mide menos · <b style="color:#004DFF">●</b> ficha al día · <b style="color:#BDCCD4">●</b> por actualizar · clic: abre la ficha</span></section>
 </div>
 <footer><b>Novedades</b><div id="tkw"><div id="tk"></div></div><i id="pie"></i></footer>
 </div>
@@ -255,18 +257,16 @@ function pintarP2() {
   $('cand').innerHTML = [['Axel Kicillof', im.kicillof, '#004DFF'], ['Javier Milei', im.milei, '#D6408F']].map(([n, x, c]) => `<div class="cd"><b>${n}</b><div class="nums"><div><small>Negativa</small><span class="ng" style="color:${c}">${f1(x.neg)} %</span></div><div><small>Positiva</small><span class="ps">${f1(x.pos)} %</span></div></div><small>Negativa entre ${f1(x.rango_neg[0])} y ${f1(x.rango_neg[1])} % (${x.n} encuestas)</small></div>`).join('');
   const X = (v) => Math.max(0, Math.min(100, (v - 45) / 20 * 100));
   $('mano').innerHTML = `<div class="mr" style="flex:none"><span></span><span style="display:flex;justify-content:space-between;font-size:13px;color:#4A565C"><span>45 %</span><span>55 %</span><span>65 %</span></span><b style="font:400 13px Roboto;color:#4A565C">brecha</b></div>` + im.mano.map((r) => `<div class="mr"><span>${esc(r.c)}</span><div class="trk"><i style="top:6px;height:3px;left:${X(Math.min(r.k, r.m))}%;width:${Math.abs(X(r.m) - X(r.k))}%;background:#BDCCD4"></i><i style="top:0;width:14px;height:14px;border-radius:50%;margin-left:-7px;left:${X(r.k)}%;background:#004DFF"></i><i style="top:0;width:14px;height:14px;border-radius:50%;margin-left:-7px;left:${X(r.m)}%;background:#D6408F"></i></div><b>${sgn(r.m - r.k, 1)}</b></div>`).join('');
-  const enc = ((estado && estado.noticias_nuevas) || []).filter((x) => x.grupo === 'Encuesta nueva').slice(0, 3);
-  $('encs').innerHTML = enc.length ? enc.map((e) => `<div class="en"><b>${esc(e.titulo)}</b><span>${esc(e.medio)} · ${esc(e.hora.slice(8, 10) + '/' + e.hora.slice(5, 7) + ' ' + e.hora.slice(11, 16))}</span></div>`).join('') : '<div class="en"><b>Sin encuestas nuevas desde el último corte</b><span>el vigía revisa cada 10 minutos</span></div>';
-  const dm = seg.demandas; $('demCorte').textContent = `Corte de ${MES[+dm.corte.slice(5, 7) - 1].replace('.', '')} ${dm.corte.slice(0, 4)}: atrasado`;
-  $('dem').innerHTML = dm.alertas.map((a) => `<div class="cd al"><b>${esc(a.tema)} <em>· ${esc(a.prov)}</em></b><strong>${esc(a.pct)}</strong><span>${esc(a.q)}</span></div>`).join('');
-  const ps = seg.provincias.slice().sort((a, b) => b.pob - a.pob);
-  const ip = seg.img_prov || {};
-  $('provSrc').textContent = 'pobreza EPH · imagen negativa' + (ip.fuente ? ` (${ip.fuente}, ${ip.campo})` : ': sin fuente todavía');
-  $('provs').innerHTML = ps.map((p) => { const pba = p.p === 'Buenos Aires', c = pba ? '#1A1A1A' : p.pob >= 32.3 ? '#E0559D' : '#5C8BFF';
-    const im = p.img || {}, mn = im.milei_neg, kn = im.kicillof_neg, gm = mn != null && kn != null && mn < kn, gk = mn != null && kn != null && kn < mn;
-    const cel = (v, g, col) => `<span class="im${g ? ' gana' : ''}" style="${g ? 'color:' + col : ''}">${v == null ? '—' : f1(v)}</span>`;
-    const tag = p.url ? 'a' : 'div', href = p.url ? ` href="${esc(p.url)}" target="_blank" rel="noopener" title="Abrir la ficha de ${esc(p.p)}"` : '';
-    return `<${tag} class="pr"${href} style="background:${pba ? '#FDF3C4' : 'transparent'}"><span style="font-weight:${pba ? 700 : 400}">${esc(p.p === 'Ciudad de Buenos Aires' ? 'CABA' : p.p)}</span><div class="bar"><i style="width:${p.pob / 50 * 100}%;background:${c}"></i></div><b>${f1(p.pob)}</b>${cel(mn, gm, '#D6408F')}${cel(kn, gk, '#004DFF')}<span class="fd" style="background:${p.ficha ? '#004DFF' : p.url ? '#BDCCD4' : 'transparent'}"></span></${tag}>`; }).join('');
+  const ps = seg.provincias.slice().sort((a, b) => b.pob - a.pob), ip = seg.img_prov || {};
+  const src = ip.fuente ? `${ip.fuente}, ${ip.campo}` : 'sin fuente todavía';
+  [['Pos', '_pos', 1], ['Neg', '_neg', -1]].forEach(([K, suf, mejor]) => {
+    $('provSrc' + K).textContent = `pobreza EPH · ${src}`;
+    $('provs' + K).innerHTML = ps.map((p) => { const pba = p.p === 'Buenos Aires', c = pba ? '#1A1A1A' : p.pob >= 32.3 ? '#E0559D' : '#5C8BFF';
+      const im = p.img || {}, mv = im['milei' + suf], kv = im['kicillof' + suf], ok = mv != null && kv != null, gm = ok && (mv - kv) * mejor > 0, gk = ok && (kv - mv) * mejor > 0;
+      const cel = (v, g, col) => `<span class="im${g ? ' gana' : ''}" style="${g ? 'color:' + col : ''}">${v == null ? '—' : f1(v)}</span>`;
+      const tag = p.url ? 'a' : 'div', href = p.url ? ` href="${esc(p.url)}" target="_blank" rel="noopener" title="Abrir la ficha de ${esc(p.p)}"` : '';
+      return `<${tag} class="pr"${href} style="background:${pba ? '#FDF3C4' : 'transparent'}"><span style="font-weight:${pba ? 700 : 400}">${esc(p.p === 'Ciudad de Buenos Aires' ? 'CABA' : p.p)}</span><div class="bar"><i style="width:${p.pob / 50 * 100}%;background:${c}"></i></div><b>${f1(p.pob)}</b>${cel(mv, gm, '#D6408F')}${cel(kv, gk, '#004DFF')}<span class="fd" style="background:${p.ficha ? '#004DFF' : p.url ? '#BDCCD4' : 'transparent'}"></span></${tag}>`; }).join('');
+  });
 }
 
 /* ---- cabecera, cinta, rotación ---- */
@@ -284,7 +284,7 @@ function pintarCabecera() {
 function mostrar(n) {
   pant = n; tGiro = Date.now();
   $('p1').classList.toggle('on', n === 1); $('p2').classList.toggle('on', n === 2); $('stage').classList.toggle('claro', n === 2);
-  $('sub').textContent = n === 1 ? 'Economía argentina en vivo' : 'Imagen, calle y provincias';
+  $('sub').textContent = n === 1 ? 'Economía argentina en vivo' : 'Imagen política y provincias';
   if (n === 2) pintarP2();
   pintarCabecera();
 }
