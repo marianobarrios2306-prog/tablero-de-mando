@@ -1,4 +1,9 @@
 {
+ "emp_prov": {
+  "fuente": "SIPA vía Secretaría de Política Económica (datos.gob.ar), desestacionalizado",
+  "periodo": "2026-08",
+  "url": "https://datos.gob.ar/dataset/sspm-asalariados-registrados-sector-privado-por-provincia"
+ },
  "imagen": {
   "corte": "Datos al 30 de noviembre",
   "n": 19,
@@ -150,6 +155,12 @@
    "pob": 36.9,
    "des": 8.8,
    "indg": 9.9,
+   "mor": 20.17,
+   "emp": {
+    "sipa_miles": 1911.5,
+    "sipa_ia": -3.1,
+    "sipa_dic": -1.9
+   },
    "ficha": "",
    "url": "",
    "img": {
@@ -164,6 +175,12 @@
    "pob": 11.1,
    "des": 5.6,
    "indg": 1.5,
+   "mor": 11.71,
+   "emp": {
+    "sipa_miles": 1485.8,
+    "sipa_ia": -1.1,
+    "sipa_dic": -0.7
+   },
    "ficha": "",
    "url": "",
    "img": {
@@ -178,6 +195,12 @@
    "pob": 37.3,
    "des": 6.4,
    "indg": 8.3,
+   "mor": 21.51,
+   "emp": {
+    "sipa_miles": 34.8,
+    "sipa_ia": -3.1,
+    "sipa_dic": -0.2
+   },
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#catamarca",
    "img": {
@@ -192,6 +215,12 @@
    "pob": 48.6,
    "des": 7.5,
    "indg": 17.3,
+   "mor": 19.04,
+   "emp": {
+    "sipa_miles": 69.1,
+    "sipa_ia": -4.1,
+    "sipa_dic": -2.1
+   },
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#chaco",
    "img": {
@@ -206,6 +235,12 @@
    "pob": 37.2,
    "des": 9.2,
    "indg": 3.7,
+   "mor": 18.44,
+   "emp": {
+    "sipa_miles": 87.5,
+    "sipa_ia": -4.4,
+    "sipa_dic": -3.4
+   },
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#chubut",
    "img": {
@@ -220,6 +255,12 @@
    "pob": 31.1,
    "des": 10.5,
    "indg": 7.0,
+   "mor": 15.06,
+   "emp": {
+    "sipa_miles": 511.0,
+    "sipa_ia": -2.2,
+    "sipa_dic": -1.1
+   },
    "ficha": "6/12",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#cordoba",
    "img": {
@@ -234,6 +275,12 @@
    "pob": 41.0,
    "des": 9.1,
    "indg": 8.6,
+   "mor": 19.38,
+   "emp": {
+    "sipa_miles": 75.4,
+    "sipa_ia": -4.7,
+    "sipa_dic": -3.2
+   },
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#corrientes",
    "img": {
@@ -248,6 +295,12 @@
    "pob": 34.3,
    "des": 6.7,
    "indg": 6.0,
+   "mor": 13.3,
+   "emp": {
+    "sipa_miles": 134.4,
+    "sipa_ia": -1.5,
+    "sipa_dic": -1.1
+   },
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#entre-rios",
    "img": {
@@ -262,6 +315,12 @@
    "pob": 29.9,
    "des": 4.8,
    "indg": 5.9,
+   "mor": 19.58,
+   "emp": {
+    "sipa_miles": 21.9,
+    "sipa_ia": -3.5,
+    "sipa_dic": -0.8
+   },
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#formosa",
    "img": {
@@ -276,6 +335,12 @@
    "pob": 27.6,
    "des": 3.4,
    "indg": 1.4,
+   "mor": 17.65,
+   "emp": {
+    "sipa_miles": 56.9,
+    "sipa_ia": -3.3,
+    "sipa_dic": -2.4
+   },
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#jujuy",
    "img": {
@@ -290,6 +355,12 @@
    "pob": 25.4,
    "des": 6.7,
    "indg": 4.9,
+   "mor": 9.01,
+   "emp": {
+    "sipa_miles": 38.3,
+    "sipa_ia": -1.8,
+    "sipa_dic": -0.6
+   },
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#la-pampa",
    "img": {
@@ -304,6 +375,12 @@
    "pob": 38.4,
    "des": 4.5,
    "indg": 4.7,
+   "mor": 23.99,
+   "emp": {
+    "sipa_miles": 28.2,
+    "sipa_ia": -3.2,
+    "sipa_dic": -1.0
+   },
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#la-rioja",
    "img": {
@@ -318,6 +395,12 @@
    "pob": 36.9,
    "des": 8.1,
    "indg": 7.3,
+   "mor": 18.55,
+   "emp": {
+    "sipa_miles": 233.8,
+    "sipa_ia": -5.0,
+    "sipa_dic": -3.3
+   },
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#mendoza",
    "img": {
@@ -332,6 +415,12 @@
    "pob": 42.2,
    "des": 5.9,
    "indg": 8.2,
+   "mor": 18.69,
+   "emp": {
+    "sipa_miles": 96.4,
+    "sipa_ia": -4.9,
+    "sipa_dic": -2.3
+   },
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#misiones",
    "img": {
@@ -346,6 +435,12 @@
    "pob": 19.6,
    "des": 3.2,
    "indg": 2.8,
+   "mor": 15.58,
+   "emp": {
+    "sipa_miles": 157.1,
+    "sipa_ia": 6.1,
+    "sipa_dic": 5.2
+   },
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#neuquen",
    "img": {
@@ -360,6 +455,12 @@
    "pob": 33.2,
    "des": 0.7,
    "indg": 5.2,
+   "mor": 16.49,
+   "emp": {
+    "sipa_miles": 114.5,
+    "sipa_ia": 3.1,
+    "sipa_dic": 1.8
+   },
    "ficha": "8/12",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#rio-negro",
    "img": {
@@ -374,6 +475,12 @@
    "pob": 29.7,
    "des": 4.3,
    "indg": 4.4,
+   "mor": 19.13,
+   "emp": {
+    "sipa_miles": 119.4,
+    "sipa_ia": -1.7,
+    "sipa_dic": -0.6
+   },
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#salta",
    "img": {
@@ -388,6 +495,12 @@
    "pob": 36.8,
    "des": 3.2,
    "indg": 1.6,
+   "mor": 20.49,
+   "emp": {
+    "sipa_miles": 80.7,
+    "sipa_ia": 0.8,
+    "sipa_dic": -0.1
+   },
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#san-juan",
    "img": {
@@ -402,6 +515,12 @@
    "pob": 35.7,
    "des": 2.6,
    "indg": 3.1,
+   "mor": 22.24,
+   "emp": {
+    "sipa_miles": 50.5,
+    "sipa_ia": -3.0,
+    "sipa_dic": -0.8
+   },
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#san-luis",
    "img": {
@@ -416,6 +535,12 @@
    "pob": 25.6,
    "des": 8.8,
    "indg": 2.6,
+   "mor": 21.93,
+   "emp": {
+    "sipa_miles": 50.4,
+    "sipa_ia": -2.8,
+    "sipa_dic": -1.1
+   },
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#santa-cruz",
    "img": {
@@ -430,6 +555,12 @@
    "pob": 23.1,
    "des": 11.5,
    "indg": 6.2,
+   "mor": 14.29,
+   "emp": {
+    "sipa_miles": 503.0,
+    "sipa_ia": -1.6,
+    "sipa_dic": -1.2
+   },
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#santa-fe",
    "img": {
@@ -444,6 +575,12 @@
    "pob": 38.5,
    "des": 0.9,
    "indg": 3.9,
+   "mor": 18.52,
+   "emp": {
+    "sipa_miles": 48.6,
+    "sipa_ia": -4.9,
+    "sipa_dic": -4.5
+   },
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#santiago-del-estero",
    "img": {
@@ -458,6 +595,12 @@
    "pob": 25.9,
    "des": 8.1,
    "indg": 3.1,
+   "mor": 19.3,
+   "emp": {
+    "sipa_miles": 30.7,
+    "sipa_ia": -13.2,
+    "sipa_dic": -9.6
+   },
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#tierra-del-fuego",
    "img": {
@@ -472,6 +615,12 @@
    "pob": 27.9,
    "des": 5.5,
    "indg": 4.4,
+   "mor": 20.32,
+   "emp": {
+    "sipa_miles": 161.2,
+    "sipa_ia": 0.7,
+    "sipa_dic": 1.4
+   },
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#tucuman",
    "img": {
