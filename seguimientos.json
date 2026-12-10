@@ -226,7 +226,7 @@
     "sipa_dic": -0.2
    },
    "ficha": "",
-   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#catamarca",
+   "url": "fichas/catamarca.pdf",
    "img": {
     "milei_pos": 37.7,
     "milei_neg": 58.3,
@@ -250,7 +250,7 @@
     "sipa_dic": -2.1
    },
    "ficha": "",
-   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#chaco",
+   "url": "fichas/chaco.pdf",
    "img": {
     "milei_pos": 33.1,
     "milei_neg": 65.7,
@@ -274,7 +274,7 @@
     "sipa_dic": -3.4
    },
    "ficha": "",
-   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#chubut",
+   "url": "fichas/chubut.pdf",
    "img": {
     "milei_pos": 39.1,
     "milei_neg": 57.9,
@@ -298,7 +298,7 @@
     "sipa_dic": -1.1
    },
    "ficha": "6/12",
-   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#cordoba",
+   "url": "fichas/cordoba.pdf",
    "img": {
     "milei_pos": 53.8,
     "milei_neg": 42.9,
@@ -322,7 +322,7 @@
     "sipa_dic": -3.2
    },
    "ficha": "",
-   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#corrientes",
+   "url": "fichas/corrientes.pdf",
    "img": {
     "milei_pos": 35.5,
     "milei_neg": 62.5,
@@ -346,7 +346,7 @@
     "sipa_dic": -1.1
    },
    "ficha": "",
-   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#entre-rios",
+   "url": "fichas/entre-rios.pdf",
    "img": {
     "milei_pos": 35.8,
     "milei_neg": 60.4,
@@ -370,7 +370,7 @@
     "sipa_dic": -0.8
    },
    "ficha": "",
-   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#formosa",
+   "url": "fichas/formosa.pdf",
    "img": {
     "milei_pos": 22.5,
     "milei_neg": 72.3,
@@ -394,7 +394,7 @@
     "sipa_dic": -2.4
    },
    "ficha": "",
-   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#jujuy",
+   "url": "fichas/jujuy.pdf",
    "img": {
     "milei_pos": 35.7,
     "milei_neg": 60.9,
@@ -418,7 +418,7 @@
     "sipa_dic": -0.6
    },
    "ficha": "",
-   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#la-pampa",
+   "url": "fichas/la-pampa.pdf",
    "img": {
     "milei_pos": 35.6,
     "milei_neg": 62.8,
@@ -442,7 +442,7 @@
     "sipa_dic": -1.0
    },
    "ficha": "",
-   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#la-rioja",
+   "url": "fichas/la-rioja.pdf",
    "img": {
     "milei_pos": 36.5,
     "milei_neg": 60.2,
@@ -466,7 +466,7 @@
     "sipa_dic": -3.3
    },
    "ficha": "",
-   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#mendoza",
+   "url": "fichas/mendoza.pdf",
    "img": {
     "milei_pos": 52.6,
     "milei_neg": 46.1,
@@ -490,7 +490,7 @@
     "sipa_dic": -2.3
    },
    "ficha": "",
-   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#misiones",
+   "url": "fichas/misiones.pdf",
    "img": {
     "milei_pos": 31.8,
     "milei_neg": 64.0,
@@ -514,7 +514,7 @@
     "sipa_dic": 5.2
    },
    "ficha": "",
-   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#neuquen",
+   "url": "fichas/neuquen.pdf",
    "img": {
     "milei_pos": 48.5,
     "milei_neg": 47.0,
@@ -538,7 +538,7 @@
     "sipa_dic": 1.8
    },
    "ficha": "8/12",
-   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#rio-negro",
+   "url": "fichas/rio-negro.pdf",
    "img": {
     "milei_pos": 34.1,
     "milei_neg": 63.7,
@@ -562,7 +562,7 @@
     "sipa_dic": -0.6
    },
    "ficha": "",
-   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#salta",
+   "url": "fichas/salta.pdf",
    "img": {
     "milei_pos": 42.3,
     "milei_neg": 55.6,
@@ -586,7 +586,7 @@
     "sipa_dic": -0.1
    },
    "ficha": "",
-   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#san-juan",
+   "url": "fichas/san-juan.pdf",
    "img": {
     "milei_pos": 35.3,
     "milei_neg": 61.0,
@@ -610,7 +610,7 @@
     "sipa_dic": -0.8
    },
    "ficha": "",
-   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#san-luis",
+   "url": "fichas/san-luis.pdf",
    "img": {
     "milei_pos": 40.5,
     "milei_neg": 54.6,
@@ -634,7 +634,7 @@
     "sipa_dic": -1.1
    },
    "ficha": "",
-   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#santa-cruz",
+   "url": "fichas/santa-cruz.pdf",
    "img": {
     "milei_pos": 31.6,
     "milei_neg": 67.1,
@@ -658,7 +658,7 @@
     "sipa_dic": -1.2
    },
    "ficha": "",
-   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#santa-fe",
+   "url": "fichas/santa-fe.pdf",
    "img": {
     "milei_pos": 39.0,
     "milei_neg": 57.7,
@@ -682,7 +682,7 @@
     "sipa_dic": -4.5
    },
    "ficha": "",
-   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#santiago-del-estero",
+   "url": "fichas/santiago-del-estero.pdf",
    "img": {
     "milei_pos": 19.8,
     "milei_neg": 78.8,
@@ -706,7 +706,7 @@
     "sipa_dic": -9.6
    },
    "ficha": "",
-   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#tierra-del-fuego",
+   "url": "fichas/tierra-del-fuego.pdf",
    "img": {
     "milei_pos": 31.4,
     "milei_neg": 65.8,
@@ -730,7 +730,7 @@
     "sipa_dic": 1.4
    },
    "ficha": "",
-   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#tucuman",
+   "url": "fichas/tucuman.pdf",
    "img": {
     "milei_pos": 35.2,
     "milei_neg": 60.1,

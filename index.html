@@ -182,7 +182,7 @@ html.tc,html.tc body{background:#E9EEF8}
 <div class="scr" id="p2">
 <section class="k"><div class="kh"><h2>Imagen política</h2><span id="imgCorte"></span></div><div class="cand" id="cand"></div>
 <div class="cd mano"><div class="kh" style="border:0;padding:0"><h3 style="margin:0;font:700 20px 'Roboto Condensed',Arial">Imagen negativa en la misma encuesta</h3><span><b style="color:#004DFF">●</b> Kicillof <b style="color:#D6408F">●</b> Milei</span></div><div class="mano" id="mano"></div></div></section>
-<section class="k" style="grid-column:span 2"><div class="kh"><h2>Provincias</h2><span>ordenadas por pobreza · color: posición frente a las demás provincias · clic: abre la ficha</span></div>
+<section class="k" style="grid-column:span 2"><div class="kh"><h2>Provincias</h2><span>ordenadas por pobreza · color: posición frente a las demás provincias · clic: descarga la ficha en PDF</span></div>
 <div class="lec" id="lec"></div>
 <div class="pv pg"><span></span><em style="grid-column:2/5">Condiciones sociales</em><em style="grid-column:5/7">Crédito y empleo</em><em style="grid-column:7/8">Producción</em><em style="grid-column:8/10" class="gi">Imagen positiva</em><span></span></div>
 <div class="pv ph"><span><b>Provincia</b></span><em><b>Pobreza</b><small>% personas · 1S 26</small></em><em><b>Indigencia</b><small>% · 1S 26</small></em><em><b>Desocupación</b><small>% · 2T 26</small></em><em><b>Morosidad</b><small>% del monto · oct 26</small></em><em><b>Empleo privado</b><small>var. i.a. · ago 26</small></em><em><b>Exportaciones</b><small>USD M · 2025</small></em><em class="dh"><span><b style="color:#D6408F">● Milei</b>  <b style="color:#004DFF">● Kicillof</b></span><small id="escala"></small></em><em><b>Ventaja</b><small>Kicillof − Milei</small></em><span></span></div>
@@ -327,7 +327,7 @@ function pintarP2() {
     return `<span class="db"><div>${gl}<i class="ln" style="left:${XI(a)}%;width:${XI(b) - XI(a)}%"></i><i class="pt" style="left:${XI(m)}%;background:#D6408F"></i><i class="pt" style="left:${XI(k)}%;background:#004DFF"></i>`
       + `<span class="lb" style="right:calc(${100 - XI(a)}% + 11px);color:${ca}">${f1(a)}</span><span class="lb" style="left:calc(${XI(b)}% + 11px);color:${cb}">${f1(b)}</span></div></span>`; };
   const fila = (p, tot) => { const pba = p.p === 'Buenos Aires', e = p.emp ? p.emp.sipa_ia : null, x = p.expo ? p.expo.expo : null, v = vent(p);
-    const tag = p.url ? 'a' : 'div', href = p.url ? ` href="${esc(p.url)}" target="_blank" rel="noopener" title="Abrir la ficha de ${esc(p.p)}"` : '';
+    const tag = p.url ? 'a' : 'div', href = p.url ? ` href="${esc(p.url)}" download="Ficha ${esc(p.p)}.pdf" title="Descargar la ficha de ${esc(p.p)} (PDF)"` : '';
     return `<${tag} class="pv${tot ? ' tot' : ''}"${href} style="${pba ? 'background:#FDF3C4' : ''}"><span style="font-weight:${pba || tot ? 700 : 400}">${esc(p.p === 'Ciudad de Buenos Aires' ? 'CABA' : p.p)}</span>`
       + `<span class="n" style="${tot ? '' : malo(p.pob, 'pob')}">${f1(p.pob)}</span><span class="n" style="${tot ? '' : malo(p.indg, 'indg')}">${f1(p.indg)}</span><span class="n" style="${tot ? '' : malo(p.des, 'des')}">${f1(p.des)}</span><span class="n" style="${tot ? '' : malo(p.mor, 'mor')}">${p.mor == null ? '—' : f1(p.mor)}</span>`
       + `<span class="n" style="${tot ? '' : emp(e)}">${e == null ? '—' : sgn(e, 1) + ' %'}</span>`
