@@ -112,7 +112,7 @@ if (ID.startsWith('m:') && ALIAS[decodeURIComponent(ID.slice(2))]) ID = ALIAS[de
 let def = R[ID], base = [], ipc = null, may = null, infia = null, rango = '5a', trf = 'nivel', log = false, mm = false, hit = true, prim = true;
 
 async function desdeMacro(nombre) {
-  const m = await J('macro.json?t=' + Date.now());
+  const src = /^[\w-]+\.json$/.test(Q.get('src') || '') ? Q.get('src') : 'macro.json', m = await J(src + '?t=' + Date.now());
   for (const b of m.bloques) for (const i of b.items) if (i.n === nombre) {
     const s = (i.s || []).map((v, k) => ({ d: null, v, k, l: (i.sl || [])[k] || '' })), su = i.su || '';
     const dec = Math.min(3, Math.max(0, ...(i.s || [0]).map((v) => (String(v).split('.')[1] || '').length)));
