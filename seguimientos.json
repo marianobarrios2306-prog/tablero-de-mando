@@ -150,168 +150,222 @@
    "pob": 36.9,
    "des": 8.8,
    "indg": 9.9,
-   "ficha": ""
+   "ficha": "",
+   "url": "",
+   "img": null
   },
   {
    "p": "Ciudad de Buenos Aires",
    "pob": 11.1,
    "des": 5.6,
    "indg": 1.5,
-   "ficha": ""
+   "ficha": "",
+   "url": "",
+   "img": null
   },
   {
    "p": "Catamarca",
    "pob": 37.3,
    "des": 6.4,
    "indg": 8.3,
-   "ficha": ""
+   "ficha": "",
+   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#catamarca",
+   "img": null
   },
   {
    "p": "Chaco",
    "pob": 48.6,
    "des": 7.5,
    "indg": 17.3,
-   "ficha": ""
+   "ficha": "",
+   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#chaco",
+   "img": null
   },
   {
    "p": "Chubut",
    "pob": 37.2,
    "des": 9.2,
    "indg": 3.7,
-   "ficha": ""
+   "ficha": "",
+   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#chubut",
+   "img": null
   },
   {
    "p": "Córdoba",
    "pob": 31.1,
    "des": 10.5,
    "indg": 7.0,
-   "ficha": "6/12"
+   "ficha": "6/12",
+   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#cordoba",
+   "img": null
   },
   {
    "p": "Corrientes",
    "pob": 41.0,
    "des": 9.1,
    "indg": 8.6,
-   "ficha": ""
+   "ficha": "",
+   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#corrientes",
+   "img": null
   },
   {
    "p": "Entre Ríos",
    "pob": 34.3,
    "des": 6.7,
    "indg": 6.0,
-   "ficha": ""
+   "ficha": "",
+   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#entre-rios",
+   "img": null
   },
   {
    "p": "Formosa",
    "pob": 29.9,
    "des": 4.8,
    "indg": 5.9,
-   "ficha": ""
+   "ficha": "",
+   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#formosa",
+   "img": null
   },
   {
    "p": "Jujuy",
    "pob": 27.6,
    "des": 3.4,
    "indg": 1.4,
-   "ficha": ""
+   "ficha": "",
+   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#jujuy",
+   "img": null
   },
   {
    "p": "La Pampa",
    "pob": 25.4,
    "des": 6.7,
    "indg": 4.9,
-   "ficha": ""
+   "ficha": "",
+   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#la-pampa",
+   "img": null
   },
   {
    "p": "La Rioja",
    "pob": 38.4,
    "des": 4.5,
    "indg": 4.7,
-   "ficha": ""
+   "ficha": "",
+   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#la-rioja",
+   "img": null
   },
   {
    "p": "Mendoza",
    "pob": 36.9,
    "des": 8.1,
    "indg": 7.3,
-   "ficha": ""
+   "ficha": "",
+   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#mendoza",
+   "img": null
   },
   {
    "p": "Misiones",
    "pob": 42.2,
    "des": 5.9,
    "indg": 8.2,
-   "ficha": ""
+   "ficha": "",
+   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#misiones",
+   "img": null
   },
   {
    "p": "Neuquén",
    "pob": 19.6,
    "des": 3.2,
    "indg": 2.8,
-   "ficha": ""
+   "ficha": "",
+   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#neuquen",
+   "img": null
   },
   {
    "p": "Río Negro",
    "pob": 33.2,
    "des": 0.7,
    "indg": 5.2,
-   "ficha": "8/12"
+   "ficha": "8/12",
+   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#rio-negro",
+   "img": null
   },
   {
    "p": "Salta",
    "pob": 29.7,
    "des": 4.3,
    "indg": 4.4,
-   "ficha": ""
+   "ficha": "",
+   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#salta",
+   "img": null
   },
   {
    "p": "San Juan",
    "pob": 36.8,
    "des": 3.2,
    "indg": 1.6,
-   "ficha": ""
+   "ficha": "",
+   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#san-juan",
+   "img": null
   },
   {
    "p": "San Luis",
    "pob": 35.7,
    "des": 2.6,
    "indg": 3.1,
-   "ficha": ""
+   "ficha": "",
+   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#san-luis",
+   "img": null
   },
   {
    "p": "Santa Cruz",
    "pob": 25.6,
    "des": 8.8,
    "indg": 2.6,
-   "ficha": ""
+   "ficha": "",
+   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#santa-cruz",
+   "img": null
   },
   {
    "p": "Santa Fe",
    "pob": 23.1,
    "des": 11.5,
    "indg": 6.2,
-   "ficha": ""
+   "ficha": "",
+   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#santa-fe",
+   "img": null
   },
   {
    "p": "Santiago del Estero",
    "pob": 38.5,
    "des": 0.9,
    "indg": 3.9,
-   "ficha": ""
+   "ficha": "",
+   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#santiago-del-estero",
+   "img": null
   },
   {
    "p": "Tierra del Fuego",
    "pob": 25.9,
    "des": 8.1,
    "indg": 3.1,
-   "ficha": ""
+   "ficha": "",
+   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#tierra-del-fuego",
+   "img": null
   },
   {
    "p": "Tucumán",
    "pob": 27.9,
    "des": 5.5,
    "indg": 4.4,
-   "ficha": ""
+   "ficha": "",
+   "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#tucuman",
+   "img": null
   }
- ]
+ ],
+ "img_prov": {
+  "fuente": null,
+  "campo": null,
+  "pregunta": null,
+  "url": null
+ }
 }
