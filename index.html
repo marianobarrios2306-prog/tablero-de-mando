@@ -104,7 +104,7 @@ a.pr:hover,a.pr:focus-visible{background:#E6EEFF;outline:none}
 .pv.ph em.dh{align-items:center}.pv.ph em.dh b{font-size:14px}
 .pv.ph>span:first-child b{font-size:15px;color:#33414A}
 .pv.tot{flex:1.15 1 0;background:#EEF2FF;box-shadow:inset 0 0 0 1px #C9D6FF}.pv.tot>span:first-child{font-weight:700}
-.lec{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.lec{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .lec>div{background:#fff;border:2px solid #DDE3E6;border-left:5px solid #004DFF;border-radius:8px;padding:8px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center}
 .lec b{font:700 34px/1 "Roboto Condensed",Arial;color:#004DFF;white-space:nowrap}.lec span{font-size:15px;line-height:1.25;color:#1A1A1A}.lec span small{display:block;font-size:12.5px;color:#6B7A82;margin-top:2px}
 .lec>div.m{border-left-color:#D6408F}.lec>div.m b{color:#D6408F}
@@ -302,14 +302,10 @@ function pintarP2() {
   $('provT').innerHTML = fila(tot, true) + ps.map((p) => fila(p)).join('');
   /* lecturas automáticas */
   const conImg = ps.filter((p) => vent(p) != null), kGana = conImg.filter((p) => vent(p) > 0).length;
-  const pr = (() => { const xs = conImg.map((p) => p.pob), ys = conImg.map(vent), n = xs.length, mx = xs.reduce((a, b) => a + b, 0) / n, my = ys.reduce((a, b) => a + b, 0) / n;
-    const c = xs.reduce((a, x, i) => a + (x - mx) * (ys[i] - my), 0), sx = Math.sqrt(xs.reduce((a, x) => a + (x - mx) ** 2, 0)), sy = Math.sqrt(ys.reduce((a, y) => a + (y - my) ** 2, 0)); return c / (sx * sy); })();
   const conE = ps.filter((p) => p.emp), caen = conE.filter((p) => p.emp.sipa_ia < 0), peor = conE.slice().sort((a, b) => a.emp.sipa_ia - b.emp.sipa_ia)[0];
   const conX = ps.filter((p) => p.expo).sort((a, b) => b.expo.expo - a.expo.expo), top3 = conX.slice(0, 3), sh3 = xp.total ? top3.reduce((a, p) => a + p.expo.expo, 0) / xp.total * 100 : null;
-  const rTxt = Math.abs(pr) < 0.3 ? 'La pobreza casi no explica la ventaja de uno u otro' : pr > 0 ? 'A más pobreza, más ventaja de Kicillof' : 'A más pobreza, más ventaja de Milei';
   $('lec').innerHTML = [
     ['', `${kGana}/${conImg.length}`, `provincias donde Kicillof tiene más imagen positiva que Milei`, `CB Global Data, ${ip.campo || ''}`],
-    [Math.abs(pr) >= 0.3 && pr < 0 ? 'm' : '', `r = ${pr >= 0 ? '' : '−'}${nf(Math.abs(pr), 2)}`, rTxt, 'correlación entre pobreza y ventaja de imagen positiva'],
     ['m', `${caen.length}/${conE.length}`, `provincias con menos empleo privado registrado que hace un año`, peor ? `la peor: ${peor.p} ${sgn(peor.emp.sipa_ia, 1)} %` : ''],
     ['', sh3 == null ? '—' : nf(sh3, 0) + ' %', `de las exportaciones 2025 salen de ${top3.map((p) => p.p).join(', ').replace(/, ([^,]*)$/, ' y $1')}`, `total USD ${nf(xp.total)} M · INDEC`]
   ].map(([c, b, t, sm]) => `<div class="${c}"><b>${esc(b)}</b><span>${esc(t)}<small>${esc(sm)}</small></span></div>`).join('');
