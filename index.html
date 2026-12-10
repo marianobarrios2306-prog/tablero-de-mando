@@ -162,8 +162,10 @@ html.tc,html.tc body{background:#E9EEF8}
 .tc footer{background:#fff;border-top-color:#004DFF}.tc #tk span{border-color:#BDCCD4}.tc #tk span b{color:#004DFF}.tc #tk span.a b{color:#E0245E}.tc footer>i{color:#4A565C}
 .tc #det{background:#F3F6FC;border-color:#004DFF}
 /* pantalla completa (botón ⛶ o tecla F; equivale a F11) */
-#full{flex:none;width:46px;height:46px;border-radius:50%;border:2px solid #9DB8FF;background:transparent;color:#fff;font:700 22px/1 Roboto,Arial;cursor:pointer;display:flex;align-items:center;justify-content:center}
-#full:hover,#full:focus-visible{background:#0038C8;outline:2px solid #fff;outline-offset:2px}
+#full{flex:none;border:0;background:transparent;color:#6F86C2;font:400 13px Roboto,Arial;padding:0 18px 0 0;cursor:pointer;white-space:nowrap;opacity:.8}
+#full:hover,#full:focus-visible{color:#fff;opacity:1;outline:none}
+.tc #full{color:#8A97B5}.tc #full:hover{color:#004DFF}
+:fullscreen #full{display:none}
 </style>
 </head>
 <body>
@@ -172,7 +174,6 @@ html.tc,html.tc body{background:#E9EEF8}
 <div class="brand"><b>Tablero de mando</b><span id="sub">Economía argentina en vivo</span></div>
 <div id="ult"><span id="ultTag">Último dato</span><span id="ultTxt">Cargando…</span><span id="ultIr" hidden>Abrir nota ↗</span></div>
 <div class="hcol"><span id="proxN">Próximo dato</span><b id="proxT">—</b></div>
-<button type="button" id="full" aria-label="Pantalla completa" title="Pantalla completa (tecla F o F11)">⛶</button>
 <button type="button" id="tema" aria-label="Cambiar a modo claro" title="Modo claro / oscuro (tecla T)">☀</button>
 <div class="hcol sep"><span><i class="dot" id="dot"></i><span id="frescura">conectando</span></span><span id="reloj">--:--:--</span></div>
 </header>
@@ -188,7 +189,7 @@ html.tc,html.tc body{background:#E9EEF8}
 <div class="lista" id="provT" style="gap:2px"></div>
 <span id="provPie" style="font-size:13px;color:#4A565C;line-height:1.35"></span></section>
 </div>
-<footer><b>Novedades</b><div id="tkw"><div id="tk"></div></div><i id="pie"></i></footer>
+<footer><b>Novedades</b><div id="tkw"><div id="tk"></div></div><i id="pie"></i><button type="button" id="full" title="Pantalla completa (tecla F o F11)">⛶ F11 pantalla completa</button></footer>
 </div>
 <script>
 {
