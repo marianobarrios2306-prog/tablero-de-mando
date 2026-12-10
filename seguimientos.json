@@ -1,4 +1,10 @@
 {
+ "expo_prov": {
+  "fuente": "INDEC, Origen provincial de las exportaciones (ICA dic. 2025, cuadro 10)",
+  "periodo": "2025",
+  "total": 87077,
+  "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_01_26ABE4F7373E.pdf"
+ },
  "emp_prov": {
   "fuente": "SIPA vía Secretaría de Política Económica (datos.gob.ar), desestacionalizado",
   "periodo": "2026-08",
@@ -151,6 +157,10 @@
  },
  "provincias": [
   {
+   "expo": {
+    "expo": 31637.0,
+    "part": 36.3
+   },
    "p": "Buenos Aires",
    "pob": 36.9,
    "des": 8.8,
@@ -171,6 +181,10 @@
    }
   },
   {
+   "expo": {
+    "expo": 409.0,
+    "part": 0.5
+   },
    "p": "Ciudad de Buenos Aires",
    "pob": 11.1,
    "des": 5.6,
@@ -191,6 +205,10 @@
    }
   },
   {
+   "expo": {
+    "expo": 402.0,
+    "part": 0.5
+   },
    "p": "Catamarca",
    "pob": 37.3,
    "des": 6.4,
@@ -211,6 +229,10 @@
    }
   },
   {
+   "expo": {
+    "expo": 235.0,
+    "part": 0.3
+   },
    "p": "Chaco",
    "pob": 48.6,
    "des": 7.5,
@@ -231,6 +253,10 @@
    }
   },
   {
+   "expo": {
+    "expo": 3965.0,
+    "part": 4.6
+   },
    "p": "Chubut",
    "pob": 37.2,
    "des": 9.2,
@@ -251,6 +277,10 @@
    }
   },
   {
+   "expo": {
+    "expo": 10910.0,
+    "part": 12.5
+   },
    "p": "Córdoba",
    "pob": 31.1,
    "des": 10.5,
@@ -271,6 +301,10 @@
    }
   },
   {
+   "expo": {
+    "expo": 335.0,
+    "part": 0.4
+   },
    "p": "Corrientes",
    "pob": 41.0,
    "des": 9.1,
@@ -291,6 +325,10 @@
    }
   },
   {
+   "expo": {
+    "expo": 2097.0,
+    "part": 2.4
+   },
    "p": "Entre Ríos",
    "pob": 34.3,
    "des": 6.7,
@@ -311,6 +349,10 @@
    }
   },
   {
+   "expo": {
+    "expo": 29.0,
+    "part": 0.0
+   },
    "p": "Formosa",
    "pob": 29.9,
    "des": 4.8,
@@ -331,6 +373,10 @@
    }
   },
   {
+   "expo": {
+    "expo": 1251.0,
+    "part": 1.4
+   },
    "p": "Jujuy",
    "pob": 27.6,
    "des": 3.4,
@@ -351,6 +397,10 @@
    }
   },
   {
+   "expo": {
+    "expo": 938.0,
+    "part": 1.1
+   },
    "p": "La Pampa",
    "pob": 25.4,
    "des": 6.7,
@@ -371,6 +421,10 @@
    }
   },
   {
+   "expo": {
+    "expo": 163.0,
+    "part": 0.2
+   },
    "p": "La Rioja",
    "pob": 38.4,
    "des": 4.5,
@@ -391,6 +445,10 @@
    }
   },
   {
+   "expo": {
+    "expo": 1538.0,
+    "part": 1.8
+   },
    "p": "Mendoza",
    "pob": 36.9,
    "des": 8.1,
@@ -411,6 +469,10 @@
    }
   },
   {
+   "expo": {
+    "expo": 533.0,
+    "part": 0.6
+   },
    "p": "Misiones",
    "pob": 42.2,
    "des": 5.9,
@@ -431,6 +493,10 @@
    }
   },
   {
+   "expo": {
+    "expo": 4540.0,
+    "part": 5.2
+   },
    "p": "Neuquén",
    "pob": 19.6,
    "des": 3.2,
@@ -451,6 +517,10 @@
    }
   },
   {
+   "expo": {
+    "expo": 670.0,
+    "part": 0.8
+   },
    "p": "Río Negro",
    "pob": 33.2,
    "des": 0.7,
@@ -471,6 +541,10 @@
    }
   },
   {
+   "expo": {
+    "expo": 1431.0,
+    "part": 1.6
+   },
    "p": "Salta",
    "pob": 29.7,
    "des": 4.3,
@@ -491,6 +565,10 @@
    }
   },
   {
+   "expo": {
+    "expo": 2100.0,
+    "part": 2.4
+   },
    "p": "San Juan",
    "pob": 36.8,
    "des": 3.2,
@@ -511,6 +589,10 @@
    }
   },
   {
+   "expo": {
+    "expo": 686.0,
+    "part": 0.8
+   },
    "p": "San Luis",
    "pob": 35.7,
    "des": 2.6,
@@ -531,6 +613,10 @@
    }
   },
   {
+   "expo": {
+    "expo": 2953.0,
+    "part": 3.4
+   },
    "p": "Santa Cruz",
    "pob": 25.6,
    "des": 8.8,
@@ -551,6 +637,10 @@
    }
   },
   {
+   "expo": {
+    "expo": 16182.0,
+    "part": 18.6
+   },
    "p": "Santa Fe",
    "pob": 23.1,
    "des": 11.5,
@@ -571,6 +661,10 @@
    }
   },
   {
+   "expo": {
+    "expo": 795.0,
+    "part": 0.9
+   },
    "p": "Santiago del Estero",
    "pob": 38.5,
    "des": 0.9,
@@ -591,6 +685,10 @@
    }
   },
   {
+   "expo": {
+    "expo": 490.0,
+    "part": 0.6
+   },
    "p": "Tierra del Fuego",
    "pob": 25.9,
    "des": 8.1,
@@ -611,6 +709,10 @@
    }
   },
   {
+   "expo": {
+    "expo": 966.0,
+    "part": 1.1
+   },
    "p": "Tucumán",
    "pob": 27.9,
    "des": 5.5,
