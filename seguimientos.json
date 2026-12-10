@@ -1,4 +1,10 @@
 {
+ "mora_prov": {
+  "fuente": "Mapa de la Deuda (CEC y Fundación Friedrich Ebert), tasa de mora por monto",
+  "periodo": "2026-10",
+  "nacional": 19.7,
+  "url": "https://mapadeladeuda.ar/familias/informe/"
+ },
  "expo_prov": {
   "fuente": "INDEC, Origen provincial de las exportaciones (ICA dic. 2025, cuadro 10)",
   "periodo": "2025",
@@ -165,7 +171,7 @@
    "pob": 36.9,
    "des": 8.8,
    "indg": 9.9,
-   "mor": 20.17,
+   "mor": 23.0,
    "emp": {
     "sipa_miles": 1911.5,
     "sipa_ia": -3.1,
@@ -189,7 +195,7 @@
    "pob": 11.1,
    "des": 5.6,
    "indg": 1.5,
-   "mor": 11.71,
+   "mor": 12.8,
    "emp": {
     "sipa_miles": 1485.8,
     "sipa_ia": -1.1,
@@ -213,7 +219,7 @@
    "pob": 37.3,
    "des": 6.4,
    "indg": 8.3,
-   "mor": 21.51,
+   "mor": 24.1,
    "emp": {
     "sipa_miles": 34.8,
     "sipa_ia": -3.1,
@@ -237,7 +243,7 @@
    "pob": 48.6,
    "des": 7.5,
    "indg": 17.3,
-   "mor": 19.04,
+   "mor": 22.1,
    "emp": {
     "sipa_miles": 69.1,
     "sipa_ia": -4.1,
@@ -261,7 +267,7 @@
    "pob": 37.2,
    "des": 9.2,
    "indg": 3.7,
-   "mor": 18.44,
+   "mor": 20.6,
    "emp": {
     "sipa_miles": 87.5,
     "sipa_ia": -4.4,
@@ -285,7 +291,7 @@
    "pob": 31.1,
    "des": 10.5,
    "indg": 7.0,
-   "mor": 15.06,
+   "mor": 17.4,
    "emp": {
     "sipa_miles": 511.0,
     "sipa_ia": -2.2,
@@ -309,7 +315,7 @@
    "pob": 41.0,
    "des": 9.1,
    "indg": 8.6,
-   "mor": 19.38,
+   "mor": 22.2,
    "emp": {
     "sipa_miles": 75.4,
     "sipa_ia": -4.7,
@@ -333,7 +339,7 @@
    "pob": 34.3,
    "des": 6.7,
    "indg": 6.0,
-   "mor": 13.3,
+   "mor": 17.1,
    "emp": {
     "sipa_miles": 134.4,
     "sipa_ia": -1.5,
@@ -357,7 +363,7 @@
    "pob": 29.9,
    "des": 4.8,
    "indg": 5.9,
-   "mor": 19.58,
+   "mor": 21.2,
    "emp": {
     "sipa_miles": 21.9,
     "sipa_ia": -3.5,
@@ -381,7 +387,7 @@
    "pob": 27.6,
    "des": 3.4,
    "indg": 1.4,
-   "mor": 17.65,
+   "mor": 18.4,
    "emp": {
     "sipa_miles": 56.9,
     "sipa_ia": -3.3,
@@ -405,7 +411,7 @@
    "pob": 25.4,
    "des": 6.7,
    "indg": 4.9,
-   "mor": 9.01,
+   "mor": 13.6,
    "emp": {
     "sipa_miles": 38.3,
     "sipa_ia": -1.8,
@@ -429,7 +435,7 @@
    "pob": 38.4,
    "des": 4.5,
    "indg": 4.7,
-   "mor": 23.99,
+   "mor": 26.5,
    "emp": {
     "sipa_miles": 28.2,
     "sipa_ia": -3.2,
@@ -453,7 +459,7 @@
    "pob": 36.9,
    "des": 8.1,
    "indg": 7.3,
-   "mor": 18.55,
+   "mor": 21.0,
    "emp": {
     "sipa_miles": 233.8,
     "sipa_ia": -5.0,
@@ -477,7 +483,7 @@
    "pob": 42.2,
    "des": 5.9,
    "indg": 8.2,
-   "mor": 18.69,
+   "mor": 19.3,
    "emp": {
     "sipa_miles": 96.4,
     "sipa_ia": -4.9,
@@ -501,7 +507,7 @@
    "pob": 19.6,
    "des": 3.2,
    "indg": 2.8,
-   "mor": 15.58,
+   "mor": 15.9,
    "emp": {
     "sipa_miles": 157.1,
     "sipa_ia": 6.1,
@@ -525,7 +531,7 @@
    "pob": 33.2,
    "des": 0.7,
    "indg": 5.2,
-   "mor": 16.49,
+   "mor": 18.0,
    "emp": {
     "sipa_miles": 114.5,
     "sipa_ia": 3.1,
@@ -549,7 +555,7 @@
    "pob": 29.7,
    "des": 4.3,
    "indg": 4.4,
-   "mor": 19.13,
+   "mor": 20.9,
    "emp": {
     "sipa_miles": 119.4,
     "sipa_ia": -1.7,
@@ -573,7 +579,7 @@
    "pob": 36.8,
    "des": 3.2,
    "indg": 1.6,
-   "mor": 20.49,
+   "mor": 23.3,
    "emp": {
     "sipa_miles": 80.7,
     "sipa_ia": 0.8,
@@ -597,7 +603,7 @@
    "pob": 35.7,
    "des": 2.6,
    "indg": 3.1,
-   "mor": 22.24,
+   "mor": 26.1,
    "emp": {
     "sipa_miles": 50.5,
     "sipa_ia": -3.0,
@@ -621,7 +627,7 @@
    "pob": 25.6,
    "des": 8.8,
    "indg": 2.6,
-   "mor": 21.93,
+   "mor": 27.1,
    "emp": {
     "sipa_miles": 50.4,
     "sipa_ia": -2.8,
@@ -645,7 +651,7 @@
    "pob": 23.1,
    "des": 11.5,
    "indg": 6.2,
-   "mor": 14.29,
+   "mor": 17.3,
    "emp": {
     "sipa_miles": 503.0,
     "sipa_ia": -1.6,
@@ -669,7 +675,7 @@
    "pob": 38.5,
    "des": 0.9,
    "indg": 3.9,
-   "mor": 18.52,
+   "mor": 24.0,
    "emp": {
     "sipa_miles": 48.6,
     "sipa_ia": -4.9,
@@ -693,7 +699,7 @@
    "pob": 25.9,
    "des": 8.1,
    "indg": 3.1,
-   "mor": 19.3,
+   "mor": 22.5,
    "emp": {
     "sipa_miles": 30.7,
     "sipa_ia": -13.2,
@@ -717,7 +723,7 @@
    "pob": 27.9,
    "des": 5.5,
    "indg": 4.4,
-   "mor": 20.32,
+   "mor": 21.6,
    "emp": {
     "sipa_miles": 161.2,
     "sipa_ia": 0.7,

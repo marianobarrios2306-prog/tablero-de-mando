@@ -46,7 +46,8 @@
       "1T 26",
       "2T 26"
      ],
-     "su": "% i.a."
+     "su": "% i.a.",
+     "px": "17/12"
     },
     {
      "n": "EMAE",
@@ -87,7 +88,8 @@
       "ago 26",
       "sept 26"
      ],
-     "su": "% i.a."
+     "su": "% i.a.",
+     "px": "21/12"
     },
     {
      "n": "PBI nominal",
@@ -123,7 +125,8 @@
       "1T 26",
       "2T 26"
      ],
-     "su": "bill. $"
+     "su": "bill. $",
+     "px": "17/12"
     }
    ]
   },
@@ -215,7 +218,8 @@
       "sept 26",
       "oct 26"
      ],
-     "su": "$"
+     "su": "$",
+     "px": "15/12"
     },
     {
      "n": "Salario real",
@@ -255,7 +259,8 @@
       "ago 26",
       "sept 26"
      ],
-     "su": "% real i.a."
+     "su": "% real i.a.",
+     "px": "16/12"
     }
    ]
   },
@@ -298,7 +303,8 @@
       "sept 26",
       "oct 26"
      ],
-     "su": "bill. $"
+     "su": "bill. $",
+     "px": "~16/12"
     },
     {
      "n": "Resultado financiero",
@@ -334,7 +340,8 @@
       "sept 26",
       "oct 26"
      ],
-     "su": "bill. $"
+     "su": "bill. $",
+     "px": "~16/12"
     },
     {
      "n": "Gasto primario",
@@ -370,7 +377,8 @@
       "sept 26",
       "oct 26"
      ],
-     "su": "bill. $"
+     "su": "bill. $",
+     "px": "~16/12"
     },
     {
      "n": "Recaudación (ARCA)",
@@ -411,7 +419,8 @@
       "oct 26",
       "nov 26"
      ],
-     "su": "bill. $"
+     "su": "bill. $",
+     "px": "~2/1"
     },
     {
      "n": "Presión tributaria",
@@ -489,7 +498,8 @@
       "mar 26",
       "jun 26"
      ],
-     "su": "% PBI"
+     "su": "% PBI",
+     "px": "~fin dic."
     },
     {
      "n": "Vencimientos 2027",
@@ -514,7 +524,8 @@
       "2029",
       "2030"
      ],
-     "su": "USD M"
+     "su": "USD M",
+     "px": "~fin dic."
     }
    ]
   },
@@ -579,7 +590,8 @@
      "g": 1,
      "fuente": "INDEC, ICA",
      "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf",
-     "proximo": "18/12"
+     "proximo": "18/12",
+     "px": "18/12"
     },
     {
      "n": "Importaciones",
@@ -589,7 +601,8 @@
      "g": 0,
      "fuente": "INDEC, ICA",
      "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf",
-     "proximo": "18/12"
+     "proximo": "18/12",
+     "px": "18/12"
     },
     {
      "n": "Saldo comercial",
@@ -629,7 +642,8 @@
       "sept 26",
       "oct 26"
      ],
-     "su": "USD M"
+     "su": "USD M",
+     "px": "18/12"
     },
     {
      "n": "Cuenta corriente",
@@ -665,7 +679,8 @@
       "1T 26",
       "2T 26"
      ],
-     "su": "USD M"
+     "su": "USD M",
+     "px": "22/12"
     }
    ]
   },
@@ -698,7 +713,8 @@
       "1T 26",
       "2T 26"
      ],
-     "su": "%"
+     "su": "%",
+     "px": "18/12"
     },
     {
      "n": "Empleo privado registrado",
@@ -765,7 +781,8 @@
       "1T 26",
       "2T 26"
      ],
-     "su": "%"
+     "su": "%",
+     "px": "18/12"
     }
    ]
   },
@@ -798,7 +815,8 @@
       "2S 25",
       "1S 26"
      ],
-     "su": "%"
+     "su": "%",
+     "px": "31/3"
     },
     {
      "n": "Indigencia",
@@ -824,7 +842,8 @@
       "2S 25",
       "1S 26"
      ],
-     "su": "%"
+     "su": "%",
+     "px": "31/3"
     },
     {
      "n": "Coeficiente de Gini",
@@ -864,7 +883,8 @@
       "1T 26",
       "2T 26"
      ],
-     "su": ""
+     "su": "",
+     "px": "23/12"
     }
    ]
   },
@@ -907,7 +927,8 @@
       "1T 26",
       "2T 26"
      ],
-     "su": "% i.a."
+     "su": "% i.a.",
+     "px": "17/12"
     },
     {
      "n": "Crédito privado / PBI",
@@ -937,7 +958,8 @@
       "1T 26",
       "2T 26"
      ],
-     "su": "% PBI"
+     "su": "% PBI",
+     "px": "17/12"
     },
     {
      "n": "Productividad laboral",
@@ -965,7 +987,8 @@
       "1T 26",
       "2T 26"
      ],
-     "su": "$ de 2004 por hora"
+     "su": "$ de 2004 por hora",
+     "px": "27/1"
     }
    ]
   },
@@ -1008,7 +1031,8 @@
       "1T 26",
       "2T 26"
      ],
-     "su": "% PBI"
+     "su": "% PBI",
+     "px": "17/12"
     }
    ]
   }

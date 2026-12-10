@@ -39,6 +39,7 @@ header{height:86px;flex:none;display:flex;align-items:center;gap:28px;padding:0 
 .m.on{border-color:#E0245E;animation:latido 1.2s ease-in-out infinite}
 @keyframes latido{0%,100%{box-shadow:0 0 0 0 rgba(224,36,94,0)}50%{box-shadow:0 0 0 6px rgba(224,36,94,.45)}}
 .m .n{grid-column:1/3;display:flex;justify-content:space-between;gap:6px;font-size:16px;font-weight:500;color:#DCE6FF}
+.t .n i u{text-decoration:none;color:#F6D465;font-weight:500}
 .m .n i,.t .n i{font-style:normal;font-size:13px;color:#9FB4E8;font-weight:400}
 .m .v{align-self:center;font:700 36px/1.05 "Roboto Condensed",Arial;white-space:nowrap}
 .m svg{grid-row:2;grid-column:2;align-self:center;width:110px;height:48px}
@@ -146,7 +147,7 @@ footer>i{flex:none;padding:0 20px;font-style:normal;font-size:14px;color:#9FB4E8
 <section class="k" style="grid-column:span 2"><div class="kh"><h2>Provincias</h2><span>ordenadas por pobreza · color: posición frente a las demás provincias · clic: abre la ficha</span></div>
 <div class="lec" id="lec"></div>
 <div class="pv pg"><span></span><em style="grid-column:2/5">Condiciones sociales</em><em style="grid-column:5/7">Crédito y empleo</em><em style="grid-column:7/8">Producción</em><em style="grid-column:8/10" class="gi">Imagen positiva</em><span></span></div>
-<div class="pv ph"><span><b>Provincia</b></span><em><b>Pobreza</b><small>% personas · 1S 26</small></em><em><b>Indigencia</b><small>% · 1S 26</small></em><em><b>Desocupación</b><small>% · 2T 26</small></em><em><b>Morosidad</b><small>% familias · jun 26</small></em><em><b>Empleo privado</b><small>var. i.a. · ago 26</small></em><em><b>Exportaciones</b><small>USD M · 2025</small></em><em class="dh"><span><b style="color:#D6408F">● Milei</b>  <b style="color:#004DFF">● Kicillof</b></span><small id="escala"></small></em><em><b>Ventaja</b><small>Kicillof − Milei</small></em><span></span></div>
+<div class="pv ph"><span><b>Provincia</b></span><em><b>Pobreza</b><small>% personas · 1S 26</small></em><em><b>Indigencia</b><small>% · 1S 26</small></em><em><b>Desocupación</b><small>% · 2T 26</small></em><em><b>Morosidad</b><small>% del monto · oct 26</small></em><em><b>Empleo privado</b><small>var. i.a. · ago 26</small></em><em><b>Exportaciones</b><small>USD M · 2025</small></em><em class="dh"><span><b style="color:#D6408F">● Milei</b>  <b style="color:#004DFF">● Kicillof</b></span><small id="escala"></small></em><em><b>Ventaja</b><small>Kicillof − Milei</small></em><span></span></div>
 <div class="lista" id="provT" style="gap:2px"></div>
 <span id="provPie" style="font-size:13px;color:#4A565C;line-height:1.35"></span></section>
 </div>
@@ -263,7 +264,7 @@ function pintarMacro() {
     if (l === 'agenda') return `<section class="bl" style="flex:${macro.agenda.length + 0.4} 1 0"><div class="bh"><h2><em>›</em> Esta semana</h2><span>Calendario</span></div><div class="its">${macro.agenda.map((a) => `<div class="ag"><b>${esc(a.d)}</b><span>${esc(a.t)}</span></div>`).join('')}</div></section>`;
     const b = B[l];
     return `<section class="bl" style="flex:${b.items.length + 0.4} 1 0"><div class="bh"><h2><em>${esc(b.l)}</em> ${esc(b.nombre)}</h2><span>${esc(b.freq)}</span></div><div class="its">${b.items.map((i0) => { const i = aplicarBCRA(i0), no = i.v === '—';
-      return `<div class="t${i.nuevo ? ' nuevo' : ''}" data-id="${esc('m:' + i.n)}" tabindex="0" role="button" aria-label="Abrir ${esc(i.n)}"><div class="n"><span>${esc(i.n)}</span><i>${esc(i.p)}</i></div><span class="v${no ? ' no' : ''}${i.v.length > 11 ? ' sm' : ''}">${esc(i.v)}</span>${spark(i.s, 110, 38, colOf(i.g))}<span class="d ${clsOf(i.g)}">${esc(i.c)}</span></div>`; }).join('')}</div></section>`;
+      return `<div class="t${i.nuevo ? ' nuevo' : ''}" data-id="${esc('m:' + i.n)}" tabindex="0" role="button" aria-label="Abrir ${esc(i.n)}"><div class="n"><span>${esc(i.n)}</span><i>${esc(i.p)}${i.px ? ` <u title="próximo dato">→ ${esc(i.px)}</u>` : ''}</i></div><span class="v${no ? ' no' : ''}${i.v.length > 11 ? ' sm' : ''}">${esc(i.v)}</span>${spark(i.s, 110, 38, colOf(i.g))}<span class="d ${clsOf(i.g)}">${esc(i.c)}</span></div>`; }).join('')}</div></section>`;
   }).join('')}</div>`).join('');
   $('pie').textContent = (macro.ejemplo ? `macro de ejemplo salvo ${Object.keys(bcra).length} series del BCRA` : 'macro validado al ' + macro.actualizado.split('-').reverse().join('/')) + ' · mercado en vivo';
 }
@@ -297,7 +298,7 @@ function pintarP2() {
       + `<span class="ex">${x == null || tot ? '' : `<i style="width:${Math.max(2, Math.sqrt(x / xMax) * 46)}px"></i>`}<b>${x == null ? '—' : nf(x)}</b></span>`
       + db(mpos(p), kpos(p)) + `<span class="vt" style="color:${v == null ? '#6B7A82' : v >= 0 ? '#004DFF' : '#D6408F'}">${v == null ? '—' : sgn(v, 1)}</span>`
       + `<span class="fd" style="align-self:center;padding:0;background:${p.ficha ? '#004DFF' : p.url ? '#BDCCD4' : 'transparent'}"></span></${tag}>`; };
-  const tot = { p: 'Total país', pob: 32.3, indg: 7.5, des: 7.9, mor: null, emp: { sipa_ia: -2.1 }, expo: { expo: xp.total || null }, img: { milei_pos: im.milei.pos, kicillof_pos: im.kicillof.pos } };
+  const tot = { p: 'Total país', pob: 32.3, indg: 7.5, des: 7.9, mor: (seg.mora_prov || {}).nacional ?? null, emp: { sipa_ia: -2.1 }, expo: { expo: xp.total || null }, img: { milei_pos: im.milei.pos, kicillof_pos: im.kicillof.pos } };
   $('provT').innerHTML = fila(tot, true) + ps.map((p) => fila(p)).join('');
   /* lecturas automáticas */
   const conImg = ps.filter((p) => vent(p) != null), kGana = conImg.filter((p) => vent(p) > 0).length;
@@ -312,7 +313,7 @@ function pintarP2() {
     ['m', `${caen.length}/${conE.length}`, `provincias con menos empleo privado registrado que hace un año`, peor ? `la peor: ${peor.p} ${sgn(peor.emp.sipa_ia, 1)} %` : ''],
     ['', sh3 == null ? '—' : nf(sh3, 0) + ' %', `de las exportaciones 2025 salen de ${top3.map((p) => p.p).join(', ').replace(/, ([^,]*)$/, ' y $1')}`, `total USD ${nf(xp.total)} M · INDEC`]
   ].map(([c, b, t, sm]) => `<div class="${c}"><b>${esc(b)}</b><span>${esc(t)}<small>${esc(sm)}</small></span></div>`).join('');
-  $('provPie').innerHTML = `Pobreza, indigencia y desocupación: INDEC, EPH (aglomerado principal de cada provincia) · Morosidad de las familias: Mapa de la Deuda · Empleo privado registrado: SIPA, desestacionalizado · Exportaciones: INDEC, origen provincial (ICA dic. 2025) · Imagen positiva: ${esc(ip.fuente ? ip.fuente + ', ' + ip.campo : '—')}; en Total país, mediana de ${im.n} encuestas nacionales · <b style="color:#004DFF">●</b> ficha al día <b style="color:#BDCCD4">●</b> por actualizar`;
+  $('provPie').innerHTML = `Pobreza, indigencia y desocupación: INDEC, EPH (aglomerado principal de cada provincia) · Morosidad: Mapa de la Deuda (CEC y Fundación Friedrich Ebert), mora sobre el monto prestado a familias · Empleo privado registrado: SIPA, desestacionalizado · Exportaciones: INDEC, origen provincial (ICA dic. 2025) · Imagen positiva: ${esc(ip.fuente ? ip.fuente + ', ' + ip.campo : '—')}; en Total país, mediana de ${im.n} encuestas nacionales · <b style="color:#004DFF">●</b> ficha al día <b style="color:#BDCCD4">●</b> por actualizar`;
 }
 
 /* ---- cabecera, cinta, rotación ---- */
