@@ -10,7 +10,7 @@
   {
    "l": "A",
    "nombre": "Actividad",
-   "freq": "Trimestral",
+   "freq": "Trimestral y mensual",
    "items": [
     {
      "n": "Crecimiento del PBI",
@@ -47,7 +47,8 @@
       "2T 26"
      ],
      "su": "% i.a.",
-     "px": "17/12"
+     "px": "17/12",
+     "ch": "▼ 0,6 % trim."
     },
     {
      "n": "EMAE",
@@ -89,13 +90,14 @@
       "sept 26"
      ],
      "su": "% i.a.",
-     "px": "21/12"
+     "px": "21/12",
+     "ch": "▲ 1,1 % mens."
     },
     {
      "n": "PBI nominal",
      "v": "$ 1.127 bill.",
-     "p": "2.º trim. 26 · anualiz.",
-     "c": "≈ USD 799 mil M · per cápita USD 15.137",
+     "p": "2.º trim. 26",
+     "c": "anualizado · últimos 4 trim.: $ 985,2 bill.",
      "g": 0,
      "s": [
       431.8,
@@ -126,7 +128,21 @@
       "2T 26"
      ],
      "su": "bill. $",
-     "px": "17/12"
+     "px": "17/12",
+     "ch": ""
+    },
+    {
+     "n": "PBI per cápita",
+     "v": "USD 15.137",
+     "p": "3T 25 – 2T 26",
+     "c": "$ 21,2 M por habitante · cálculo propio",
+     "g": 0,
+     "su": "USD",
+     "fuente": "INDEC (PBI corriente y proyección de población) y dólar BCRA A 3500",
+     "url": "https://www.indec.gob.ar/ftp/cuadros/economia/sh_oferta_demanda_09_26.xls",
+     "px": "17/12",
+     "nota": "No hay dato oficial. PBI de los últimos 4 trimestres sobre población INDEC al 1/7/2026 (46,47 M), al mayorista promedio de cada trimestre. 2025: USD 14.712.",
+     "ch": ""
     }
    ]
   },
@@ -219,7 +235,8 @@
       "oct 26"
      ],
      "su": "$",
-     "px": "15/12"
+     "px": "15/12",
+     "ch": "▲ 3,5 % mens."
     },
     {
      "n": "Salario real",
@@ -260,7 +277,8 @@
       "sept 26"
      ],
      "su": "% real i.a.",
-     "px": "16/12"
+     "px": "16/12",
+     "ch": "reg. −1,6 %"
     }
    ]
   },
@@ -304,7 +322,8 @@
       "oct 26"
      ],
      "su": "bill. $",
-     "px": "~16/12"
+     "px": "~16/12",
+     "ch": "▲ 134 % i.a."
     },
     {
      "n": "Resultado financiero",
@@ -341,7 +360,8 @@
       "oct 26"
      ],
      "su": "bill. $",
-     "px": "~16/12"
+     "px": "~16/12",
+     "ch": "▲ 205 % i.a."
     },
     {
      "n": "Gasto primario",
@@ -378,7 +398,8 @@
       "oct 26"
      ],
      "su": "bill. $",
-     "px": "~16/12"
+     "px": "~16/12",
+     "ch": "−7,2 % real"
     },
     {
      "n": "Recaudación (ARCA)",
@@ -420,7 +441,8 @@
       "nov 26"
      ],
      "su": "bill. $",
-     "px": "~2/1"
+     "px": "~2/1",
+     "ch": "▲ 31,4 % i.a."
     },
     {
      "n": "Presión tributaria",
@@ -457,14 +479,15 @@
       "2024",
       "2025"
      ],
-     "su": "% PBI"
+     "su": "% PBI",
+     "ch": "▼ 1,0 p.p."
     }
    ]
   },
   {
    "l": "D",
    "nombre": "Deuda",
-   "freq": "Trimestral",
+   "freq": "Mensual y trimestral",
    "items": [
     {
      "n": "Deuda bruta / PBI",
@@ -499,12 +522,68 @@
       "jun 26"
      ],
      "su": "% PBI",
-     "px": "~fin dic."
+     "px": "~fin dic.",
+     "ch": "▼ 6,7 p.p."
+    },
+    {
+     "n": "Deuda bruta en dólares",
+     "v": "USD 489.634 M",
+     "p": "oct. 26",
+     "c": "▲ USD 3.007 M en el mes · +34.558 M en el año",
+     "g": -1,
+     "s": [
+      447032,
+      455077,
+      460938,
+      472134,
+      483854,
+      496431,
+      479062,
+      474198,
+      484722,
+      484917,
+      486627,
+      489634
+     ],
+     "sl": [
+      "nov 25",
+      "dic 25",
+      "ene 26",
+      "feb 26",
+      "mar 26",
+      "abr 26",
+      "may 26",
+      "jun 26",
+      "jul 26",
+      "ago 26",
+      "sept 26",
+      "oct 26"
+     ],
+     "su": "USD M",
+     "fuente": "Secretaría de Finanzas, boletín mensual",
+     "url": "https://www.argentina.gob.ar/sites/default/files/boletin_mensual_31_10_2026.xlsx",
+     "px": "15/12",
+     "nota": "Administración Central. Julio a octubre provisorios.",
+     "ch": "▲ 3.007 M",
+     "nc": "Deuda bruta en USD"
+    },
+    {
+     "n": "Deuda en moneda extranjera",
+     "v": "52,3 %",
+     "p": "2.º trim. 26",
+     "c": "del total · resto en pesos",
+     "g": 0,
+     "fuente": "Secretaría de Finanzas",
+     "url": "https://www.argentina.gob.ar/sites/default/files/deuda_publica_30-06-2026_0.xlsx",
+     "px": "~fin dic.",
+     "nota": "Participación de la deuda en moneda extranjera en la deuda bruta de la Administración Central al 30/6/2026.",
+     "ch": "",
+     "nc": "Deuda en mon. extranjera"
     },
     {
      "n": "Vencimientos 2027",
      "v": "USD 100.567 M",
-     "p": "perfil al 30/6/26",
+     "p": "perfil 30/6/26",
      "c": "en pesos 72.655 · en moneda extranjera 27.911",
      "g": -1,
      "s": [
@@ -525,14 +604,15 @@
       "2030"
      ],
      "su": "USD M",
-     "px": "~fin dic."
+     "px": "~fin dic.",
+     "ch": ""
     }
    ]
   },
   {
    "l": "E",
    "nombre": "Sector externo",
-   "freq": "Diario y mensual",
+   "freq": "Diario y trimestral",
    "items": [
     {
      "n": "Reservas brutas",
@@ -575,34 +655,13 @@
     {
      "n": "Reservas netas",
      "v": "≈ USD 6.430 M",
-     "p": "31/10 · estimación",
+     "p": "31/10 · estim.",
      "c": "brutas − pasivos BCRA 12 m, swaps y pases",
      "g": 0,
      "fuente": "BCRA, planilla de liquidez en moneda extranjera",
      "url": "https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/temp1026.pdf",
-     "nota": "No hay cifra oficial de nivel. Estimación: activos 48.565 − salidas pactadas del BCRA a 12 meses 20.081 − swaps y futuros 19.536 − pases 2.522. No descuenta depósitos del Tesoro. El FMI informó (27/10) que se superó la meta de junio por ~USD 4.000 M."
-    },
-    {
-     "n": "Exportaciones",
-     "v": "USD 10.061 M",
-     "p": "oct. 26",
-     "c": "▲ 26,4 % i.a. · acum. USD 87.328 M",
-     "g": 1,
-     "fuente": "INDEC, ICA",
-     "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf",
-     "proximo": "18/12",
-     "px": "18/12"
-    },
-    {
-     "n": "Importaciones",
-     "v": "USD 6.668 M",
-     "p": "oct. 26",
-     "c": "▼ 6,7 % i.a. · acum. USD 62.760 M",
-     "g": 0,
-     "fuente": "INDEC, ICA",
-     "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf",
-     "proximo": "18/12",
-     "px": "18/12"
+     "nota": "No hay cifra oficial de nivel. Estimación: activos 48.565 − salidas pactadas del BCRA a 12 meses 20.081 − swaps y futuros 19.536 − pases 2.522. No descuenta depósitos del Tesoro. El FMI informó (27/10) que se superó la meta de junio por ~USD 4.000 M.",
+     "ch": ""
     },
     {
      "n": "Saldo comercial",
@@ -643,7 +702,8 @@
       "oct 26"
      ],
      "su": "USD M",
-     "px": "18/12"
+     "px": "18/12",
+     "ch": ""
     },
     {
      "n": "Cuenta corriente",
@@ -680,7 +740,8 @@
       "2T 26"
      ],
      "su": "USD M",
-     "px": "22/12"
+     "px": "22/12",
+     "ch": "≈ 1,1 % PBI"
     }
    ]
   },
@@ -714,7 +775,32 @@
       "2T 26"
      ],
      "su": "%",
-     "px": "18/12"
+     "px": "18/12",
+     "ch": "▲ 0,3 p.p."
+    },
+    {
+     "n": "Tasa de actividad",
+     "v": "48,9 %",
+     "p": "2.º trim. 26",
+     "c": "población económicamente activa",
+     "g": 0,
+     "fuente": "INDEC, EPH",
+     "url": "https://www.indec.gob.ar/uploads/informesdeprensa/mercado_trabajo_eph_2trim26433FCBC5A8.pdf",
+     "px": "18/12",
+     "nota": "31 aglomerados urbanos.",
+     "ch": ""
+    },
+    {
+     "n": "Tasa de empleo",
+     "v": "45,0 %",
+     "p": "2.º trim. 26",
+     "c": "ocupados sobre población total",
+     "g": 0,
+     "fuente": "INDEC, EPH",
+     "url": "https://www.indec.gob.ar/uploads/informesdeprensa/mercado_trabajo_eph_2trim26433FCBC5A8.pdf",
+     "px": "18/12",
+     "nota": "31 aglomerados urbanos.",
+     "ch": ""
     },
     {
      "n": "Empleo privado registrado",
@@ -755,7 +841,9 @@
       "jul 26",
       "ago 26"
      ],
-     "su": "M"
+     "su": "M",
+     "ch": "▼ 74 mil",
+     "nc": "Empleo privado reg."
     },
     {
      "n": "Informalidad",
@@ -782,14 +870,15 @@
       "2T 26"
      ],
      "su": "%",
-     "px": "18/12"
+     "px": "18/12",
+     "ch": "▲ 0,2 p.p."
     }
    ]
   },
   {
    "l": "G",
    "nombre": "Pobreza y distribución",
-   "freq": "Semestral",
+   "freq": "Semestral y trimestral",
    "items": [
     {
      "n": "Pobreza (personas)",
@@ -816,7 +905,8 @@
       "1S 26"
      ],
      "su": "%",
-     "px": "31/3"
+     "px": "31/3",
+     "ch": "▲ 4,1 p.p."
     },
     {
      "n": "Indigencia",
@@ -843,7 +933,8 @@
       "1S 26"
      ],
      "su": "%",
-     "px": "31/3"
+     "px": "31/3",
+     "ch": "▲ 1,2 p.p."
     },
     {
      "n": "Coeficiente de Gini",
@@ -884,14 +975,15 @@
       "2T 26"
      ],
      "su": "",
-     "px": "23/12"
+     "px": "23/12",
+     "ch": "▲ 0,004"
     }
    ]
   },
   {
    "l": "H",
    "nombre": "Inversión y crédito",
-   "freq": "Trim. y mensual",
+   "freq": "Trimestral",
    "items": [
     {
      "n": "Inversión bruta fija",
@@ -928,7 +1020,8 @@
       "2T 26"
      ],
      "su": "% i.a.",
-     "px": "17/12"
+     "px": "17/12",
+     "ch": "▼ 0,8 % trim."
     },
     {
      "n": "Crédito privado / PBI",
@@ -959,13 +1052,14 @@
       "2T 26"
      ],
      "su": "% PBI",
-     "px": "17/12"
+     "px": "17/12",
+     "ch": "▲ 1,0 p.p."
     },
     {
      "n": "Productividad laboral",
      "v": "+0,8 % i.a.",
-     "p": "2.º trim. 26 · por hora",
-     "c": "por puesto de trabajo +1,5 % i.a.",
+     "p": "2.º trim. 26",
+     "c": "por hora, i.a. · por puesto +1,5 %",
      "g": 1,
      "s": [
       20.91,
@@ -988,15 +1082,40 @@
       "2T 26"
      ],
      "su": "$ de 2004 por hora",
-     "px": "27/1"
+     "px": "27/1",
+     "ch": ""
     }
    ]
   },
   {
    "l": "I",
    "nombre": "Inserción comercial",
-   "freq": "Trimestral",
+   "freq": "Mensual y trimestral",
    "items": [
+    {
+     "n": "Exportaciones",
+     "v": "USD 10.061 M",
+     "p": "oct. 26",
+     "c": "▲ 26,4 % i.a. · acum. USD 87.328 M",
+     "g": 1,
+     "fuente": "INDEC, ICA",
+     "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf",
+     "proximo": "18/12",
+     "px": "18/12",
+     "ch": "▲ 26,4 % i.a."
+    },
+    {
+     "n": "Importaciones",
+     "v": "USD 6.668 M",
+     "p": "oct. 26",
+     "c": "▼ 6,7 % i.a. · acum. USD 62.760 M",
+     "g": 0,
+     "fuente": "INDEC, ICA",
+     "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf",
+     "proximo": "18/12",
+     "px": "18/12",
+     "ch": "▼ 6,7 % i.a."
+    },
     {
      "n": "Exportaciones / PBI",
      "v": "16,2 %",
@@ -1032,32 +1151,11 @@
       "2T 26"
      ],
      "su": "% PBI",
-     "px": "17/12"
+     "px": "17/12",
+     "ch": "▲ 0,5 p.p."
     }
    ]
   }
- ],
- "columnas": [
-  [
-   "A",
-   "B"
-  ],
-  [
-   "C",
-   "D"
-  ],
-  [
-   "E",
-   "I"
-  ],
-  [
-   "F",
-   "G"
-  ],
-  [
-   "H",
-   "agenda"
-  ]
  ],
  "agenda": [
   {

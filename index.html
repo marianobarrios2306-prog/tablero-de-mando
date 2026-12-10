@@ -37,7 +37,7 @@ header{height:86px;flex:none;display:flex;align-items:center;gap:28px;padding:0 
 #giro{height:6px;flex:none;background:#001A66}#giro i{display:block;height:6px;background:#48C3EB;width:0}
 .claro #giro{background:#E6EEFF}.claro #giro i{background:#004DFF}
 .scr{flex:1;min-height:0;display:none;flex-direction:column}.scr.on{display:flex}
-#mkt{height:150px;flex:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;padding:12px 20px 8px;background:#001852;border-bottom:2px solid #004DFF}
+#mkt{height:136px;flex:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;padding:12px 20px 8px;background:#001852;border-bottom:2px solid #004DFF}
 .m{background:#031A57;border:2px solid #0A2A7A;border-radius:10px;padding:8px 12px;display:grid;grid-template-columns:minmax(0,1fr) 110px;grid-template-rows:auto 1fr auto;column-gap:8px}
 .m.on{border-color:#E0245E;animation:latido 1.2s ease-in-out infinite}
 @keyframes latido{0%,100%{box-shadow:0 0 0 0 rgba(224,36,94,0)}50%{box-shadow:0 0 0 6px rgba(224,36,94,.45)}}
@@ -47,13 +47,23 @@ header{height:86px;flex:none;display:flex;align-items:center;gap:28px;padding:0 
 .m .v{align-self:center;font:700 36px/1.05 "Roboto Condensed",Arial;white-space:nowrap}
 .m svg{grid-row:2;grid-column:2;align-self:center;width:110px;height:48px}
 .m .d{grid-column:1/3;font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#macro{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;padding:12px 20px 10px}
-.col{display:flex;flex-direction:column;gap:8px;min-height:0}
-.bl{display:flex;flex-direction:column;gap:5px;min-height:0}
-.bh{flex:none;display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:2px solid #004DFF;padding-bottom:3px}
-.bh h2{margin:0;font:700 19px "Roboto Condensed",Arial;white-space:nowrap}.bh h2 em{font-style:normal;color:#48C3EB}
-.bh span{font-size:13px;color:#9FB4E8;white-space:nowrap}
-.its{flex:1;min-height:0;display:flex;flex-direction:column;gap:5px}
+#macro{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:14px;padding:12px 20px 12px}
+.bk{display:flex;flex-direction:column;min-height:0;background:#021448;border:2px solid #DCE6FF;border-radius:12px;padding:0;overflow:hidden}
+.bkh{flex:none;display:flex;align-items:center;gap:10px;background:#DCE6FF;padding:6px 14px}
+.bkh h2{margin:0;flex:1;display:flex;align-items:center;gap:10px;font:700 23px "Roboto Condensed",Arial;color:#001A66;white-space:nowrap}
+.bkh h2 em{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:6px;background:#004DFF;color:#fff;font-size:20px}
+.bkh span{font-size:13px;color:#33508F;white-space:nowrap}
+.rows{flex:1;min-height:0;padding:2px 14px 6px;display:flex;flex-direction:column;justify-content:space-around}
+.rw{flex:1 1 0;max-height:56px;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto 98px 92px;column-gap:12px;align-items:center;border-bottom:1px solid #12306F;padding:0 6px;border-radius:4px;cursor:pointer}
+.rw:last-child{border-bottom:0}
+.rw.nuevo{box-shadow:inset 4px 0 0 #F6D465}
+.rw:hover,.rw:focus-visible{background:#0A2A7A;outline:none}
+.rn{min-width:0;display:flex;flex-direction:column;gap:0;white-space:nowrap;overflow:hidden;line-height:1.15}
+.rn b{font:500 19px "Roboto Condensed",Arial;color:#fff;overflow:hidden;text-overflow:ellipsis}
+.rn small{font-size:13px;color:#8FA6DD}
+.rv{font:700 28px/1 "Roboto Condensed",Arial;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.rv.no{color:#5E74B0}
+.rc{font:700 16px "Roboto Condensed",Arial;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.rw svg{width:92px;height:30px}
 .t{flex:1 1 0;min-height:0;background:#031A57;border:2px solid #0A2A7A;border-radius:8px;padding:5px 10px;display:grid;grid-template-columns:minmax(0,1fr) 110px;grid-template-rows:auto 1fr auto;column-gap:8px;overflow:hidden}
 .t.nuevo{border-color:#F6D465}
 .t .n{grid-column:1/3;display:flex;justify-content:space-between;gap:6px;font-size:15px;font-weight:500;color:#DCE6FF;white-space:nowrap}
@@ -262,14 +272,12 @@ function aplicarBCRA(item) {
 }
 function pintarMacro() {
   if (!macro) return;
-  const B = Object.fromEntries(macro.bloques.map((b) => [b.l, b]));
-  $('macro').innerHTML = macro.columnas.map((cs) => `<div class="col">${cs.map((l) => {
-    if (l === 'agenda') return `<section class="bl" style="flex:${macro.agenda.length + 0.4} 1 0"><div class="bh"><h2><em>›</em> Esta semana</h2><span>Calendario</span></div><div class="its">${macro.agenda.map((a) => `<div class="ag"><b>${esc(a.d)}</b><span>${esc(a.t)}</span></div>`).join('')}</div></section>`;
-    const b = B[l];
-    return `<section class="bl" style="flex:${b.items.length + 0.4} 1 0"><div class="bh"><h2><em>${esc(b.l)}</em> ${esc(b.nombre)}</h2><span>${esc(b.freq)}</span></div><div class="its">${b.items.map((i0) => { const i = aplicarBCRA(i0), no = i.v === '—';
-      return `<div class="t${i.nuevo ? ' nuevo' : ''}" data-id="${esc('m:' + i.n)}" tabindex="0" role="button" aria-label="Abrir ${esc(i.n)}"><div class="n"><span>${esc(i.n)}</span><i>${esc(i.p)}${i.px ? ` <u title="próximo dato">→ ${esc(i.px)}</u>` : ''}</i></div><span class="v${no ? ' no' : ''}${i.v.length > 11 ? ' sm' : ''}">${esc(i.v)}</span>${spark(i.s, 110, 38, colOf(i.g))}<span class="d ${clsOf(i.g)}">${esc(i.c)}</span></div>`; }).join('')}</div></section>`;
-  }).join('')}</div>`).join('');
-  $('pie').textContent = (macro.ejemplo ? `macro de ejemplo salvo ${Object.keys(bcra).length} series del BCRA` : 'macro validado al ' + macro.actualizado.split('-').reverse().join('/')) + ' · mercado en vivo';
+  const sw = 92;
+  const corto = (i) => i.ch != null ? i.ch : String(i.c || '').split(' · ')[0].replace(/ (vs|en un) .*$/, '').trim();
+  const per = (p) => String(p || '').replace(' · BCRA', '').replace(' · SIPA', '').replace('2.º trim.', '2T').replace('1.er trim.', '1T').replace('1.er sem.', '1S').replace('2.º sem.', '2S').replace(' · prelim.', '').replace(' · estim.', '');
+  $('macro').innerHTML = macro.bloques.map((b) => `<section class="bk"><div class="bkh"><h2><em>${esc(b.l)}</em>${esc(b.nombre)}</h2><span>${esc(b.freq)}</span></div><div class="rows">${b.items.map((i0) => { const i = aplicarBCRA(i0), no = i.v === '—';
+    return `<div class="rw${i.nuevo ? ' nuevo' : ''}" data-id="${esc('m:' + i.n)}" tabindex="0" role="button" aria-label="Abrir ${esc(i.n)}" title="${esc(i.c)} · próximo dato ${esc(i.px || '—')}"><div class="rn"><b>${esc(i.nc || i.n)}</b><small>${esc(per(i.p))}</small></div><span class="rv${no ? ' no' : ''}">${esc(i.v)}</span><span class="rc ${clsOf(i.g)}">${esc(corto(i))}</span>${spark(i.s, sw, 32, colOf(i.g))}</div>`; }).join('')}</div></section>`).join('');
+  $('pie').textContent = 'macro validado al ' + macro.actualizado.split('-').reverse().join('/') + ' · mercado en vivo';
 }
 
 /* ---- pantalla 2 ---- */
