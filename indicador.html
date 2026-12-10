@@ -13,18 +13,20 @@
    TYPE Roboto Condensed para cifras, Roboto para texto
    LAYOUT cabecera con la cifra; gráfico a la izquierda, métricas a la derecha; en pantallas angostas se apilan */
 *{box-sizing:border-box;min-width:0}
+html{--vw:1vw}
+html.zfix{overflow:hidden}html.zfix body{transform-origin:0 0;min-height:0}
 html,body{margin:0;height:100%;background:#000B2E;color:#fff;font-family:Roboto,Arial,sans-serif;overflow-x:clip}
 body{display:flex;flex-direction:column;min-height:100%}
-header{background:#004DFF;padding:14px max(20px,2.4vw);display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
-.tit{flex:1 1 360px}.tit span{display:block;font-size:15px;color:#DCE6FF}.tit h1{margin:2px 0 0;font:700 clamp(26px,3vw,42px)/1.05 "Roboto Condensed",Arial;letter-spacing:-.01em}
+header{background:#004DFF;padding:14px max(20px,calc(2.4*var(--vw)));display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
+.tit{flex:1 1 360px}.tit span{display:block;font-size:15px;color:#DCE6FF}.tit h1{margin:2px 0 0;font:700 clamp(26px,calc(3*var(--vw)),42px)/1.05 "Roboto Condensed",Arial;letter-spacing:-.01em}
 .cifra{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}
-.cifra b{font:700 clamp(40px,4.6vw,68px)/1 "Roboto Condensed",Arial;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cifra b{font:700 clamp(40px,calc(4.6*var(--vw)),68px)/1 "Roboto Condensed",Arial;white-space:nowrap;font-variant-numeric:tabular-nums}
 .cifra div{display:flex;flex-direction:column;gap:2px;font-size:15px}
 .cifra .up{color:#C9F0FB}.cifra .dn{color:#FFD0E2}
 #aparte,#cerrar{flex:none;min-width:48px;min-height:48px;border-radius:50%;border:1px solid #7FA2FF;background:#0038C8;color:#fff;font-size:26px;line-height:1;cursor:pointer}
 #aparte:hover,#aparte:focus-visible,#cerrar:hover,#cerrar:focus-visible{background:#fff;color:#004DFF;outline:none}
-.cuerpo{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:18px;padding:12px max(20px,2.4vw) 14px}
-@media(max-width:980px){.cuerpo{grid-template-columns:minmax(0,1fr)}}
+.cuerpo{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:18px;padding:12px max(20px,calc(2.4*var(--vw))) 14px}
+html.angosto .cuerpo{grid-template-columns:minmax(0,1fr)}
 .izq{display:flex;flex-direction:column;gap:8px;min-height:0}
 .barra{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
 .grp{display:flex;flex-wrap:wrap;gap:4px;padding:3px;border:1px solid #12348F;border-radius:8px}
@@ -47,11 +49,24 @@ svg .hito{font-size:12px;fill:#F6D465}
 .acc{display:flex;gap:8px;flex-wrap:wrap}
 .acc button{min-height:44px;flex:1;border-radius:6px;border:1px solid #48C3EB;background:transparent;color:#fff;font:500 14px Roboto,Arial;cursor:pointer}
 .acc button:hover{background:#0A2A7A}
-footer{padding:0 max(20px,2.4vw) 14px;font-size:13px;color:#9FB4E8;display:flex;flex-wrap:wrap;gap:4px 22px}
+footer{padding:0 max(20px,calc(2.4*var(--vw))) 14px;font-size:13px;color:#9FB4E8;display:flex;flex-wrap:wrap;gap:4px 22px}
 footer a{color:#48C3EB}
 .ent{opacity:0;transform:translateX(24px)}
 .ent.vis{opacity:1;transform:none;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
 @media (prefers-reduced-motion:reduce){.ent{opacity:1;transform:none}.ent.vis{transition:none}}
+
+/* tema claro (viene del tablero con ?tema=claro) */
+html.tc,html.tc body{background:#F3F6FC;color:#0A1A4A}
+.tc .grp{border-color:#C2D2F5}.tc .grp button{color:#2B3F75}.tc .grp button:hover{color:#004DFF}.tc .grp button[aria-pressed=true]{background:#004DFF;color:#fff}
+.tc svg text{fill:#4A5A80;stroke:#F3F6FC}.tc svg .hito{fill:#9A6A00}
+.tc svg rect[fill="#0B2466"]{fill:#E4EBFA}.tc svg rect[fill="#12306F"]{fill:#D6E0F7}.tc svg line[stroke="#23439C"]{stroke:#C7D3EE}.tc svg line[stroke="#DCE6FF"]{stroke:#0A1A4A}
+.tc svg path[stroke="#48C3EB"]{stroke:#0067B8}.tc svg path[fill="#48C3EB"]{fill:#0067B8}.tc svg path[stroke="#F794C5"]{stroke:#C2185B}
+.tc svg line[stroke="#F6D465"]{stroke:#C9A000}.tc svg circle#pt{fill:#F6B800;stroke:#fff}
+.tc #tip{background:#fff;border-color:#004DFF;color:#0A1A4A}
+.tc .st,.tc .gob{background:#fff;border-color:#C2D2F5}.tc .st span{color:#4A5A80}.tc .st small{color:#2B3F75}
+.tc .gr i{background:#0067B8}
+.tc .acc button{border-color:#004DFF;color:#004DFF}.tc .acc button:hover{background:#E4EBFA}
+.tc footer{color:#4A5A80}.tc footer a{color:#004DFF}
 </style>
 </head>
 <body>
@@ -79,6 +94,19 @@ const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oc
 const fD = (d) => d.getDate() + '/' + (d.getMonth() + 1) + '/' + String(d.getFullYear()).slice(2), fM = (d) => MES[d.getMonth()] + ' ' + d.getFullYear();
 const J = async (u) => { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) throw new Error('La fuente respondió ' + r.status); return r.json(); };
 const hoyStr = () => { const n = new Date(); return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); };
+/* Abre siempre como al 100 %: Chrome recuerda el zoom por sitio; se mide (ancho de ventana / ancho de página) y se compensa. */
+const NIV = [0.25, 0.33, 0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4, 5];
+function zoomFix() {
+  let iw = innerWidth; try { if (top !== window) iw = top.innerWidth; } catch (e) {}
+  const zr = outerWidth / iw, z = NIV.reduce((a, b) => Math.abs(b - zr) < Math.abs(a - zr) ? b : a, 1), h = document.documentElement, b = document.body;
+  const on = matchMedia('(pointer:fine)').matches && outerWidth > 0 && Math.abs(z - 1) > 0.04;
+  h.classList.toggle('zfix', on);
+  const VW = on ? innerWidth * z : innerWidth, VH = on ? innerHeight * z : innerHeight;
+  h.style.setProperty('--vw', VW / 100 + 'px'); h.classList.toggle('angosto', VW <= 980);
+  if (on) { b.style.width = VW + 'px'; b.style.height = VH + 'px'; b.style.transform = `scale(${1 / z})`; } else { b.style.width = b.style.height = b.style.transform = ''; }
+}
+zoomFix(); addEventListener('resize', zoomFix);
+if (new URLSearchParams(location.search).get('tema') === 'claro') document.documentElement.classList.add('tc');
 const EMBED = new URLSearchParams(location.search).has('embed'), MOV = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 const GOB = [['De la Rúa', '1999-12-10', '2001-12-20'], ['Duhalde', '2002-01-02', '2003-05-25'], ['N. Kirchner', '2003-05-25', '2007-12-10'], ['C. Fernández', '2007-12-10', '2015-12-10'], ['Macri', '2015-12-10', '2019-12-10'], ['A. Fernández', '2019-12-10', '2023-12-10'], ['Milei', '2023-12-10', '2027-12-10']];
 const HITOS = [['2001-12-20', 'Renuncia De la Rúa'], ['2002-01-06', 'Fin de la convertibilidad'], ['2011-10-31', 'Cepo cambiario'], ['2015-12-17', 'Salida del cepo'], ['2018-06-07', 'Acuerdo con el FMI'], ['2019-08-11', 'PASO 2019'], ['2019-09-01', 'Vuelve el cepo'], ['2020-03-20', 'Cuarentena'], ['2023-12-13', 'Devaluación'], ['2025-04-14', 'Fin del cepo a personas'], ['2025-10-26', 'Legislativas 2025']];
@@ -220,7 +248,7 @@ function pintar(animar) {
   svg.innerHTML = g;
   if (animar && MOV) { const p = svg.querySelector('#ln'), len = p.getTotalLength(); p.style.strokeDasharray = len; p.style.strokeDashoffset = len; p.getBoundingClientRect(); p.style.transition = 'stroke-dashoffset 1.1s cubic-bezier(.3,.7,.2,1)'; p.style.strokeDashoffset = 0;
     const a = svg.querySelector('#ar'), c = svg.querySelector('#pt'); a.style.opacity = 0; c.style.opacity = 0; setTimeout(() => { a.style.transition = c.style.transition = 'opacity .5s'; a.style.opacity = 1; c.style.opacity = 1; }, 700); }
-  svg.onmousemove = (e) => { const r = svg.getBoundingClientRect(), x = e.clientX - r.left; let bi = 0, bd = 1e9; pts.forEach((q, i) => { const dd = Math.abs(q[0] - x); if (dd < bd) { bd = dd; bi = i; } });
+  svg.onmousemove = (e) => { const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) * (W / (r.width || W)); let bi = 0, bd = 1e9; pts.forEach((q, i) => { const dd = Math.abs(q[0] - x); if (dd < bd) { bd = dd; bi = i; } });
     const q = pts[bi], c = svg.querySelector('#cx'); c.setAttribute('x1', q[0]); c.setAttribute('x2', q[0]); c.setAttribute('visibility', 'visible');
     const tp = $('tip'); tp.style.display = 'block'; tp.innerHTML = `<b>${esc(fmt(s[bi].v))}</b><br>${esc(def.sinFechas ? (s[bi].l || 'registro ' + (bi + 1)) : rango === 'hoy' ? s[bi].d.toTimeString().slice(0, 5) : fP(s[bi].d))}`;
     tp.style.left = Math.max(0, Math.min(q[0] + 14, W - tp.offsetWidth - 4)) + 'px'; tp.style.top = Math.max(0, q[1] - 64) + 'px'; };

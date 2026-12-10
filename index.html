@@ -142,6 +142,25 @@ footer>i{flex:none;padding:0 20px;font-style:normal;font-size:14px;color:#9FB4E8
 #detVelo.on{opacity:1}
 @media (prefers-reduced-motion:reduce){#det,#detVelo,#det iframe{transition:none}}
 @media (prefers-reduced-motion:reduce){#tk,.dot,.m.on{animation:none}}
+
+/* tema claro de la pantalla 1 (botón ☀/☾ o tecla T; queda guardado) */
+#tema{flex:none;width:46px;height:46px;border-radius:50%;border:2px solid #9DB8FF;background:transparent;color:#fff;font:700 22px/1 Roboto,Arial;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#tema:hover,#tema:focus-visible{background:#0038C8;outline:2px solid #fff;outline-offset:2px}
+html.tc,html.tc body{background:#E9EEF8}
+.tc #stage{background:#E9EEF8;color:#0A1A4A}
+.tc #giro{background:#C9D6FF}.tc #giro i{background:#004DFF}
+.tc #mkt{background:#DDE5F6;border-bottom-color:#004DFF}
+.tc .m{background:#fff;border-color:#C2D2F5}
+.tc .m .n{color:#2B3F75}.tc .m .n i,.tc .t .n i{color:#5A6B90}
+.tc .bk{background:#fff;border-color:#AFC3F2}
+.tc .bkh{background:#004DFF}.tc .bkh h2{color:#fff}.tc .bkh h2 em{background:#fff;color:#004DFF}.tc .bkh span{color:#DCE6FF}
+.tc .rw{border-bottom-color:#E1E8F5}.tc .rw:hover,.tc .rw:focus-visible{background:#EEF3FF}
+.tc .rn b{color:#0A1A4A}.tc .rn small{color:#5A6B90}.tc .rv.no{color:#9AA8C8}
+.tc .up{color:#0067B8}.tc .dn{color:#C2185B}.tc .ne{color:#5A6B90}
+.tc svg path[stroke="#48C3EB"]{stroke:#0067B8}.tc svg path[stroke="#F794C5"]{stroke:#C2185B}.tc svg path[stroke="#AFC2F0"]{stroke:#7F8FB5}
+.tc svg path[fill="#004DFF"]{fill-opacity:.14}.tc svg circle[fill="#F6D465"]{stroke:#fff}
+.tc footer{background:#fff;border-top-color:#004DFF}.tc #tk span{border-color:#BDCCD4}.tc #tk span b{color:#004DFF}.tc #tk span.a b{color:#E0245E}.tc footer>i{color:#4A565C}
+.tc #det{background:#F3F6FC;border-color:#004DFF}
 </style>
 </head>
 <body>
@@ -150,6 +169,7 @@ footer>i{flex:none;padding:0 20px;font-style:normal;font-size:14px;color:#9FB4E8
 <div class="brand"><b>Tablero de mando</b><span id="sub">Economía argentina en vivo</span></div>
 <div id="ult"><span id="ultTag">Último dato</span><span id="ultTxt">Cargando…</span><span id="ultIr" hidden>Abrir nota ↗</span></div>
 <div class="hcol"><span id="proxN">Próximo dato</span><b id="proxT">—</b></div>
+<button type="button" id="tema" aria-label="Cambiar a modo claro" title="Modo claro / oscuro (tecla T)">☀</button>
 <div class="hcol sep"><span><i class="dot" id="dot"></i><span id="frescura">conectando</span></span><span id="reloj">--:--:--</span></div>
 </header>
 <div id="giro"><i id="giroI"></i></div>
@@ -344,7 +364,7 @@ function mostrar(n) {
   if (n === 2) pintarP2();
   pintarCabecera();
 }
-addEventListener('keydown', (e) => { if (det) { if (e.key === 'Escape') cerrarDet(); return; } if (e.key === '1') mostrar(1); else if (e.key === '2') mostrar(2); else if (e.key === ' ') mostrar(pant === 1 ? 2 : 1); });
+addEventListener('keydown', (e) => { if (det) { if (e.key === 'Escape') cerrarDet(); return; } if (e.key === '1') mostrar(1); else if (e.key === '2') mostrar(2); else if (e.key === ' ') mostrar(pant === 1 ? 2 : 1); else if (e.key === 't' || e.key === 'T') cambiarTema(); });
 function tic() {
   const n = new Date(), p = (x) => String(x).padStart(2, '0');
   $('reloj').textContent = `${p(n.getHours())}:${p(n.getMinutes())}:${p(n.getSeconds())}`;
@@ -372,7 +392,7 @@ function abrirDet(card) {
   box.innerHTML = card.outerHTML.replace(/ data-id="[^"]*"| tabindex="0"| role="button"/g, '');
   const clon = box.firstElementChild; Object.assign(clon.style, { position: 'absolute', inset: '0', transform: 'none', border: '0', transition: 'opacity .3s' });
   document.body.appendChild(box); det = { box, velo, card };
-  const fr = document.createElement('iframe'); fr.title = 'Detalle del indicador'; fr.src = 'indicador.html?embed=1&id=' + encodeURIComponent(id);
+  const fr = document.createElement('iframe'); fr.title = 'Detalle del indicador'; fr.src = 'indicador.html?embed=1&id=' + encodeURIComponent(id) + (document.documentElement.classList.contains('tc') ? '&tema=claro' : '');
   let expandido = red, cargado = false; const ver = () => { if (expandido && cargado) { box.classList.add('listo'); clon.style.opacity = 0; fr.focus(); } };
   fr.onload = () => { cargado = true; ver(); }; box.appendChild(fr);
   requestAnimationFrame(() => requestAnimationFrame(() => { velo.classList.add('on'); box.classList.add('full'); Object.assign(box.style, { left: '0px', top: '0px', width: innerWidth + 'px', height: innerHeight + 'px' }); }));
@@ -389,6 +409,10 @@ function cerrarDet() {
 document.addEventListener('click', (e) => { const c = e.target.closest('[data-id]'); if (c && !det) abrirDet(c); });
 document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && document.activeElement && document.activeElement.dataset && document.activeElement.dataset.id && !det) { e.preventDefault(); e.stopImmediatePropagation(); abrirDet(document.activeElement); } }, true);
 const irNota = () => { const l = $('ult').dataset.link; if (l) window.open(l, '_blank', 'noopener'); };
+function ponerTema(claro) { document.documentElement.classList.toggle('tc', claro); const b = $('tema'); b.textContent = claro ? '☾' : '☀'; b.setAttribute('aria-label', claro ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro'); try { localStorage.setItem('tema', claro ? 'claro' : 'oscuro'); } catch (e) {} }
+function cambiarTema() { ponerTema(!document.documentElement.classList.contains('tc')); }
+{ const q = new URLSearchParams(location.search).get('tema'); let t = q; try { t = t || localStorage.getItem('tema'); } catch (e) {} ponerTema(t === 'claro'); }
+$('tema').addEventListener('click', cambiarTema);
 $('ult').addEventListener('click', irNota); $('ult').addEventListener('keydown', (e) => { if (e.key === 'Enter') irNota(); });
 addEventListener('message', (e) => { if (e.data && e.data.tablero === 'cerrar') cerrarDet(); });
 archivos().then(() => { mostrar(pant); mercado(); cargarBCRA(); });
