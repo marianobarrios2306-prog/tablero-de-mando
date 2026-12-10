@@ -21,6 +21,9 @@ header{height:86px;flex:none;display:flex;align-items:center;gap:28px;padding:0 
 .brand b{display:block;font:700 32px/1 "Roboto Condensed",Arial}.brand span{font-size:15px;color:#DCE6FF}
 #ult{flex:1;display:flex;align-items:center;gap:14px;background:#0038C8;border-radius:8px;padding:10px 18px}
 #ult.alerta{background:#E0245E}
+#ult.link{cursor:pointer}#ult.link:hover,#ult.link:focus-visible{filter:brightness(1.12);outline:2px solid #fff;outline-offset:2px}
+#ultIr{flex:none;font:700 15px Roboto,Arial;background:#fff;color:#E0245E;border-radius:4px;padding:4px 10px;white-space:nowrap}
+#tk a{color:inherit;text-decoration:none}#tk a:hover{text-decoration:underline}
 #ultTag{flex:none;background:#F6D465;color:#1A1A1A;font-weight:700;font-size:15px;padding:4px 10px;border-radius:4px}
 #ult.alerta #ultTag{background:#fff;color:#E0245E}
 #ultTxt{font:500 24px "Roboto Condensed",Arial;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -135,7 +138,7 @@ footer>i{flex:none;padding:0 20px;font-style:normal;font-size:14px;color:#9FB4E8
 <div id="stage">
 <header>
 <div class="brand"><b>Tablero de mando</b><span id="sub">Economía argentina en vivo</span></div>
-<div id="ult"><span id="ultTag">Último dato</span><span id="ultTxt">Cargando…</span></div>
+<div id="ult"><span id="ultTag">Último dato</span><span id="ultTxt">Cargando…</span><span id="ultIr" hidden>Abrir nota ↗</span></div>
 <div class="hcol"><span id="proxN">Próximo dato</span><b id="proxT">—</b></div>
 <div class="hcol sep"><span><i class="dot" id="dot"></i><span id="frescura">conectando</span></span><span id="reloj">--:--:--</span></div>
 </header>
@@ -314,15 +317,17 @@ function pintarP2() {
 
 /* ---- cabecera, cinta, rotación ---- */
 function pintarCabecera() {
+  const linkDe = (x) => x.link || (((estado && estado.noticias_nuevas) || []).find((n) => x.titulo && x.titulo.endsWith(n.titulo)) || {}).link || '';
   const a = recientes(30).slice(-1)[0];
-  if (a) { $('ult').className = 'alerta'; $('ultTag').textContent = 'Alerta ' + new Date(a.hora).toTimeString().slice(0, 5); $('ultTxt').textContent = a.titulo + (a.texto ? ' · ' + a.texto : ''); }
+  const lk = a ? linkDe(a) : ''; $('ult').dataset.link = lk; $('ultIr').hidden = !lk; if (lk) { $('ult').setAttribute('role', 'link'); $('ult').tabIndex = 0; } else { $('ult').removeAttribute('role'); $('ult').removeAttribute('tabindex'); }
+  if (a) { $('ult').className = 'alerta' + (lk ? ' link' : ''); $('ultTag').textContent = 'Alerta ' + new Date(a.hora).toTimeString().slice(0, 5); $('ultTxt').textContent = a.titulo + (a.texto ? ' · ' + a.texto : ''); }
   else { $('ult').className = ''; $('ultTag').textContent = pant === 1 ? 'Último dato' : 'Clave de la semana';
     $('ultTxt').textContent = pant === 1 ? (macro ? macro.ultimo_dato : '') : (seg ? `Kicillof tiene menos imagen negativa que Milei en ${seg.imagen.k_menos_rechazo} de ${seg.imagen.mano.length} encuestas que miden a los dos` : ''); }
-  const items = todasAlertas().slice(-5).reverse().map((x) => ({ f: 'Alerta ' + new Date(x.hora).toTimeString().slice(0, 5), x: x.titulo, a: 1 }))
-    .concat(estado ? (estado.noticias_nuevas || []).slice(0, 4).map((x) => ({ f: x.grupo, x: x.titulo + ' · ' + x.medio })) : [])
+  const items = todasAlertas().slice(-5).reverse().map((x) => ({ f: 'Alerta ' + new Date(x.hora).toTimeString().slice(0, 5), x: x.titulo, a: 1, l: linkDe(x) }))
+    .concat(estado ? (estado.noticias_nuevas || []).slice(0, 4).map((x) => ({ f: x.grupo, x: x.titulo + ' · ' + x.medio, l: x.link })) : [])
     .concat(macro ? macro.novedades : []);
   const key = JSON.stringify(items);
-  if (key !== tkKey) { tkKey = key; const h = items.map((t) => `<span class="${t.a ? 'a' : ''}"><b>${esc(t.f)}</b> ${esc(t.x)}</span>`).join(''); $('tk').innerHTML = h + h; }
+  if (key !== tkKey) { tkKey = key; const h = items.map((t) => t.l ? `<a href="${esc(t.l)}" target="_blank" rel="noopener" class="${t.a ? 'a' : ''}"><b>${esc(t.f)}</b> ${esc(t.x)} ↗</a>` : `<span class="${t.a ? 'a' : ''}"><b>${esc(t.f)}</b> ${esc(t.x)}</span>`).join(''); $('tk').innerHTML = h + h; }
 }
 function mostrar(n) {
   pant = n; tGiro = Date.now();
@@ -375,6 +380,8 @@ function cerrarDet() {
 }
 document.addEventListener('click', (e) => { const c = e.target.closest('[data-id]'); if (c && !det) abrirDet(c); });
 document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && document.activeElement && document.activeElement.dataset && document.activeElement.dataset.id && !det) { e.preventDefault(); e.stopImmediatePropagation(); abrirDet(document.activeElement); } }, true);
+const irNota = () => { const l = $('ult').dataset.link; if (l) window.open(l, '_blank', 'noopener'); };
+$('ult').addEventListener('click', irNota); $('ult').addEventListener('keydown', (e) => { if (e.key === 'Enter') irNota(); });
 addEventListener('message', (e) => { if (e.data && e.data.tablero === 'cerrar') cerrarDet(); });
 archivos().then(() => { mostrar(pant); mercado(); cargarBCRA(); });
 tic(); setInterval(tic, 1000); setInterval(mercado, 60000); setInterval(archivos, 60000); setInterval(cargarBCRA, 1800000);
