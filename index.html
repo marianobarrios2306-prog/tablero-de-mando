@@ -97,6 +97,15 @@ footer>b{flex:none;height:54px;display:flex;align-items:center;padding:0 20px;ba
 .claro #tk span{border-color:#BDCCD4}.claro #tk span b{color:#004DFF}.claro #tk span.a b{color:#E0245E}
 @keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 footer>i{flex:none;padding:0 20px;font-style:normal;font-size:14px;color:#9FB4E8;white-space:nowrap}.claro footer>i{color:#4A565C}
+.m[data-id],.t[data-id]{cursor:pointer;transition:border-color .2s,transform .2s}
+.m[data-id]:hover,.t[data-id]:hover,.m[data-id]:focus-visible,.t[data-id]:focus-visible{border-color:#48C3EB;outline:none;transform:translateY(-2px)}
+#det{position:fixed;z-index:50;background:#000B2E;border:2px solid #48C3EB;border-radius:10px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);transition:left .55s cubic-bezier(.2,.8,.2,1),top .55s cubic-bezier(.2,.8,.2,1),width .55s cubic-bezier(.2,.8,.2,1),height .55s cubic-bezier(.2,.8,.2,1),border-radius .55s,border-color .55s}
+#det.full{border-radius:0;border-color:transparent}
+#det iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .35s}
+#det.listo iframe{opacity:1}
+#detVelo{position:fixed;inset:0;z-index:49;background:rgba(0,6,30,.55);opacity:0;transition:opacity .45s}
+#detVelo.on{opacity:1}
+@media (prefers-reduced-motion:reduce){#det,#detVelo,#det iframe{transition:none}}
 @media (prefers-reduced-motion:reduce){#tk,.dot,.m.on{animation:none}}
 </style>
 </head>
@@ -132,7 +141,7 @@ const MES = ['ene.', 'feb.', 'mar.', 'abr.', 'may.', 'jun.', 'jul.', 'ago.', 'se
 const hoyStr = () => { const n = new Date(); return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); };
 const U = { rp_pb: 50, rp_pct: 5, dolar_pct: 3, bono_pct: -3, panel_pct: -5 };
 const Q = new URLSearchParams(location.search), FIJA = Q.get('p');
-let macro = null, seg = null, estado = null, live = {}, bcra = {}, serie = [], alertas = [], tkKey = '', pant = FIJA === '2' ? 2 : 1, tGiro = Date.now();
+let det = null, macro = null, seg = null, estado = null, live = {}, bcra = {}, serie = [], alertas = [], tkKey = '', pant = FIJA === '2' ? 2 : 1, tGiro = Date.now();
 
 function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 1080); $('stage').style.transform = `translate(-50%,-50%) scale(${s})`; }
 addEventListener('resize', fit); fit();
@@ -197,15 +206,15 @@ function pintarMercado() {
   const D = live.dol || {}, may = (D.mayorista || {}).venta, rp = live.rp || {}, rc = live.rc || {};
   const pb = rp.valor != null && rc.valor != null && rc.fecha < hoyStr() ? rp.valor - rc.valor : null;
   const dol = (k, casa, n) => { const v = (D[casa] || {}).venta, v0 = primero(k), p = v && v0 ? (v / v0 - 1) * 100 : 0;
-    return { n, v: '$ ' + nf(v, v % 1 ? 2 : 0), d: `${sgn(p, 2)} % hoy` + (may && casa !== 'mayorista' && v ? ` · brecha ${nf((v / may - 1) * 100, 0)} %` : ''), g: p > 0.3 ? -1 : p < -0.3 ? 1 : 0, s: col(k), on: al.includes(casa), i: 'DolarApi' }; };
+    return { id: k, n, v: '$ ' + nf(v, v % 1 ? 2 : 0), d: `${sgn(p, 2)} % hoy` + (may && casa !== 'mayorista' && v ? ` · brecha ${nf((v / may - 1) * 100, 0)} %` : ''), g: p > 0.3 ? -1 : p < -0.3 ? 1 : 0, s: col(k), on: al.includes(casa), i: 'DolarApi' }; };
   const gd = (live.bon || {}).GD30D || {}, pl = live.panel || {};
   const cards = [
-    { n: 'Riesgo país', v: nf(rp.valor) + ' pb', d: pb == null ? `${sgn(rp.pct, 2)} % hoy` : `${sgn(pb, 0)} pb · ${sgn(rp.pct, 2)} % vs cierre`, g: (rp.pct || 0) > 0 ? -1 : (rp.pct || 0) < 0 ? 1 : 0, s: col('rp'), on: al.includes('rp_'), i: 'Ámbito' },
+    { id: 'rp', n: 'Riesgo país', v: nf(rp.valor) + ' pb', d: pb == null ? `${sgn(rp.pct, 2)} % hoy` : `${sgn(pb, 0)} pb · ${sgn(rp.pct, 2)} % vs cierre`, g: (rp.pct || 0) > 0 ? -1 : (rp.pct || 0) < 0 ? 1 : 0, s: col('rp'), on: al.includes('rp_'), i: 'Ámbito' },
     dol('ccl', 'contadoconliqui', 'Dólar CCL'), dol('mep', 'bolsa', 'Dólar MEP'), dol('blue', 'blue', 'Dólar blue'), dol('may', 'mayorista', 'Dólar mayorista'),
-    { n: 'Bono GD30 (USD)', v: 'US$ ' + nf(gd.c, 2), d: `${sgn(gd.pct_change, 2)} % hoy`, g: Math.sign(gd.pct_change || 0), s: col('gd30'), on: al.includes('GD30'), i: 'data912' },
-    { n: 'Acciones líderes', v: sgn(pl.pct, 2) + ' %', d: `promedio de ${pl.n || 0} acciones`, g: Math.sign(pl.pct || 0), s: col('panel'), on: al.includes('panel'), i: 'data912' }
+    { id: 'gd30', n: 'Bono GD30 (USD)', v: 'US$ ' + nf(gd.c, 2), d: `${sgn(gd.pct_change, 2)} % hoy`, g: Math.sign(gd.pct_change || 0), s: col('gd30'), on: al.includes('GD30'), i: 'data912' },
+    { id: 'panel', n: 'Acciones líderes', v: sgn(pl.pct, 2) + ' %', d: `promedio de ${pl.n || 0} acciones`, g: Math.sign(pl.pct || 0), s: col('panel'), on: al.includes('panel'), i: 'data912' }
   ];
-  $('mkt').innerHTML = cards.map((c) => `<div class="m${c.on ? ' on' : ''}"><div class="n"><span>${esc(c.n)}</span><i>${esc(c.i)}</i></div><span class="v">${esc(c.v)}</span>${spark(c.s, 110, 48, colOf(c.g))}<span class="d ${clsOf(c.g)}">${esc(c.d)}</span></div>`).join('');
+  $('mkt').innerHTML = cards.map((c) => `<div class="m${c.on ? ' on' : ''}" data-id="${c.id}" tabindex="0" role="button" aria-label="Abrir ${esc(c.n)}"><div class="n"><span>${esc(c.n)}</span><i>${esc(c.i)}</i></div><span class="v">${esc(c.v)}</span>${spark(c.s, 110, 48, colOf(c.g))}<span class="d ${clsOf(c.g)}">${esc(c.d)}</span></div>`).join('');
 }
 
 /* ---- BCRA: inflación y reservas en vivo sobre macro.json ---- */
@@ -233,9 +242,9 @@ function pintarMacro() {
     if (l === 'agenda') return `<section class="bl" style="flex:${macro.agenda.length + 0.4} 1 0"><div class="bh"><h2><em>›</em> Esta semana</h2><span>Calendario</span></div><div class="its">${macro.agenda.map((a) => `<div class="ag"><b>${esc(a.d)}</b><span>${esc(a.t)}</span></div>`).join('')}</div></section>`;
     const b = B[l];
     return `<section class="bl" style="flex:${b.items.length + 0.4} 1 0"><div class="bh"><h2><em>${esc(b.l)}</em> ${esc(b.nombre)}</h2><span>${esc(b.freq)}</span></div><div class="its">${b.items.map((i0) => { const i = aplicarBCRA(i0), no = i.v === '—';
-      return `<div class="t${i.nuevo ? ' nuevo' : ''}"><div class="n"><span>${esc(i.n)}</span><i>${esc(i.p)}</i></div><span class="v${no ? ' no' : ''}${i.v.length > 11 ? ' sm' : ''}">${esc(i.v)}</span>${spark(i.s, 110, 38, colOf(i.g))}<span class="d ${clsOf(i.g)}">${esc(i.c)}</span></div>`; }).join('')}</div></section>`;
+      return `<div class="t${i.nuevo ? ' nuevo' : ''}" data-id="${esc('m:' + i.n)}" tabindex="0" role="button" aria-label="Abrir ${esc(i.n)}"><div class="n"><span>${esc(i.n)}</span><i>${esc(i.p)}</i></div><span class="v${no ? ' no' : ''}${i.v.length > 11 ? ' sm' : ''}">${esc(i.v)}</span>${spark(i.s, 110, 38, colOf(i.g))}<span class="d ${clsOf(i.g)}">${esc(i.c)}</span></div>`; }).join('')}</div></section>`;
   }).join('')}</div>`).join('');
-  $('pie').textContent = (macro.ejemplo ? `macro de ejemplo salvo ${Object.keys(bcra).length} series del BCRA` : 'macro al ' + macro.actualizado) + ' · mercado en vivo';
+  $('pie').textContent = (macro.ejemplo ? `macro de ejemplo salvo ${Object.keys(bcra).length} series del BCRA` : 'macro validado al ' + macro.actualizado.split('-').reverse().join('/')) + ' · mercado en vivo';
 }
 
 /* ---- pantalla 2 ---- */
@@ -279,13 +288,14 @@ function mostrar(n) {
   if (n === 2) pintarP2();
   pintarCabecera();
 }
-addEventListener('keydown', (e) => { if (e.key === '1') mostrar(1); else if (e.key === '2') mostrar(2); else if (e.key === ' ') mostrar(pant === 1 ? 2 : 1); });
+addEventListener('keydown', (e) => { if (det) { if (e.key === 'Escape') cerrarDet(); return; } if (e.key === '1') mostrar(1); else if (e.key === '2') mostrar(2); else if (e.key === ' ') mostrar(pant === 1 ? 2 : 1); });
 function tic() {
   const n = new Date(), p = (x) => String(x).padStart(2, '0');
   $('reloj').textContent = `${p(n.getHours())}:${p(n.getMinutes())}:${p(n.getSeconds())}`;
   if (macro && macro.proximo) { const ms = Math.max(0, new Date(macro.proximo.fecha) - n), d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
     $('proxN').textContent = 'Próximo dato · ' + macro.proximo.nombre; $('proxT').textContent = ms ? 'en ' + (d ? d + ' d ' : '') + h + ' h ' + p(m) + ' min' : 'hoy'; }
   if (live.hora) { const s = Math.round((n - live.hora) / 1000), viejo = s > 180; $('dot').className = 'dot' + (viejo ? ' viejo' : ''); $('frescura').textContent = viejo ? `sin conexión hace ${Math.round(s / 60)} min` : `en vivo · hace ${s} s`; }
+  if (det) tGiro = Date.now();
   const fr = Math.min(1, (Date.now() - tGiro) / 30000); $('giroI').style.width = (FIJA ? 0 : fr * 100) + '%';
   if (!FIJA && fr >= 1) mostrar(recientes(10).length > 0 ? 1 : pant === 1 ? 2 : 1);
 }
@@ -296,6 +306,33 @@ async function archivos() {
   if (r[2].status === 'fulfilled') estado = r[2].value;
   pintarMacro(); if (pant === 2) pintarP2(); pintarCabecera();
 }
+/* ---- detalle de un indicador: la tarjeta se expande a pantalla completa ---- */
+function abrirDet(card) {
+  if (det) return;
+  const r = card.getBoundingClientRect(), id = card.dataset.id, red = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const velo = document.createElement('div'); velo.id = 'detVelo'; document.body.appendChild(velo);
+  const box = document.createElement('div'); box.id = 'det'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+  Object.assign(box.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+  box.innerHTML = card.outerHTML.replace(/ data-id="[^"]*"| tabindex="0"| role="button"/g, '');
+  const clon = box.firstElementChild; Object.assign(clon.style, { position: 'absolute', inset: '0', transform: 'none', border: '0', transition: 'opacity .3s' });
+  document.body.appendChild(box); det = { box, velo, card };
+  const fr = document.createElement('iframe'); fr.title = 'Detalle del indicador'; fr.src = 'indicador.html?embed=1&id=' + encodeURIComponent(id);
+  let expandido = red, cargado = false; const ver = () => { if (expandido && cargado) { box.classList.add('listo'); clon.style.opacity = 0; fr.focus(); } };
+  fr.onload = () => { cargado = true; ver(); }; box.appendChild(fr);
+  requestAnimationFrame(() => requestAnimationFrame(() => { velo.classList.add('on'); box.classList.add('full'); Object.assign(box.style, { left: '0px', top: '0px', width: innerWidth + 'px', height: innerHeight + 'px' }); }));
+  setTimeout(() => { expandido = true; box.style.width = '100vw'; box.style.height = '100vh'; ver(); }, red ? 0 : 560);
+}
+function cerrarDet() {
+  if (!det) return; const { box, velo, card } = det, r = card.getBoundingClientRect(); det = null;
+  box.classList.remove('listo'); const c = box.firstElementChild; if (c) c.style.opacity = 1;
+  box.style.width = innerWidth + 'px'; box.style.height = innerHeight + 'px'; box.getBoundingClientRect();
+  box.classList.remove('full'); velo.classList.remove('on');
+  Object.assign(box.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+  setTimeout(() => { box.remove(); velo.remove(); card.focus({ preventScroll: true }); }, 560);
+}
+document.addEventListener('click', (e) => { const c = e.target.closest('[data-id]'); if (c && !det) abrirDet(c); });
+document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && document.activeElement && document.activeElement.dataset && document.activeElement.dataset.id && !det) { e.preventDefault(); e.stopImmediatePropagation(); abrirDet(document.activeElement); } }, true);
+addEventListener('message', (e) => { if (e.data && e.data.tablero === 'cerrar') cerrarDet(); });
 archivos().then(() => { mostrar(pant); mercado(); cargarBCRA(); });
 tic(); setInterval(tic, 1000); setInterval(mercado, 60000); setInterval(archivos, 60000); setInterval(cargarBCRA, 1800000);
 }

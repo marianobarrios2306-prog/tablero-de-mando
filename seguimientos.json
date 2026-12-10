@@ -152,7 +152,12 @@
    "indg": 9.9,
    "ficha": "",
    "url": "",
-   "img": null
+   "img": {
+    "milei_pos": 34.6,
+    "milei_neg": 62.5,
+    "kicillof_pos": 43.7,
+    "kicillof_neg": 51.5
+   }
   },
   {
    "p": "Ciudad de Buenos Aires",
@@ -161,7 +166,12 @@
    "indg": 1.5,
    "ficha": "",
    "url": "",
-   "img": null
+   "img": {
+    "milei_pos": 40.0,
+    "milei_neg": 57.2,
+    "kicillof_pos": 28.7,
+    "kicillof_neg": 69.2
+   }
   },
   {
    "p": "Catamarca",
@@ -170,7 +180,12 @@
    "indg": 8.3,
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#catamarca",
-   "img": null
+   "img": {
+    "milei_pos": 37.7,
+    "milei_neg": 58.3,
+    "kicillof_pos": 40.8,
+    "kicillof_neg": 54.4
+   }
   },
   {
    "p": "Chaco",
@@ -179,7 +194,12 @@
    "indg": 17.3,
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#chaco",
-   "img": null
+   "img": {
+    "milei_pos": 33.1,
+    "milei_neg": 65.7,
+    "kicillof_pos": 37.4,
+    "kicillof_neg": 55.2
+   }
   },
   {
    "p": "Chubut",
@@ -188,7 +208,12 @@
    "indg": 3.7,
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#chubut",
-   "img": null
+   "img": {
+    "milei_pos": 39.1,
+    "milei_neg": 57.9,
+    "kicillof_pos": 29.7,
+    "kicillof_neg": 63.9
+   }
   },
   {
    "p": "Córdoba",
@@ -197,7 +222,12 @@
    "indg": 7.0,
    "ficha": "6/12",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#cordoba",
-   "img": null
+   "img": {
+    "milei_pos": 53.8,
+    "milei_neg": 42.9,
+    "kicillof_pos": 20.6,
+    "kicillof_neg": 73.3
+   }
   },
   {
    "p": "Corrientes",
@@ -206,7 +236,12 @@
    "indg": 8.6,
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#corrientes",
-   "img": null
+   "img": {
+    "milei_pos": 35.5,
+    "milei_neg": 62.5,
+    "kicillof_pos": 24.3,
+    "kicillof_neg": 69.8
+   }
   },
   {
    "p": "Entre Ríos",
@@ -215,7 +250,12 @@
    "indg": 6.0,
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#entre-rios",
-   "img": null
+   "img": {
+    "milei_pos": 35.8,
+    "milei_neg": 60.4,
+    "kicillof_pos": 23.1,
+    "kicillof_neg": 69.5
+   }
   },
   {
    "p": "Formosa",
@@ -224,7 +264,12 @@
    "indg": 5.9,
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#formosa",
-   "img": null
+   "img": {
+    "milei_pos": 22.5,
+    "milei_neg": 72.3,
+    "kicillof_pos": 47.3,
+    "kicillof_neg": 49.6
+   }
   },
   {
    "p": "Jujuy",
@@ -233,7 +278,12 @@
    "indg": 1.4,
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#jujuy",
-   "img": null
+   "img": {
+    "milei_pos": 35.7,
+    "milei_neg": 60.9,
+    "kicillof_pos": 29.2,
+    "kicillof_neg": 66.5
+   }
   },
   {
    "p": "La Pampa",
@@ -242,7 +292,12 @@
    "indg": 4.9,
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#la-pampa",
-   "img": null
+   "img": {
+    "milei_pos": 35.6,
+    "milei_neg": 62.8,
+    "kicillof_pos": 36.7,
+    "kicillof_neg": 54.5
+   }
   },
   {
    "p": "La Rioja",
@@ -251,7 +306,12 @@
    "indg": 4.7,
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#la-rioja",
-   "img": null
+   "img": {
+    "milei_pos": 36.5,
+    "milei_neg": 60.2,
+    "kicillof_pos": 38.8,
+    "kicillof_neg": 53.2
+   }
   },
   {
    "p": "Mendoza",
@@ -260,7 +320,12 @@
    "indg": 7.3,
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#mendoza",
-   "img": null
+   "img": {
+    "milei_pos": 52.6,
+    "milei_neg": 46.1,
+    "kicillof_pos": 21.0,
+    "kicillof_neg": 72.0
+   }
   },
   {
    "p": "Misiones",
@@ -269,7 +334,12 @@
    "indg": 8.2,
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#misiones",
-   "img": null
+   "img": {
+    "milei_pos": 31.8,
+    "milei_neg": 64.0,
+    "kicillof_pos": 29.9,
+    "kicillof_neg": 64.2
+   }
   },
   {
    "p": "Neuquén",
@@ -278,7 +348,12 @@
    "indg": 2.8,
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#neuquen",
-   "img": null
+   "img": {
+    "milei_pos": 48.5,
+    "milei_neg": 47.0,
+    "kicillof_pos": 28.4,
+    "kicillof_neg": 65.1
+   }
   },
   {
    "p": "Río Negro",
@@ -287,7 +362,12 @@
    "indg": 5.2,
    "ficha": "8/12",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#rio-negro",
-   "img": null
+   "img": {
+    "milei_pos": 34.1,
+    "milei_neg": 63.7,
+    "kicillof_pos": 34.3,
+    "kicillof_neg": 60.7
+   }
   },
   {
    "p": "Salta",
@@ -296,7 +376,12 @@
    "indg": 4.4,
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#salta",
-   "img": null
+   "img": {
+    "milei_pos": 42.3,
+    "milei_neg": 55.6,
+    "kicillof_pos": 27.4,
+    "kicillof_neg": 64.6
+   }
   },
   {
    "p": "San Juan",
@@ -305,7 +390,12 @@
    "indg": 1.6,
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#san-juan",
-   "img": null
+   "img": {
+    "milei_pos": 35.3,
+    "milei_neg": 61.0,
+    "kicillof_pos": 29.0,
+    "kicillof_neg": 64.9
+   }
   },
   {
    "p": "San Luis",
@@ -314,7 +404,12 @@
    "indg": 3.1,
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#san-luis",
-   "img": null
+   "img": {
+    "milei_pos": 40.5,
+    "milei_neg": 54.6,
+    "kicillof_pos": 38.3,
+    "kicillof_neg": 55.5
+   }
   },
   {
    "p": "Santa Cruz",
@@ -323,7 +418,12 @@
    "indg": 2.6,
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#santa-cruz",
-   "img": null
+   "img": {
+    "milei_pos": 31.6,
+    "milei_neg": 67.1,
+    "kicillof_pos": 29.6,
+    "kicillof_neg": 64.8
+   }
   },
   {
    "p": "Santa Fe",
@@ -332,7 +432,12 @@
    "indg": 6.2,
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#santa-fe",
-   "img": null
+   "img": {
+    "milei_pos": 39.0,
+    "milei_neg": 57.7,
+    "kicillof_pos": 26.5,
+    "kicillof_neg": 66.8
+   }
   },
   {
    "p": "Santiago del Estero",
@@ -341,7 +446,12 @@
    "indg": 3.9,
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#santiago-del-estero",
-   "img": null
+   "img": {
+    "milei_pos": 19.8,
+    "milei_neg": 78.8,
+    "kicillof_pos": 51.9,
+    "kicillof_neg": 43.1
+   }
   },
   {
    "p": "Tierra del Fuego",
@@ -350,7 +460,12 @@
    "indg": 3.1,
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#tierra-del-fuego",
-   "img": null
+   "img": {
+    "milei_pos": 31.4,
+    "milei_neg": 65.8,
+    "kicillof_pos": 39.6,
+    "kicillof_neg": 55.3
+   }
   },
   {
    "p": "Tucumán",
@@ -359,13 +474,18 @@
    "indg": 4.4,
    "ficha": "",
    "url": "https://claude.ai/artifact/8GKgVxZEF4WPgeoF8mPH4c#tucuman",
-   "img": null
+   "img": {
+    "milei_pos": 35.2,
+    "milei_neg": 60.1,
+    "kicillof_pos": 40.4,
+    "kicillof_neg": 53.3
+   }
   }
  ],
  "img_prov": {
-  "fuente": null,
-  "campo": null,
-  "pregunta": null,
-  "url": null
+  "fuente": "CB Global Data",
+  "campo": "8-13/11/2026",
+  "pregunta": "imagen",
+  "url": "https://www.cbglobaldata.com/noviembre-2026-ranking-de-gobernadores-ranking-federal-de-intendentes-imagen-de-j-milei-a-kicillof-y-p-bullrich-en-cada-provincia/"
  }
 }

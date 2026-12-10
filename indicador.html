@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Indicador · Tablero de mando</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap">
+<style>
+/* VOICE terminal de análisis: una variable, toda su historia, con las métricas que pide un economista
+   IDEA la pantalla de un operador cuando aísla un instrumento
+   PICTURE la serie a pantalla completa con gobiernos de fondo, hitos y cursor de lectura; columna de métricas al costado
+   COLOUR azul noche, azul MDF, celeste la serie, amarillo el último dato, rosa la media móvil
+   TYPE Roboto Condensed para cifras, Roboto para texto
+   LAYOUT cabecera con la cifra; gráfico a la izquierda, métricas a la derecha; en pantallas angostas se apilan */
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#000B2E;color:#fff;font-family:Roboto,Arial,sans-serif;overflow-x:clip}
+body{display:flex;flex-direction:column;min-height:100%}
+header{background:#004DFF;padding:14px max(20px,2.4vw);display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
+.tit{flex:1 1 360px}.tit span{display:block;font-size:15px;color:#DCE6FF}.tit h1{margin:2px 0 0;font:700 clamp(26px,3vw,42px)/1.05 "Roboto Condensed",Arial;letter-spacing:-.01em}
+.cifra{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}
+.cifra b{font:700 clamp(40px,4.6vw,68px)/1 "Roboto Condensed",Arial;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cifra div{display:flex;flex-direction:column;gap:2px;font-size:15px}
+.cifra .up{color:#C9F0FB}.cifra .dn{color:#FFD0E2}
+#aparte,#cerrar{flex:none;min-width:48px;min-height:48px;border-radius:50%;border:1px solid #7FA2FF;background:#0038C8;color:#fff;font-size:26px;line-height:1;cursor:pointer}
+#aparte:hover,#aparte:focus-visible,#cerrar:hover,#cerrar:focus-visible{background:#fff;color:#004DFF;outline:none}
+.cuerpo{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:18px;padding:12px max(20px,2.4vw) 14px}
+@media(max-width:980px){.cuerpo{grid-template-columns:minmax(0,1fr)}}
+.izq{display:flex;flex-direction:column;gap:8px;min-height:0}
+.barra{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.grp{display:flex;flex-wrap:wrap;gap:4px;padding:3px;border:1px solid #12348F;border-radius:8px}
+.grp button{min-height:40px;padding:0 12px;border-radius:6px;border:0;background:transparent;color:#DCE6FF;font:500 14px Roboto,Arial;cursor:pointer;white-space:nowrap}
+.grp button[aria-pressed=true]{background:#004DFF;color:#fff}
+.grp button:hover{color:#fff}.grp button:focus-visible{outline:2px solid #48C3EB}
+.fig{position:relative;flex:1;min-height:260px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Roboto,Arial;font-size:14px;fill:#9FB4E8;paint-order:stroke;stroke:#000B2E;stroke-width:4px}
+svg .hito{font-size:12px;fill:#F6D465}
+#tip{position:absolute;pointer-events:none;background:#031A57;border:1px solid #48C3EB;border-radius:6px;padding:6px 10px;font-size:14px;white-space:nowrap;display:none;z-index:2}
+#tip b{font:700 20px "Roboto Condensed",Arial}
+.der{display:flex;flex-direction:column;gap:8px;min-height:0;overflow:auto}
+.st{background:#031A57;border:1px solid #12348F;border-radius:8px;padding:9px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:2px 10px}
+.st span{font-size:14px;color:#9FB4E8}.st b{font:700 24px "Roboto Condensed",Arial;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.st small{grid-column:1/3;font-size:13px;color:#DCE6FF}
+.gob{background:#031A57;border:1px solid #12348F;border-radius:8px;padding:10px 14px}
+.gob h3{margin:0 0 6px;font:700 17px "Roboto Condensed",Arial}
+.gr{display:grid;grid-template-columns:118px minmax(0,1fr) 70px;gap:8px;align-items:center;font-size:13px;padding:3px 0}
+.gr i{display:block;height:10px;border-radius:2px;background:#48C3EB}.gr b{text-align:right;font:700 15px "Roboto Condensed",Arial;white-space:nowrap}
+.acc{display:flex;gap:8px;flex-wrap:wrap}
+.acc button{min-height:44px;flex:1;border-radius:6px;border:1px solid #48C3EB;background:transparent;color:#fff;font:500 14px Roboto,Arial;cursor:pointer}
+.acc button:hover{background:#0A2A7A}
+footer{padding:0 max(20px,2.4vw) 14px;font-size:13px;color:#9FB4E8;display:flex;flex-wrap:wrap;gap:4px 22px}
+footer a{color:#48C3EB}
+.ent{opacity:0;transform:translateX(24px)}
+.ent.vis{opacity:1;transform:none;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){.ent{opacity:1;transform:none}.ent.vis{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="tit"><span id="bloque">Tablero de mando</span><h1 id="titulo">Cargando…</h1></div>
+<div class="cifra"><b id="valor">—</b><div><span id="cambio"></span><span id="fecha" style="color:#DCE6FF"></span></div></div>
+<button type="button" id="aparte" aria-label="Abrir en ventana aparte" title="Abrir en ventana aparte">↗</button><button type="button" id="cerrar" aria-label="Cerrar">×</button>
+</header>
+<div class="cuerpo">
+<div class="izq">
+<div class="barra"><div class="grp" id="rng" role="group" aria-label="Período"></div><div class="grp" id="trf" role="group" aria-label="Transformación"></div><div class="grp" id="opc" role="group" aria-label="Opciones"></div></div>
+<div class="fig" id="fig"><svg id="svg" role="img" aria-label="Evolución del indicador"></svg><div id="tip"></div></div>
+</div>
+<aside class="der" id="der"></aside>
+</div>
+<footer id="pie"></footer>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nf = (v, d = 0) => v == null || !isFinite(v) ? '—' : Number(v).toLocaleString('es-AR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const sgn = (v, d = 1) => v == null || !isFinite(v) ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + nf(Math.abs(v), d);
+const D = (s) => { const [y, m, d] = s.slice(0, 10).split('-').map(Number); return new Date(y, m - 1, d || 1); };
+const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'];
+const fD = (d) => d.getDate() + '/' + (d.getMonth() + 1) + '/' + String(d.getFullYear()).slice(2), fM = (d) => MES[d.getMonth()] + ' ' + d.getFullYear();
+const J = async (u) => { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) throw new Error('La fuente respondió ' + r.status); return r.json(); };
+const hoyStr = () => { const n = new Date(); return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); };
+const EMBED = new URLSearchParams(location.search).has('embed'), MOV = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+const GOB = [['De la Rúa', '1999-12-10', '2001-12-20'], ['Duhalde', '2002-01-02', '2003-05-25'], ['N. Kirchner', '2003-05-25', '2007-12-10'], ['C. Fernández', '2007-12-10', '2015-12-10'], ['Macri', '2015-12-10', '2019-12-10'], ['A. Fernández', '2019-12-10', '2023-12-10'], ['Milei', '2023-12-10', '2027-12-10']];
+const HITOS = [['2001-12-20', 'Renuncia De la Rúa'], ['2002-01-06', 'Fin de la convertibilidad'], ['2011-10-31', 'Cepo cambiario'], ['2015-12-17', 'Salida del cepo'], ['2018-06-07', 'Acuerdo con el FMI'], ['2019-08-11', 'PASO 2019'], ['2019-09-01', 'Vuelve el cepo'], ['2020-03-20', 'Cuarentena'], ['2023-12-13', 'Devaluación'], ['2025-04-14', 'Fin del cepo a personas'], ['2025-10-26', 'Legislativas 2025']];
+const BC = (id, desde = '2003-01-01') => async () => { const r = await J(`https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/${id}?desde=${desde}&limit=3000`); return ((r.results || [{}])[0].detalle || []).map((x) => ({ d: D(x.fecha), v: x.valor })).reverse(); };
+const AD = (path, k = 'venta') => async () => (await J('https://api.argentinadatos.com/v1/' + path)).map((x) => ({ d: D(x.fecha), v: x[k] ?? x.valor }));
+const intradia = (k) => { try { return (JSON.parse(localStorage.getItem('serie-' + hoyStr())) || []).filter((p) => p[k] != null).map((p) => { const [h, m] = p.t.split(':'); const d = new Date(); d.setHours(+h, +m, 0, 0); return { d, v: p[k] }; }); } catch (e) { return []; } };
+const P = (d) => (v) => '$ ' + nf(v, d), PCT = (d = 1) => (v) => nf(v, d) + ' %', BCRA_URL = 'https://www.bcra.gob.ar/PublicacionesEstadisticas/Principales_variables.asp';
+/* tipo: precio (nivel en $, admite pesos constantes y variación), indice, tasa (en %), stock, flujo */
+const R = {
+  rp: { t: 'Riesgo país (EMBI)', b: 'Mercado', u: (v) => nf(v) + ' pb', dec: 0, bueno: -1, tipo: 'indice', diario: 1, f: 'ArgentinaDatos (cierre) y Ámbito (en el día)', url: 'https://argentinadatos.com', s: AD('finanzas/indices/riesgo-pais', 'valor'), vivo: async () => { const a = await J('https://mercados.ambito.com/riesgopais/variacion'); return +String(a.ultimo).replace(/\./g, '').replace(',', '.'); }, k: 'rp', nota: 'Diferencial de rendimiento de los bonos argentinos en dólares sobre los del Tesoro de EE. UU. (JP Morgan). Fuentes no oficiales.' },
+  ccl: { t: 'Dólar contado con liquidación', b: 'Mercado', u: P(2), dec: 2, bueno: 0, tipo: 'precio', diario: 1, brecha: 1, f: 'ArgentinaDatos y DolarApi', url: 'https://dolarapi.com', s: AD('cotizaciones/dolares/contadoconliqui'), vivo: async () => (await J('https://dolarapi.com/v1/dolares/contadoconliqui')).venta, k: 'ccl' },
+  mep: { t: 'Dólar MEP (bolsa)', b: 'Mercado', u: P(2), dec: 2, bueno: 0, tipo: 'precio', diario: 1, brecha: 1, f: 'ArgentinaDatos y DolarApi', url: 'https://dolarapi.com', s: AD('cotizaciones/dolares/bolsa'), vivo: async () => (await J('https://dolarapi.com/v1/dolares/bolsa')).venta, k: 'mep' },
+  blue: { t: 'Dólar blue', b: 'Mercado', u: P(0), dec: 0, bueno: 0, tipo: 'precio', diario: 1, brecha: 1, f: 'ArgentinaDatos y DolarApi', url: 'https://dolarapi.com', s: AD('cotizaciones/dolares/blue'), vivo: async () => (await J('https://dolarapi.com/v1/dolares/blue')).venta, k: 'blue' },
+  may: { t: 'Dólar mayorista', b: 'Mercado', u: P(2), dec: 2, bueno: 0, tipo: 'precio', diario: 1, f: 'ArgentinaDatos y DolarApi', url: 'https://dolarapi.com', s: AD('cotizaciones/dolares/mayorista'), vivo: async () => (await J('https://dolarapi.com/v1/dolares/mayorista')).venta, k: 'may' },
+  gd30: { t: 'Bono GD30 (dólares)', b: 'Mercado', u: (v) => 'US$ ' + nf(v, 2), dec: 2, bueno: 1, tipo: 'indice', f: 'data912 (jornada de hoy)', url: 'https://data912.com', s: async () => intradia('gd30'), k: 'gd30', soloHoy: 1 },
+  panel: { t: 'Acciones líderes', b: 'Mercado', u: (v) => sgn(v, 2) + ' %', dec: 2, bueno: 1, tipo: 'tasa', f: 'data912, promedio simple de 16 acciones (jornada de hoy)', url: 'https://data912.com', s: async () => intradia('panel'), k: 'panel', soloHoy: 1 },
+  inf: { t: 'Inflación mensual (IPC)', b: 'Precios e ingresos', u: PCT(1), dec: 1, bueno: -1, tipo: 'infm', mens: 1, f: 'BCRA sobre IPC del INDEC', url: BCRA_URL, s: BC(27), nota: 'Variación mensual del IPC nacional. "Anualizada 3 meses" compone los últimos tres meses y los lleva a tasa anual.' },
+  infia: { t: 'Inflación interanual (IPC)', b: 'Precios e ingresos', u: PCT(1), dec: 1, bueno: -1, tipo: 'tasa', mens: 1, f: 'BCRA sobre IPC del INDEC', url: BCRA_URL, s: BC(28) },
+  rem: { t: 'Inflación esperada a 12 meses (REM)', b: 'Precios e ingresos', u: PCT(1), dec: 1, bueno: -1, tipo: 'tasa', mens: 1, f: 'BCRA, Relevamiento de Expectativas de Mercado', url: BCRA_URL, s: BC(29) },
+  res: { t: 'Reservas internacionales brutas', b: 'Sector externo', u: (v) => 'USD ' + nf(v) + ' M', dec: 0, bueno: 1, tipo: 'stock', diario: 1, f: 'BCRA', url: BCRA_URL, s: BC(1), nota: 'Brutas: incluyen swaps, encajes en dólares y préstamos de organismos. No son reservas netas.' },
+  compras: { t: 'Compras de divisas del BCRA', b: 'Sector externo', u: (v) => 'USD ' + nf(v) + ' M', dec: 0, bueno: 1, tipo: 'flujo', diario: 1, f: 'BCRA', url: BCRA_URL, s: BC(78, '2016-01-01'), nota: 'Variación diaria de reservas por compra (+) o venta (−) de divisas. "Acumulado" suma en el período elegido.' },
+  badlar: { t: 'Tasa BADLAR bancos privados', b: 'Tasas', u: PCT(2), dec: 2, bueno: 0, tipo: 'tasa', diario: 1, f: 'BCRA', url: BCRA_URL, s: BC(7), real: 1, nota: 'Tasa nominal anual. "Real" la compara con la inflación interanual del mes.' },
+  tamar: { t: 'Tasa TAMAR bancos privados', b: 'Tasas', u: PCT(2), dec: 2, bueno: 0, tipo: 'tasa', diario: 1, f: 'BCRA', url: BCRA_URL, s: BC(44, '2016-01-01'), real: 1 },
+  m2: { t: 'M2 privado, variación interanual', b: 'Dinero y crédito', u: PCT(1), dec: 1, bueno: 0, tipo: 'tasa', diario: 1, f: 'BCRA (promedio móvil 30 días)', url: BCRA_URL, s: BC(25), real: 1 },
+  prest: { t: 'Préstamos al sector privado', b: 'Dinero y crédito', u: (v) => '$ ' + nf(v / 1e6, 2) + ' bill.', dec: 2, bueno: 1, tipo: 'precio', diario: 1, f: 'BCRA (millones de pesos)', url: BCRA_URL, s: BC(26) },
+  base: { t: 'Base monetaria', b: 'Dinero y crédito', u: (v) => '$ ' + nf(v / 1e6, 2) + ' bill.', dec: 2, bueno: 0, tipo: 'precio', diario: 1, f: 'BCRA (millones de pesos)', url: BCRA_URL, s: BC(15) }
+};
+const ALIAS = { 'Inflación mensual': 'inf', 'Inflación interanual': 'infia', 'Reservas brutas': 'res' };
+const Q = new URLSearchParams(location.search); let ID = Q.get('id') || 'rp';
+if (ID.startsWith('m:') && ALIAS[decodeURIComponent(ID.slice(2))]) ID = ALIAS[decodeURIComponent(ID.slice(2))];
+let def = R[ID], base = [], ipc = null, may = null, infia = null, rango = '5a', trf = 'nivel', log = false, mm = false, hit = true, prim = true;
+
+async function desdeMacro(nombre) {
+  const m = await J('macro.json?t=' + Date.now());
+  for (const b of m.bloques) for (const i of b.items) if (i.n === nombre) {
+    const s = (i.s || []).map((v, k) => ({ d: null, v, k, l: (i.sl || [])[k] || '' })), su = i.su || '';
+    const dec = Math.min(3, Math.max(0, ...(i.s || [0]).map((v) => (String(v).split('.')[1] || '').length)));
+    const uS = (v) => su === '$' ? '$ ' + nf(v, dec) : su.startsWith('USD') ? 'USD ' + nf(v, dec) + su.slice(3) : su === 'bill. $' ? '$ ' + nf(v, dec) + ' bill.' : nf(v, dec) + (su ? (su.startsWith('%') ? ' ' : ' ') + su : '');
+    return { t: i.n, b: b.nombre, u: () => i.v, uS, dec, pp: su.includes('%'), bueno: ['Desempleo', 'Informalidad', 'Pobreza (personas)', 'Indigencia', 'Coeficiente de Gini', 'Deuda bruta / PBI', 'Vencimientos 2027', 'Canasta básica total', 'Presión tributaria'].includes(i.n) ? -1 : 1, tipo: 'macro', f: i.fuente || 'valor de referencia, a validar', url: i.url || '', nota: i.nota || '', per: i.p, chg: i.c, sinFechas: 1, s: async () => s, prox: i.proximo };
+  }
+  throw new Error('No encontré "' + nombre + '"');
+}
+const RANGOS = [['hoy', 'Hoy', 0], ['1m', '1 mes', 31], ['6m', '6 meses', 183], ['1a', '1 año', 366], ['5a', '5 años', 1827], ['10a', '10 años', 3653], ['max', 'Todo', 1e6]];
+
+/* ---- transformaciones ---- */
+function ipcEn(d) { if (!ipc) return null; const k = d.getFullYear() * 12 + d.getMonth(); let i = ipc.idx[k]; if (i == null) i = k > ipc.ult ? ipc.idx[ipc.ult] : null; return i; }
+function cerca(serie, d, dias) { const t = +d - dias * 864e5; let lo = 0, hi = serie.length - 1; if (!serie.length || +serie[0].d > t) return null; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (+serie[m].d <= t) lo = m; else hi = m - 1; } return Math.abs(+serie[lo].d - t) < 20 * 864e5 ? serie[lo].v : null; }
+function transformar(s) {
+  if (trf === 'nivel') return s;
+  if (trf === 'ia') return s.map((p) => { const a = def.mens ? cerca(base, p.d, 365) : cerca(base, p.d, 365); return { d: p.d, v: a ? (p.v / a - 1) * 100 : null }; }).filter((p) => p.v != null);
+  if (trf === 'var') { const lag = def.diario ? 30 : 1; return s.map((p) => { const a = cerca(base, p.d, def.diario ? 30 : 28); return { d: p.d, v: a ? (p.v / a - 1) * 100 : null }; }).filter((p) => p.v != null); }
+  if (trf === 'real') { const ul = ipc.idx[ipc.ult]; return s.map((p) => { const i = ipcEn(p.d); return { d: p.d, v: i ? p.v * ul / i : null }; }).filter((p) => p.v != null); }
+  if (trf === 'brecha') return s.map((p) => { const m = cerca(may, p.d, 0) ?? cerca(may, p.d, 3); return { d: p.d, v: m ? (p.v / m - 1) * 100 : null }; }).filter((p) => p.v != null);
+  if (trf === 'a3') return s.map((p, i) => { const k = base.indexOf(p); if (k < 2) return { d: p.d, v: null }; const c = (1 + base[k].v / 100) * (1 + base[k - 1].v / 100) * (1 + base[k - 2].v / 100); return { d: p.d, v: (c ** 4 - 1) * 100 }; }).filter((p) => p.v != null);
+  if (trf === 'rreal') return s.map((p) => { const i = cerca(infia, p.d, 0) ?? cerca(infia, p.d, 31); return { d: p.d, v: i != null ? ((1 + p.v / 100) / (1 + i / 100) - 1) * 100 : null }; }).filter((p) => p.v != null);
+  if (trf === 'acum') { let a = 0; return s.map((p) => ({ d: p.d, v: (a += p.v) })); }
+  return s;
+}
+const fmtT = () => ({ ia: (v) => sgn(v, 1) + ' %', var: (v) => sgn(v, 1) + ' %', brecha: (v) => sgn(v, 1) + ' %', a3: PCT(1), rreal: (v) => sgn(v, 1) + ' %', real: def.u, acum: def.u, nivel: def.uS || def.u })[trf] || def.u;
+function opcionesTrf() {
+  const o = [['nivel', 'Nivel']];
+  if (def.tipo === 'precio' || def.tipo === 'indice' || def.tipo === 'stock') o.push(['ia', 'Var. % i.a.'], ['var', def.diario ? 'Var. % 30 días' : 'Var. % mensual']);
+  if (def.tipo === 'precio' && ipc) o.push(['real', 'En pesos de hoy']);
+  if (def.brecha && may) o.push(['brecha', 'Brecha vs. oficial']);
+  if (def.tipo === 'infm') o.push(['a3', 'Anualizada 3 meses']);
+  if (def.real && infia) o.push(['rreal', 'Real (vs. inflación)']);
+  if (def.tipo === 'flujo') o.push(['acum', 'Acumulado']);
+  return o;
+}
+
+/* ---- dibujo ---- */
+let ultimaS = [];
+function pintar(animar) {
+  const svg = $('svg'), W = svg.clientWidth, H = svg.clientHeight; if (!W || !base.length) return;
+  let s = base;
+  if (!def.sinFechas) {
+    if (rango === 'hoy') s = intradia(def.k || ''); else { const r = RANGOS.find((x) => x[0] === rango), lim = new Date(); lim.setDate(lim.getDate() - r[2]); s = base.filter((p) => p.d >= lim); }
+    if (s.length < 2) s = base.slice(-30);
+  }
+  s = rango === 'hoy' ? s : transformar(s);
+  if (s.length < 2) { svg.innerHTML = '<text x="20" y="40">Sin datos suficientes para este período y transformación</text>'; $('der').innerHTML = ''; return; }
+  if (s.length > 1800) { const st = Math.ceil(s.length / 1800); s = s.filter((p, i) => i % st === 0 || i === s.length - 1); }
+  ultimaS = s;
+  const lg = log && s.every((p) => p.v > 0), f = (v) => lg ? Math.log10(v) : v, fmt = fmtT();
+  const L = W < 520 ? 58 : 82, Rr = 16, T = 26, B = 34, vs = s.map((p) => p.v), mn0 = Math.min(...vs), mx0 = Math.max(...vs);
+  const a0 = f(mn0), a1 = f(mx0), pad = (a1 - a0) * 0.08 || Math.abs(a1) * 0.05 || 1, mn = a0 - pad, mx = a1 + pad;
+  const t0 = def.sinFechas ? 0 : +s[0].d, t1 = def.sinFechas ? s.length - 1 : +s[s.length - 1].d, sp = (t1 - t0) || 1;
+  const xT = (t) => L + (t - t0) / sp * (W - L - Rr), X = (p, i) => def.sinFechas ? L + i / (s.length - 1) * (W - L - Rr) : xT(+p.d), Y = (v) => T + (1 - (f(v) - mn) / (mx - mn)) * (H - T - B);
+  let g = '';
+  if (!def.sinFechas) GOB.forEach(([n, a, b], k) => { const xa = Math.max(L, xT(+D(a))), xb = Math.min(W - Rr, xT(+D(b))); if (xb - xa > 1) g += `<rect x="${xa}" y="${T}" width="${xb - xa}" height="${H - T - B}" fill="${k % 2 ? '#0B2466' : '#12306F'}"/>` + (xb - xa > 96 ? `<text x="${xa + 8}" y="${T + 18}">${esc(n)}</text>` : ''); });
+  const nt = 5; for (let i = 0; i <= nt; i++) { const a = a0 + (a1 - a0) * i / nt, v = lg ? 10 ** a : a, y = Y(v); g += `<line x1="${L}" x2="${W - Rr}" y1="${y}" y2="${y}" stroke="#23439C"/><text x="${L - 8}" y="${y + 5}" text-anchor="end">${esc(fmt(v))}</text>`; }
+  if (mn0 < 0 && mx0 > 0 && !lg) g += `<line x1="${L}" x2="${W - Rr}" y1="${Y(0)}" y2="${Y(0)}" stroke="#DCE6FF" stroke-width="1.5"/>`;
+  if (def.sinFechas) { const nT = Math.min(s.length - 1, W < 520 ? 3 : 6); for (let i = 0; i <= nT; i++) { const k = Math.round(i * (s.length - 1) / nT); g += `<text x="${X(s[k], k)}" y="${H - 10}" text-anchor="${k === 0 ? 'start' : k === s.length - 1 ? 'end' : 'middle'}">${esc(s[k].l || '')}</text>`; } }
+  if (!def.sinFechas) { const nT = W < 520 ? 3 : 6; for (let i = 0; i <= nT; i++) { const t = t0 + sp * i / nT, d = new Date(t); g += `<text x="${xT(t)}" y="${H - 10}" text-anchor="${i === 0 ? 'start' : i === nT ? 'end' : 'middle'}">${esc(rango === 'hoy' ? d.toTimeString().slice(0, 5) : sp > 4e10 ? fM(d) : fD(d))}</text>`; } }
+  if (hit && !def.sinFechas && rango !== 'hoy') { let fila = 0; HITOS.forEach(([dd, n]) => { const t = +D(dd); if (t < t0 || t > t1) return; const x = xT(t); fila = (fila + 1) % 3; g += `<line x1="${x}" x2="${x}" y1="${T + 26}" y2="${H - B}" stroke="#F6D465" stroke-opacity=".55" stroke-dasharray="3 4"/><text class="hito" x="${x + 4}" y="${T + 40 + fila * 15}">${esc(n)}</text>`; }); }
+  const pts = s.map((p, i) => [X(p, i), Y(p.v)]), ln = 'M' + pts.map((q) => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L'), l = pts[pts.length - 1];
+  g += `<path id="ar" d="${ln} L${l[0]} ${H - B} L${pts[0][0]} ${H - B} Z" fill="#48C3EB" fill-opacity=".16"/><path id="ln" d="${ln}" fill="none" stroke="#48C3EB" stroke-width="2.5" stroke-linejoin="round"/>`;
+  if (mm) { const n = def.diario ? 30 : 3, m = s.map((p, i) => i < n - 1 ? null : s.slice(i - n + 1, i + 1).reduce((a, b) => a + b.v, 0) / n); const mp = m.map((v, i) => v == null ? null : [pts[i][0], Y(v)]).filter(Boolean); if (mp.length > 1) g += `<path d="M${mp.map((q) => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L')}" fill="none" stroke="#F794C5" stroke-width="2"/><text x="${W - Rr}" y="${mp[mp.length - 1][1] - 10}" text-anchor="end" style="fill:#F794C5">media ${n} ${def.diario ? 'días' : 'meses'}</text>`; }
+  g += `<circle id="pt" cx="${l[0]}" cy="${l[1]}" r="7" fill="#F6D465" stroke="#000B2E" stroke-width="3"/><line id="cx" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="#F6D465" stroke-dasharray="4 4" visibility="hidden"/>`;
+  svg.innerHTML = g;
+  if (animar && MOV) { const p = svg.querySelector('#ln'), len = p.getTotalLength(); p.style.strokeDasharray = len; p.style.strokeDashoffset = len; p.getBoundingClientRect(); p.style.transition = 'stroke-dashoffset 1.1s cubic-bezier(.3,.7,.2,1)'; p.style.strokeDashoffset = 0;
+    const a = svg.querySelector('#ar'), c = svg.querySelector('#pt'); a.style.opacity = 0; c.style.opacity = 0; setTimeout(() => { a.style.transition = c.style.transition = 'opacity .5s'; a.style.opacity = 1; c.style.opacity = 1; }, 700); }
+  svg.onmousemove = (e) => { const r = svg.getBoundingClientRect(), x = e.clientX - r.left; let bi = 0, bd = 1e9; pts.forEach((q, i) => { const dd = Math.abs(q[0] - x); if (dd < bd) { bd = dd; bi = i; } });
+    const q = pts[bi], c = svg.querySelector('#cx'); c.setAttribute('x1', q[0]); c.setAttribute('x2', q[0]); c.setAttribute('visibility', 'visible');
+    const tp = $('tip'); tp.style.display = 'block'; tp.innerHTML = `<b>${esc(fmt(s[bi].v))}</b><br>${esc(def.sinFechas ? (s[bi].l || 'registro ' + (bi + 1)) : rango === 'hoy' ? s[bi].d.toTimeString().slice(0, 5) : fD(s[bi].d))}`;
+    tp.style.left = Math.max(0, Math.min(q[0] + 14, W - tp.offsetWidth - 4)) + 'px'; tp.style.top = Math.max(0, q[1] - 64) + 'px'; };
+  svg.onmouseleave = () => { $('tip').style.display = 'none'; const c = svg.querySelector('#cx'); if (c) c.setAttribute('visibility', 'hidden'); };
+  metricas(s, fmt, animar);
+}
+
+/* ---- métricas para economistas ---- */
+function metricas(s, fmt, animar) {
+  const vs = s.map((p) => p.v), n = vs.length, ini = vs[0], fin = vs[n - 1], mx = Math.max(...vs), mn = Math.min(...vs), iMx = vs.indexOf(mx), iMn = vs.indexOf(mn);
+  const prom = vs.reduce((a, b) => a + b, 0) / n, sd = Math.sqrt(vs.reduce((a, b) => a + (b - prom) ** 2, 0) / n);
+  const cu = (i) => def.sinFechas ? (s[i].l || '') : rango === 'hoy' ? s[i].d.toTimeString().slice(0, 5) : fD(s[i].d);
+  const nivel = trf === 'nivel' || trf === 'real';
+  const anios = def.sinFechas ? 0 : (+s[n - 1].d - +s[0].d) / 3.156e10;
+  const tarj = [];
+  tarj.push(['Último', fmt(fin), def.sinFechas ? (def.per || '') : cu(n - 1)]);
+  if (nivel && ini > 0 && ['precio', 'indice', 'stock'].includes(def.tipo)) tarj.push(['Variación en el período', sgn((fin / ini - 1) * 100, 1) + ' %', `desde ${fmt(ini)} (${cu(0)})`]);
+  else tarj.push(['Cambio en el período', (fin - ini >= 0 ? '+' : '−') + (def.pp || def.tipo === 'tasa' || trf !== 'nivel' ? nf(Math.abs(fin - ini), 1) + ' p.p.' : (def.uS || fmt)(Math.abs(fin - ini))), `desde ${fmt(ini)}` + (def.sinFechas ? ` (${cu(0)})` : '')]);
+  if (nivel && anios >= 1 && ini > 0 && fin > 0 && ['precio', 'indice', 'stock'].includes(def.tipo)) tarj.push(['Tasa anual compuesta', sgn(((fin / ini) ** (1 / anios) - 1) * 100, 1) + ' %', `en ${nf(anios, 1)} años`]);
+  if (def.diario && nivel && rango !== 'hoy' && vs.every((v) => v > 0)) { const r = vs.slice(1).map((v, i) => Math.log(v / vs[i])), m = r.reduce((a, b) => a + b, 0) / r.length, v = Math.sqrt(r.reduce((a, b) => a + (b - m) ** 2, 0) / r.length) * Math.sqrt(252) * 100; tarj.push(['Volatilidad anualizada', nf(v, 1) + ' %', 'desvío de los cambios diarios × √252']); }
+  if (nivel && mx > 0) tarj.push([def.bueno < 0 ? 'Distancia al mínimo' : 'Caída desde el máximo', def.bueno < 0 ? sgn((fin / mn - 1) * 100, 1) + ' %' : sgn((fin / mx - 1) * 100, 1) + ' %', def.bueno < 0 ? `mínimo ${fmt(mn)} el ${cu(iMn)}` : `máximo ${fmt(mx)} el ${cu(iMx)}`]);
+  tarj.push(['Máximo y mínimo', `${fmt(mx)} · ${fmt(mn)}`, `${cu(iMx)} · ${cu(iMn)}`]);
+  tarj.push(['Desvío frente al período', (sd ? sgn((fin - prom) / sd, 2) : '0') + ' σ', `promedio ${fmt(prom)}`]);
+  if (!def.sinFechas) { const all = transformar(base).map((p) => p.v), pc = Math.round(all.filter((v) => v <= fin).length / all.length * 100); tarj.push(['Percentil histórico', pc + ' %', `de los registros desde ${fM(base[0].d)} fueron iguales o menores`]); }
+  let gob = '';
+  if (!def.sinFechas && rango !== 'hoy') { const full = transformar(base), rows = GOB.map(([g, a, b]) => { const x = full.filter((p) => p.d >= D(a) && p.d < D(b)); if (x.length < 2) return null; const pr = x.reduce((q, p) => q + p.v, 0) / x.length; return [g, pr, x[0].v, x[x.length - 1].v]; }).filter(Boolean);
+    if (rows.length) { const top = Math.max(...rows.map((r) => Math.abs(r[1]))) || 1; gob = `<div class="gob ent"><h3>Promedio por gobierno</h3>${rows.map((r) => `<div class="gr"><span>${esc(r[0])}</span><i style="width:${Math.abs(r[1]) / top * 100}%;${r[1] < 0 ? 'background:#F794C5' : ''}"></i><b>${esc(fmt(r[1]))}</b></div>`).join('')}</div>`; } }
+  $('der').innerHTML = tarj.map(([a, b, c]) => `<div class="st ent"><span>${esc(a)}</span><b>${esc(b)}</b><small>${esc(c)}</small></div>`).join('') + gob + `<div class="acc ent"><button type="button" id="csv">Descargar serie (CSV)</button><button type="button" id="cop">Copiar resumen</button></div>`;
+  const ents = [...document.querySelectorAll('.der .ent')]; ents.forEach((e, i) => animar && MOV ? setTimeout(() => e.classList.add('vis'), 120 + i * 70) : e.classList.add('vis'));
+  $('csv').onclick = () => { const filas = ['fecha;valor'].concat(s.map((p, i) => (def.sinFechas ? i + 1 : p.d.toISOString().slice(0, 10)) + ';' + String(p.v).replace('.', ','))); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + filas.join('\n')], { type: 'text/csv' })); a.download = (def.t + ' ' + trf + '.csv').replace(/[^\wáéíóúñ .-]/gi, ''); a.click(); };
+  $('cop').onclick = async () => { const t = `${def.t}: ${fmt(fin)} (${def.sinFechas ? def.per : cu(n - 1)}). ` + tarj.slice(1, 4).map(([a, b]) => `${a}: ${b}`).join('; ') + `. Fuente: ${def.f}.`; try { await navigator.clipboard.writeText(t); $('cop').textContent = 'Copiado'; } catch (e) { $('cop').textContent = 'No se pudo copiar'; } setTimeout(() => { const c = $('cop'); if (c) c.textContent = 'Copiar resumen'; }, 1800); };
+}
+
+/* ---- controles ---- */
+function grupo(id, ops, act, fn) { $(id).innerHTML = ops.map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${act(k)}">${t}</button>`).join(''); $(id).onclick = (e) => { const b = e.target.closest('button'); if (b) fn(b.dataset.k); }; }
+function controles() {
+  grupo('rng', def.sinFechas ? [] : RANGOS.filter((r) => def.soloHoy ? r[0] === 'hoy' : r[0] !== 'hoy' || def.k), (k) => k === rango, (k) => { rango = k; controles(); pintar(true); });
+  const ot = def.soloHoy ? [] : opcionesTrf(); grupo('trf', ot.length > 1 ? ot : [], (k) => k === trf, (k) => { trf = k; controles(); pintar(true); });
+  const oo = def.sinFechas || def.soloHoy ? [] : [['log', 'Escala log'], ['mm', 'Media móvil'], ['hit', 'Hitos']];
+  grupo('opc', oo, (k) => ({ log, mm, hit })[k], (k) => { if (k === 'log') log = !log; if (k === 'mm') mm = !mm; if (k === 'hit') hit = !hit; controles(); pintar(false); });
+  ['trf', 'opc', 'rng'].forEach((g) => { $(g).style.display = $(g).innerHTML ? '' : 'none'; });
+}
+function contar(el, txt) { const m = txt.match(/-?[\d.]+(,\d+)?/); if (!MOV || !m) { el.textContent = txt; return; } const fin = +m[0].replace(/\./g, '').replace(',', '.'), dec = (m[1] || '').length - (m[1] ? 1 : 0), t0 = performance.now();
+  const paso = (t) => { const k = Math.min(1, (t - t0) / 700), e = 1 - (1 - k) ** 3; el.textContent = txt.replace(m[0], nf(fin * e, dec)); if (k < 1) requestAnimationFrame(paso); else el.textContent = txt; }; requestAnimationFrame(paso); }
+async function iniciar() {
+  try {
+    if (!def) def = await desdeMacro(decodeURIComponent(ID.replace(/^m:/, '')));
+    document.title = def.t + ' · Tablero de mando'; $('titulo').textContent = def.t; $('bloque').textContent = def.b;
+    const extra = [];
+    if (def.tipo === 'precio') extra.push(BC(27)().then((a) => { const idx = {}; let v = 100, ult = 0; a.forEach((p) => { v *= 1 + p.v / 100; const k = p.d.getFullYear() * 12 + p.d.getMonth(); idx[k] = v; ult = Math.max(ult, k); }); ipc = { idx, ult }; }).catch(() => {}));
+    if (def.brecha) extra.push(AD('cotizaciones/dolares/mayorista')().then((a) => { may = a; }).catch(() => {}));
+    if (def.real) extra.push(BC(28)().then((a) => { infia = a; }).catch(() => {}));
+    base = (await def.s()).filter((p) => p.v != null && isFinite(p.v)); await Promise.all(extra);
+    if (def.soloHoy) rango = 'hoy'; else if (def.mens) rango = '10a';
+    if (def.vivo) { try { const v = await def.vivo(); if (v != null && isFinite(v)) { const h = new Date(); h.setHours(0, 0, 0, 0); if (base.length && +base[base.length - 1].d === +h) base[base.length - 1].v = v; else base.push({ d: h, v }); } } catch (e) {} }
+    if (def.sinFechas && base.length < 2) { $('valor').textContent = def.u(); $('cambio').textContent = def.chg || ''; $('fecha').textContent = def.per || '';
+      $('svg').innerHTML = '<text x="20" y="40">Dato puntual: no hay serie histórica oficial</text>'; $('der').innerHTML = `<div class="st ent vis"><span>Cómo se calcula</span><small>${esc(def.nota)}</small></div>`;
+      $('pie').innerHTML = `<span>Fuente: ${esc(def.f)}</span>` + (def.url ? `<a href="${esc(def.url)}" target="_blank" rel="noopener">${esc(def.url.replace(/^https?:\/\//, '').slice(0, 64))}</a>` : ''); controles(); return; }
+    if (!base.length) throw new Error('La fuente no devolvió datos');
+    const u = base[base.length - 1], p = base[base.length - 2];
+    contar($('valor'), def.u(u.v));
+    if (def.sinFechas) { $('cambio').textContent = def.chg || ''; $('fecha').textContent = (def.per || '') + (def.prox ? ' · próximo dato ' + def.prox : ''); }
+    else { const dif = p ? u.v - p.v : 0, sg = Math.sign(dif) * (def.bueno || 0); $('cambio').className = sg > 0 ? 'up' : sg < 0 ? 'dn' : '';
+      $('cambio').textContent = p ? `${sgn(dif, def.dec)} frente al dato anterior` + (p.v ? ` (${sgn(dif / Math.abs(p.v) * 100, 1)} %)` : '') : '';
+      $('fecha').textContent = (def.mens ? fM(u.d) : def.soloHoy ? 'hoy' : fD(u.d)) + ' · ' + def.f; }
+    $('pie').innerHTML = `<span>Fuente: ${esc(def.f)}</span>` + (def.url ? `<a href="${esc(def.url)}" target="_blank" rel="noopener">${esc(def.url.replace(/^https?:\/\//, '').slice(0, 64))}</a>` : '') + (def.nota ? `<span>${esc(def.nota)}</span>` : '') + `<span>${nf(base.length)} registros${def.sinFechas ? '' : ' desde ' + fD(base[0].d)}</span>`;
+    controles(); pintar(true);
+  } catch (e) { $('titulo').textContent = 'No se pudo cargar el indicador'; $('der').innerHTML = `<div class="st vis"><span>${esc(e.message)}</span></div>`; }
+}
+$('cerrar').onclick = () => { if (EMBED && parent !== window) parent.postMessage({ tablero: 'cerrar' }, '*'); else if (history.length > 1) history.back(); else window.close(); };
+addEventListener('keydown', (e) => { if (e.key === 'Escape') $('cerrar').click(); });
+if (EMBED) $('aparte').onclick = () => window.open(location.href.replace(/[?&]embed=1/, '').replace('html&', 'html?'), '_blank', 'noopener'); else $('aparte').remove();
+const ro = new ResizeObserver(() => { if (!prim) pintar(false); prim = false; }); ro.observe($('fig'));
+iniciar();
+}
+</script>
+</body>
+</html>

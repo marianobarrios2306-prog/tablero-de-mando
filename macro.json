@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-12-09",
- "ejemplo": true,
+ "actualizado": "2026-12-10",
+ "ejemplo": false,
  "ultimo_dato": "Inflación de octubre 2,2 %: sube por segundo mes (BCRA)",
  "proximo": {
   "nombre": "IPC noviembre",
@@ -14,38 +14,116 @@
    "items": [
     {
      "n": "Crecimiento del PBI",
-     "v": "+2,0 %",
+     "v": "+2,0 % i.a.",
      "p": "2.º trim. 26",
-     "c": "▼ −0,6 % trimestral",
+     "c": "▼ −0,6 % trimestral s.e.",
      "g": -1,
      "s": [
-      1.2,
-      2.1,
-      3.0,
-      2.6,
-      1.8,
-      -0.4,
+      -5.1,
       -1.1,
-      0.6,
-      1.9,
-      2.4,
+      -2.0,
+      2.7,
+      6.1,
+      6.5,
+      3.2,
       2.2,
+      2.4,
       2.0
-     ]
+     ],
+     "fuente": "INDEC, Informe de avance del nivel de actividad",
+     "url": "https://www.indec.gob.ar/uploads/informesdeprensa/pib_09_26065D6A3612.pdf",
+     "proximo": "17/12",
+     "nota": "Serie: variación i.a. 1T 24 – 2T 26. Variación trimestral desestacionalizada: −1,8; −0,4; 3,6; 1,9; 0,7; 0,3; 0,3; 1,1; 0,7; −0,6. El EMAE anticipa −1,8 % trimestral en el 3.er trimestre.",
+     "sl": [
+      "1T 24",
+      "2T 24",
+      "3T 24",
+      "4T 24",
+      "1T 25",
+      "2T 25",
+      "3T 25",
+      "4T 25",
+      "1T 26",
+      "2T 26"
+     ],
+     "su": "% i.a."
+    },
+    {
+     "n": "EMAE",
+     "v": "−1,2 % i.a.",
+     "p": "sept. 26",
+     "c": "▲ +1,1 % mensual s.e. · 3.er trim. −1,8 %",
+     "g": 0,
+     "s": [
+      3.2,
+      -0.1,
+      3.5,
+      2.0,
+      -1.5,
+      6.4,
+      2.1,
+      0.7,
+      3.1,
+      -1.5,
+      -1.6,
+      -1.2
+     ],
+     "fuente": "INDEC, Estimador mensual de actividad económica",
+     "url": "https://www.indec.gob.ar/uploads/informesdeprensa/emae_11_26C3D902DB86.pdf",
+     "proximo": "21/12",
+     "nuevo": true,
+     "nota": "Serie: variación i.a. oct. 25 – sept. 26. Tendencia-ciclo 0,0 %. Acumulado ene–sept +1,0 %. El −1,8 % del 3.er trimestre es el promedio trimestral desestacionalizado del EMAE (cálculo propio), no el PBI.",
+     "sl": [
+      "oct 25",
+      "nov 25",
+      "dic 25",
+      "ene 26",
+      "feb 26",
+      "mar 26",
+      "abr 26",
+      "may 26",
+      "jun 26",
+      "jul 26",
+      "ago 26",
+      "sept 26"
+     ],
+     "su": "% i.a."
     },
     {
      "n": "PBI nominal",
-     "v": "—",
-     "p": "a calcular",
-     "c": "precios corrientes",
-     "g": 0
-    },
-    {
-     "n": "PBI per cápita",
-     "v": "—",
-     "p": "a calcular",
-     "c": "PBI / población",
-     "g": 0
+     "v": "$ 1.127 bill.",
+     "p": "2.º trim. 26 · anualiz.",
+     "c": "≈ USD 799 mil M · per cápita USD 15.137",
+     "g": 0,
+     "s": [
+      431.8,
+      559.5,
+      637.6,
+      708.5,
+      729.7,
+      835.4,
+      888.0,
+      947.8,
+      977.7,
+      1127.3
+     ],
+     "fuente": "INDEC, precios corrientes (cuadro 8); dólar BCRA A 3500",
+     "url": "https://www.indec.gob.ar/ftp/cuadros/economia/sh_oferta_demanda_09_26.xls",
+     "proximo": "17/12",
+     "nota": "Nivel trimestral anualizado. Últimos 4 trimestres: $ 985,2 bill. (≈ USD 703 mil M). Año 2025: $ 850,2 bill. Per cápita (últimos 4 trim.): $ 21,2 M ≈ USD 15.137, con población INDEC 46,47 M. La conversión a dólares es cálculo propio.",
+     "sl": [
+      "1T 24",
+      "2T 24",
+      "3T 24",
+      "4T 24",
+      "1T 25",
+      "2T 25",
+      "3T 25",
+      "4T 25",
+      "1T 26",
+      "2T 26"
+     ],
+     "su": "bill. $"
     }
    ]
   },
@@ -101,43 +179,83 @@
      "n": "Canasta básica total",
      "v": "$ 546.926",
      "p": "oct. 26",
-     "c": "▲ 3,5 % mensual",
+     "c": "▲ 3,5 % mensual · 39,2 % i.a.",
      "g": -1,
      "s": [
-      380,
-      395,
-      410,
-      421,
-      436,
-      448,
-      462,
-      478,
-      492,
-      509,
-      528,
-      547
-     ]
+      392815,
+      406903,
+      423532,
+      440226,
+      452321,
+      464228,
+      475653,
+      485030,
+      495622,
+      506381,
+      519578,
+      528319,
+      546926
+     ],
+     "fuente": "INDEC, CBA y CBT",
+     "url": "https://www.indec.gob.ar/uploads/informesdeprensa/canasta_11_26E40C7C2106.pdf",
+     "proximo": "15/12",
+     "nota": "Por adulto equivalente. Sube más que el IPC (33,1 % i.a.). Canasta alimentaria (indigencia): $ 246.363.",
+     "sl": [
+      "oct 25",
+      "nov 25",
+      "dic 25",
+      "ene 26",
+      "feb 26",
+      "mar 26",
+      "abr 26",
+      "may 26",
+      "jun 26",
+      "jul 26",
+      "ago 26",
+      "sept 26",
+      "oct 26"
+     ],
+     "su": "$"
     },
     {
      "n": "Salario real",
-     "v": "−0,9 % i.a.",
+     "v": "+0,7 % i.a.",
      "p": "sept. 26",
-     "c": "▼ 3 meses en baja",
-     "g": -1,
+     "c": "registrados −1,6 % i.a. · −0,6 % en el mes",
+     "g": 0,
      "s": [
-      100,
-      99.1,
-      98.4,
-      99.2,
-      99.8,
-      99.1,
-      98.6,
-      98.9,
-      99.4,
-      99.0,
-      98.7,
-      98.2
-     ]
+      9.0,
+      6.8,
+      5.1,
+      4.0,
+      2.0,
+      2.9,
+      3.4,
+      2.0,
+      1.6,
+      1.8,
+      1.6,
+      0.7
+     ],
+     "fuente": "INDEC, Índice de salarios, deflactado por IPC",
+     "url": "https://www.indec.gob.ar/uploads/informesdeprensa/salarios_11_2682D43EDD23.pdf",
+     "proximo": "16/12",
+     "nota": "Índice total +34,3 % i.a. nominal. Lo empuja el no registrado (+45,8 %), con 5 meses de rezago. Registrados: 12 meses seguidos en baja real. Serie: variación real i.a. del índice total.",
+     "sl": [
+      "oct 25",
+      "nov 25",
+      "dic 25",
+      "ene 26",
+      "feb 26",
+      "mar 26",
+      "abr 26",
+      "may 26",
+      "jun 26",
+      "jul 26",
+      "ago 26",
+      "sept 26"
+     ],
+     "su": "% real i.a."
     }
    ]
   },
@@ -150,71 +268,187 @@
      "n": "Resultado primario",
      "v": "+$ 1,93 bill.",
      "p": "oct. 26",
-     "c": "▲ 1,4 % PBI acumulado",
+     "c": "▲ 134 % i.a. · acum. ≈ 1,4 % PBI",
      "g": 1,
      "s": [
-      1.1,
-      0.6,
-      1.4,
-      0.9,
-      1.7,
-      1.2,
-      0.8,
-      1.5,
-      1.1,
-      1.6,
-      1.3,
-      1.93
-     ]
+      3.126,
+      1.411,
+      0.93,
+      0.633,
+      1.924,
+      -0.697,
+      2.96,
+      1.99,
+      1.428,
+      1.931
+     ],
+     "fuente": "Secretaría de Hacienda",
+     "url": "https://www.argentina.gob.ar/sites/default/files/2026/11/imig_octubre_2026_0.xlsx",
+     "proximo": "mediados de dic.",
+     "nota": "Sector Público Nacional, base caja. Serie ene–oct 2026 en billones. Enero incluye $ 1,04 bill. por venta de hidroeléctricas. Junio fue el único mes en rojo.",
+     "sl": [
+      "ene 26",
+      "feb 26",
+      "mar 26",
+      "abr 26",
+      "may 26",
+      "jun 26",
+      "jul 26",
+      "ago 26",
+      "sept 26",
+      "oct 26"
+     ],
+     "su": "bill. $"
     },
     {
      "n": "Resultado financiero",
      "v": "+$ 1,58 bill.",
      "p": "oct. 26",
-     "c": "▲ 0,4 % PBI acumulado",
+     "c": "▲ intereses $ 0,35 bill. · acum. ≈ 0,4 % PBI",
      "g": 1,
      "s": [
-      0.5,
-      -0.2,
-      0.9,
-      0.3,
-      1.1,
-      0.4,
-      -0.1,
-      0.8,
-      0.5,
-      1.0,
-      0.6,
-      1.58
-     ]
+      1.105,
+      0.144,
+      0.485,
+      0.268,
+      0.479,
+      -1.025,
+      0.245,
+      0.636,
+      0.977,
+      1.579
+     ],
+     "fuente": "Secretaría de Hacienda",
+     "url": "https://www.argentina.gob.ar/noticias/en-octubre-el-sector-publico-nacional-volvio-registrar-superavit-financiero-1578627-0",
+     "proximo": "mediados de dic.",
+     "nota": "Acumulado ene–oct $ 4,89 bill. Serie ene–oct 2026 en billones.",
+     "sl": [
+      "ene 26",
+      "feb 26",
+      "mar 26",
+      "abr 26",
+      "may 26",
+      "jun 26",
+      "jul 26",
+      "ago 26",
+      "sept 26",
+      "oct 26"
+     ],
+     "su": "bill. $"
     },
     {
      "n": "Gasto primario",
      "v": "$ 13,79 bill.",
      "p": "oct. 26",
-     "c": "▲ 23,6 % i.a. nominal",
+     "c": "▲ 23,6 % i.a. · −7,2 % real",
      "g": 0,
      "s": [
-      9.1,
-      9.4,
-      10.2,
-      10.0,
-      10.8,
-      11.3,
-      11.6,
-      12.1,
-      12.4,
-      12.9,
-      13.2,
-      13.79
-     ]
+      11.392,
+      10.382,
+      10.911,
+      12.779,
+      12.607,
+      14.858,
+      14.132,
+      13.037,
+      14.457,
+      13.794
+     ],
+     "fuente": "Secretaría de Hacienda; IPC INDEC",
+     "url": "https://www.argentina.gob.ar/sites/default/files/2026/11/imig_octubre_2026_0.xlsx",
+     "proximo": "mediados de dic.",
+     "nota": "La variación real no la informa Economía: se deflacta por el IPC de octubre (+33,1 % i.a.). Acumulado ene–oct +29,4 % nominal.",
+     "sl": [
+      "ene 26",
+      "feb 26",
+      "mar 26",
+      "abr 26",
+      "may 26",
+      "jun 26",
+      "jul 26",
+      "ago 26",
+      "sept 26",
+      "oct 26"
+     ],
+     "su": "bill. $"
+    },
+    {
+     "n": "Recaudación (ARCA)",
+     "v": "$ 20,50 bill.",
+     "p": "nov. 26",
+     "c": "▲ 31,4 % i.a. · debajo de la inflación",
+     "g": -1,
+     "s": [
+      16.527,
+      18.338,
+      16.232,
+      16.071,
+      17.401,
+      21.514,
+      20.017,
+      22.965,
+      20.509,
+      21.359,
+      21.608,
+      20.498
+     ],
+     "fuente": "ARCA",
+     "url": "https://www.arca.gob.ar/institucional/documentos/ARCA-Recaudacion-112026.pdf",
+     "proximo": "principios de enero",
+     "nuevo": true,
+     "nota": "Acumulado ene–nov $ 216,5 bill. (+30 %). Serie dic. 25 – nov. 26 en billones.",
+     "sl": [
+      "dic 25",
+      "ene 26",
+      "feb 26",
+      "mar 26",
+      "abr 26",
+      "may 26",
+      "jun 26",
+      "jul 26",
+      "ago 26",
+      "sept 26",
+      "oct 26",
+      "nov 26"
+     ],
+     "su": "bill. $"
     },
     {
      "n": "Presión tributaria",
-     "v": "—",
-     "p": "a calcular",
-     "c": "recaudación / PBI",
-     "g": 0
+     "v": "21,9 % PBI",
+     "p": "2025 · prelim.",
+     "c": "▼ 1,0 p.p. vs 2024 · con provincias 26,8 %",
+     "g": 0,
+     "s": [
+      26.32,
+      25.68,
+      24.83,
+      23.54,
+      23.8,
+      24.84,
+      24.25,
+      24.58,
+      22.61,
+      22.88,
+      21.92
+     ],
+     "fuente": "Economía, Dirección Nacional de Investigaciones y Análisis Fiscal",
+     "url": "https://www.argentina.gob.ar/sites/default/files/presion_tributaria_pbi_2004-2025211.xlsx",
+     "nota": "Impuestos nacionales, presión bruta (neta 21,85 %). Serie 2015–2025. No hay dato oficial de 2026.",
+     "sl": [
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "su": "% PBI"
     }
    ]
   },
@@ -227,29 +461,60 @@
      "n": "Deuda bruta / PBI",
      "v": "71,4 %",
      "p": "2.º trim. 26",
-     "c": "▼ 0,1 p.p. · Adm. Central",
+     "c": "▼ 6,7 p.p. vs dic. 25 · Adm. Central",
      "g": 1,
      "s": [
-      88,
-      84,
-      79,
-      76,
-      74,
-      73,
-      72.5,
-      72,
-      71.8,
-      71.6,
-      71.5,
+      89.8,
+      103.8,
+      80.8,
+      84.8,
+      154.5,
+      82.5,
+      78.1,
+      73.3,
       71.4
-     ]
+     ],
+     "fuente": "Secretaría de Finanzas",
+     "url": "https://www.argentina.gob.ar/sites/default/files/deuda_publica_30-06-2026_0.xlsx",
+     "proximo": "fin de dic. (3.er trim.)",
+     "nota": "Tipo de cambio de fin de período (con promedio anual: 67,3 %). Incluye deuda con el sector público (41,6 %) y deuda elegible pendiente. En dólares: USD 489.634 M al 31/10. Serie: cierres 2019–2025, luego 1.er y 2.º trim. 2026.",
+     "sl": [
+      "dic 19",
+      "dic 20",
+      "dic 21",
+      "dic 22",
+      "dic 23",
+      "dic 24",
+      "dic 25",
+      "mar 26",
+      "jun 26"
+     ],
+     "su": "% PBI"
     },
     {
      "n": "Vencimientos 2027",
-     "v": "—",
-     "p": "a calcular",
-     "c": "capital + intereses",
-     "g": 0
+     "v": "USD 100.567 M",
+     "p": "perfil al 30/6/26",
+     "c": "en pesos 72.655 · en moneda extranjera 27.911",
+     "g": -1,
+     "s": [
+      86150,
+      100567,
+      80497,
+      39185,
+      33209
+     ],
+     "fuente": "Secretaría de Finanzas, perfil de vencimientos",
+     "url": "https://www.argentina.gob.ar/sites/default/files/deuda_publica_30-06-2026_0.xlsx",
+     "nota": "Capital 90.128 + interés 10.439. FMI 7.470; resto de organismos 4.269; bilaterales 900; bonos y letras ~86.158. Perfil fijo al 30/6 (no incluye emisiones posteriores). Serie: 2026 (desde julio) a 2030.",
+     "sl": [
+      "2026 (2.º sem.)",
+      "2027",
+      "2028",
+      "2029",
+      "2030"
+     ],
+     "su": "USD M"
     }
    ]
   },
@@ -265,110 +530,142 @@
      "c": "serie diaria BCRA",
      "g": 1,
      "s": [
-      44.1,
-      45.0,
-      46.2,
-      45.8,
-      46.9,
-      47.4,
-      47.0,
-      47.9,
-      48.3,
-      48.6,
-      48.8,
-      49.17
-     ]
+      40335,
+      41095,
+      44503,
+      45566,
+      42052,
+      44516,
+      48193,
+      44870,
+      47599,
+      48259,
+      46092,
+      48565,
+      47434
+     ],
+     "sl": [
+      "nov 25",
+      "dic 25",
+      "ene 26",
+      "feb 26",
+      "mar 26",
+      "abr 26",
+      "may 26",
+      "jun 26",
+      "jul 26",
+      "ago 26",
+      "sept 26",
+      "oct 26",
+      "nov 26"
+     ],
+     "su": "USD M"
     },
     {
      "n": "Reservas netas",
-     "v": "—",
-     "p": "a calcular",
-     "c": "método a definir",
-     "g": 0
+     "v": "≈ USD 6.430 M",
+     "p": "31/10 · estimación",
+     "c": "brutas − pasivos BCRA 12 m, swaps y pases",
+     "g": 0,
+     "fuente": "BCRA, planilla de liquidez en moneda extranjera",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/temp1026.pdf",
+     "nota": "No hay cifra oficial de nivel. Estimación: activos 48.565 − salidas pactadas del BCRA a 12 meses 20.081 − swaps y futuros 19.536 − pases 2.522. No descuenta depósitos del Tesoro. El FMI informó (27/10) que se superó la meta de junio por ~USD 4.000 M."
     },
     {
      "n": "Exportaciones",
      "v": "USD 10.061 M",
      "p": "oct. 26",
-     "c": "▲ acum. USD 87.328 M",
+     "c": "▲ 26,4 % i.a. · acum. USD 87.328 M",
      "g": 1,
-     "s": [
-      7.1,
-      7.4,
-      7.9,
-      8.6,
-      9.2,
-      9.0,
-      8.8,
-      9.4,
-      9.7,
-      9.5,
-      9.9,
-      10.06
-     ]
+     "fuente": "INDEC, ICA",
+     "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf",
+     "proximo": "18/12"
     },
     {
      "n": "Importaciones",
      "v": "USD 6.668 M",
      "p": "oct. 26",
-     "c": "acum. USD 62.760 M",
+     "c": "▼ 6,7 % i.a. · acum. USD 62.760 M",
      "g": 0,
-     "s": [
-      5.4,
-      5.9,
-      6.1,
-      6.0,
-      6.4,
-      6.6,
-      6.2,
-      6.5,
-      6.3,
-      6.7,
-      6.4,
-      6.67
-     ]
+     "fuente": "INDEC, ICA",
+     "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf",
+     "proximo": "18/12"
     },
     {
      "n": "Saldo comercial",
      "v": "+USD 3.394 M",
      "p": "oct. 26",
-     "c": "▲ acum. USD 24.568 M",
+     "c": "▲ acum. ene–oct USD 24.568 M",
      "g": 1,
      "s": [
-      1.8,
-      2.2,
-      2.6,
-      2.0,
-      2.9,
-      3.1,
-      2.7,
-      2.4,
-      2.8,
-      3.0,
-      3.2,
-      3.39
-     ]
+      2535,
+      1927,
+      2189,
+      797,
+      2581,
+      2713,
+      3450,
+      2235,
+      2098,
+      2159,
+      2952,
+      3394
+     ],
+     "fuente": "INDEC, ICA",
+     "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf",
+     "proximo": "18/12",
+     "nota": "Serie: saldo mensual nov. 25 – oct. 26, en millones.",
+     "sl": [
+      "nov 25",
+      "dic 25",
+      "ene 26",
+      "feb 26",
+      "mar 26",
+      "abr 26",
+      "may 26",
+      "jun 26",
+      "jul 26",
+      "ago 26",
+      "sept 26",
+      "oct 26"
+     ],
+     "su": "USD M"
     },
     {
      "n": "Cuenta corriente",
      "v": "+USD 2.214 M",
      "p": "2.º trim. 26",
-     "c": "▲ 1,1 % del PBI",
+     "c": "▲ ≈ 1,1 % PBI · 2T 25: −2.452 M",
      "g": 1,
      "s": [
-      -1.2,
-      -0.4,
-      0.6,
-      1.1,
-      0.3,
-      -0.2,
-      0.9,
-      1.4,
-      0.8,
-      1.6,
-      1.9,
-      2.21
-     ]
+      58,
+      3503,
+      625,
+      1705,
+      -5158,
+      -2452,
+      -2100,
+      1922,
+      -2411,
+      2214
+     ],
+     "fuente": "INDEC, Balanza de pagos",
+     "url": "https://www.indec.gob.ar/uploads/informesdeprensa/bal_09_26BA83A84318.pdf",
+     "proximo": "22/12",
+     "nota": "El % del PBI es cálculo propio (PBI corriente del trimestre al mayorista promedio). Últimos 4 trimestres: −USD 375 M. Serie 1T 24 – 2T 26.",
+     "sl": [
+      "1T 24",
+      "2T 24",
+      "3T 24",
+      "4T 24",
+      "1T 25",
+      "2T 25",
+      "3T 25",
+      "4T 25",
+      "1T 26",
+      "2T 26"
+     ],
+     "su": "USD M"
     }
    ]
   },
@@ -381,50 +678,94 @@
      "n": "Desempleo",
      "v": "7,9 %",
      "p": "2.º trim. 26",
-     "c": "▲ 0,1 p.p.",
+     "c": "▲ 0,3 p.p. i.a. (no significativo)",
      "g": -1,
      "s": [
-      6.2,
-      6.4,
-      7.0,
       7.6,
-      7.2,
-      6.9,
-      7.4,
-      7.7,
+      6.6,
       7.5,
-      7.6,
       7.8,
       7.9
-     ]
+     ],
+     "fuente": "INDEC, EPH",
+     "url": "https://www.indec.gob.ar/uploads/informesdeprensa/mercado_trabajo_eph_2trim26433FCBC5A8.pdf",
+     "proximo": "18/12",
+     "nota": "Actividad 48,9 %, empleo 45,0 %. Serie 2T 25 – 2T 26.",
+     "sl": [
+      "2T 25",
+      "3T 25",
+      "4T 25",
+      "1T 26",
+      "2T 26"
+     ],
+     "su": "%"
     },
     {
      "n": "Empleo privado registrado",
      "v": "6,10 M",
      "p": "ago. 26 · SIPA",
-     "c": "▼ 74 mil desde dic. 25",
+     "c": "▼ 74 mil desde dic. 25 · −2,1 % i.a.",
      "g": -1,
      "s": [
-      6.21,
-      6.2,
-      6.19,
-      6.18,
-      6.17,
-      6.16,
-      6.15,
-      6.14,
-      6.13,
-      6.12,
-      6.11,
-      6.1
-     ]
+      6.2298,
+      6.2163,
+      6.2005,
+      6.1846,
+      6.1724,
+      6.1608,
+      6.1572,
+      6.1482,
+      6.136,
+      6.1267,
+      6.1182,
+      6.1057,
+      6.0982
+     ],
+     "fuente": "Capital Humano, SIPA",
+     "url": "https://www.argentina.gob.ar/sites/default/files/trabajoregistrado_2608_informe.pdf",
+     "nota": "Asalariados privados registrados, serie desestacionalizada (original: 6,073 M). 15 meses seguidos de caída.",
+     "sl": [
+      "ago 25",
+      "sept 25",
+      "oct 25",
+      "nov 25",
+      "dic 25",
+      "ene 26",
+      "feb 26",
+      "mar 26",
+      "abr 26",
+      "may 26",
+      "jun 26",
+      "jul 26",
+      "ago 26"
+     ],
+     "su": "M"
     },
     {
      "n": "Informalidad",
-     "v": "—",
-     "p": "a calcular",
-     "c": "EPH",
-     "g": 0
+     "v": "37,9 %",
+     "p": "2.º trim. 26",
+     "c": "asalariados sin aporte · ▲ 0,2 p.p. i.a.",
+     "g": -1,
+     "s": [
+      37.7,
+      36.7,
+      36.3,
+      37.9,
+      37.9
+     ],
+     "fuente": "INDEC, EPH",
+     "url": "https://www.indec.gob.ar/uploads/informesdeprensa/mercado_trabajo_eph_2trim26433FCBC5A8.pdf",
+     "proximo": "18/12",
+     "nota": "Asalariados sin descuento jubilatorio. La tasa de informalidad laboral sobre todos los ocupados fue 45,0 % (+1,0 p.p. i.a., significativa).",
+     "sl": [
+      "2T 25",
+      "3T 25",
+      "4T 25",
+      "1T 26",
+      "2T 26"
+     ],
+     "su": "%"
     }
    ]
   },
@@ -437,49 +778,93 @@
      "n": "Pobreza (personas)",
      "v": "32,3 %",
      "p": "1.er sem. 26",
-     "c": "▼ 1,1 p.p.",
-     "g": 1,
+     "c": "▲ 4,1 p.p. vs 2.º sem. 25",
+     "g": -1,
      "s": [
-      40.1,
-      41.7,
       52.9,
       38.1,
       31.6,
-      33.4,
+      28.2,
       32.3
-     ]
+     ],
+     "fuente": "INDEC, EPH",
+     "url": "https://www.indec.gob.ar/uploads/informesdeprensa/eph_pobreza_09_2670733F4C4D.pdf",
+     "proximo": "31/3/27",
+     "nota": "9,73 millones de personas. Serie 1S 24 – 1S 26.",
+     "sl": [
+      "1S 24",
+      "2S 24",
+      "1S 25",
+      "2S 25",
+      "1S 26"
+     ],
+     "su": "%"
     },
     {
      "n": "Indigencia",
      "v": "7,5 %",
      "p": "1.er sem. 26",
-     "c": "▼ 0,3 p.p.",
-     "g": 1,
+     "c": "▲ 1,2 p.p. vs 2.º sem. 25",
+     "g": -1,
      "s": [
-      9.3,
-      11.9,
       18.1,
       8.2,
       6.9,
-      7.8,
+      6.3,
       7.5
-     ]
+     ],
+     "fuente": "INDEC, EPH",
+     "url": "https://www.indec.gob.ar/uploads/informesdeprensa/eph_pobreza_09_2670733F4C4D.pdf",
+     "proximo": "31/3/27",
+     "nota": "2,25 millones de personas.",
+     "sl": [
+      "1S 24",
+      "2S 24",
+      "1S 25",
+      "2S 25",
+      "1S 26"
+     ],
+     "su": "%"
     },
     {
      "n": "Coeficiente de Gini",
      "v": "0,428",
      "p": "2.º trim. 26",
-     "c": "▼ 0,003",
-     "g": 1,
+     "c": "▲ 0,004 vs 2.º trim. 25",
+     "g": -1,
      "s": [
-      0.446,
-      0.437,
+      0.434,
+      0.435,
       0.467,
+      0.436,
+      0.435,
       0.43,
+      0.435,
       0.424,
       0.431,
+      0.427,
+      0.442,
       0.428
-     ]
+     ],
+     "fuente": "INDEC, distribución del ingreso",
+     "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ingresos2trim26B36ABAB2C6.pdf",
+     "proximo": "23/12",
+     "nota": "Ingreso per cápita familiar. Serie 3T 23 – 2T 26.",
+     "sl": [
+      "3T 23",
+      "4T 23",
+      "1T 24",
+      "2T 24",
+      "3T 24",
+      "4T 24",
+      "1T 25",
+      "2T 25",
+      "3T 25",
+      "4T 25",
+      "1T 26",
+      "2T 26"
+     ],
+     "su": ""
     }
    ]
   },
@@ -492,36 +877,95 @@
      "n": "Inversión bruta fija",
      "v": "−11,1 % i.a.",
      "p": "2.º trim. 26",
-     "c": "▼ −0,8 % trimestral",
+     "c": "▼ −0,8 % trim. · 15,1 % del PBI",
      "g": -1,
      "s": [
-      -4,
-      -9,
-      -15,
-      -12,
-      3,
-      18,
-      22,
-      12,
-      4,
-      -3,
-      -8,
+      -24.0,
+      -29.4,
+      -16.8,
+      1.9,
+      31.4,
+      32.4,
+      10.2,
+      -2.6,
+      -12.0,
       -11.1
-     ]
+     ],
+     "fuente": "INDEC, Informe de avance del nivel de actividad",
+     "url": "https://www.indec.gob.ar/uploads/informesdeprensa/pib_09_26065D6A3612.pdf",
+     "proximo": "17/12",
+     "nota": "Seis caídas trimestrales desestacionalizadas seguidas desde el 2T 25. Maquinaria y equipo −15,2 % i.a.; equipo de transporte −22,1 %. Serie: variación i.a. 1T 24 – 2T 26.",
+     "sl": [
+      "1T 24",
+      "2T 24",
+      "3T 24",
+      "4T 24",
+      "1T 25",
+      "2T 25",
+      "3T 25",
+      "4T 25",
+      "1T 26",
+      "2T 26"
+     ],
+     "su": "% i.a."
     },
     {
      "n": "Crédito privado / PBI",
-     "v": "—",
-     "p": "a calcular",
-     "c": "stock / PBI nominal",
-     "g": 0
+     "v": "14,2 %",
+     "p": "2.º trim. 26",
+     "c": "▲ 1,0 p.p. i.a.",
+     "g": 1,
+     "s": [
+      11.3,
+      12.2,
+      13.2,
+      13.7,
+      14.0,
+      13.8,
+      14.2
+     ],
+     "fuente": "BCRA (préstamos) e INDEC (PBI corriente)",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/26",
+     "proximo": "17/12 (PBI)",
+     "nota": "Stock de préstamos a fin de trimestre sobre PBI de 4 trimestres: $ 139,6 / $ 985,2 billones. Serie 4T 24 – 2T 26.",
+     "sl": [
+      "4T 24",
+      "1T 25",
+      "2T 25",
+      "3T 25",
+      "4T 25",
+      "1T 26",
+      "2T 26"
+     ],
+     "su": "% PBI"
     },
     {
      "n": "Productividad laboral",
-     "v": "—",
-     "p": "a calcular",
-     "c": "PBI / ocupados",
-     "g": 0
+     "v": "+0,8 % i.a.",
+     "p": "2.º trim. 26 · por hora",
+     "c": "por puesto de trabajo +1,5 % i.a.",
+     "g": 1,
+     "s": [
+      20.91,
+      23.11,
+      20.41,
+      20.44,
+      21.61,
+      23.29
+     ],
+     "fuente": "INDEC: PBI a precios de 2004 sobre horas y puestos de trabajo",
+     "url": "https://www.indec.gob.ar/uploads/informesdeprensa/cgi_10_266562BFDF4C.pdf",
+     "proximo": "27/1/27",
+     "nota": "No hay indicador oficial: cálculo propio. Serie: pesos de 2004 por hora, 1T 25 – 2T 26 (con estacionalidad: comparar interanual). 22,57 M de puestos (+0,5 %) y 34.034 M de horas anualizadas (+1,2 %).",
+     "sl": [
+      "1T 25",
+      "2T 25",
+      "3T 25",
+      "4T 25",
+      "1T 26",
+      "2T 26"
+     ],
+     "su": "$ de 2004 por hora"
     }
    ]
   },
@@ -532,10 +976,39 @@
    "items": [
     {
      "n": "Exportaciones / PBI",
-     "v": "—",
-     "p": "a calcular",
-     "c": "bienes y servicios",
-     "g": 0
+     "v": "16,2 %",
+     "p": "2.º trim. 26",
+     "c": "▲ expo +13,7 % i.a. · 2025: 15,5 %",
+     "g": 1,
+     "s": [
+      16.7,
+      15.6,
+      14.9,
+      14.3,
+      13.5,
+      13.9,
+      16.9,
+      17.2,
+      15.7,
+      16.2
+     ],
+     "fuente": "INDEC, oferta y demanda globales a precios corrientes",
+     "url": "https://www.indec.gob.ar/ftp/cuadros/economia/sh_oferta_demanda_09_26.xls",
+     "proximo": "17/12",
+     "nota": "Bienes y servicios. Últimos 4 trimestres: 16,5 % (cálculo propio). Serie 1T 24 – 2T 26.",
+     "sl": [
+      "1T 24",
+      "2T 24",
+      "3T 24",
+      "4T 24",
+      "1T 25",
+      "2T 25",
+      "3T 25",
+      "4T 25",
+      "1T 26",
+      "2T 26"
+     ],
+     "su": "% PBI"
     }
    ]
   }
@@ -547,11 +1020,11 @@
   ],
   [
    "C",
-   "D",
-   "I"
+   "D"
   ],
   [
-   "E"
+   "E",
+   "I"
   ],
   [
    "F",
@@ -564,20 +1037,24 @@
  ],
  "agenda": [
   {
-   "d": "Hoy 16 h",
-   "t": "INDEC: inflación de noviembre"
+   "d": "Hoy",
+   "t": "16 h · INDEC: inflación de noviembre"
   },
   {
-   "d": "Vie 11",
-   "t": "Economía: resultado fiscal de noviembre"
+   "d": "15/12",
+   "t": "INDEC: canasta básica · Finanzas: deuda a noviembre"
+  },
+  {
+   "d": "17/12",
+   "t": "INDEC: PBI del 3.er trimestre"
   },
   {
    "d": "18/12",
-   "t": "INDEC: desempleo del 3.er trimestre"
+   "t": "INDEC: desempleo y comercio exterior"
   },
   {
    "d": "22/12",
-   "t": "Córdoba vota su presupuesto"
+   "t": "INDEC: balanza de pagos del 3.er trimestre"
   }
  ],
  "novedades": [
@@ -586,16 +1063,28 @@
    "x": "Hoy a las 16 h: inflación de noviembre. Octubre fue 2,2 %, 0,3 puntos más que septiembre"
   },
   {
-   "f": "BCRA",
-   "x": "Reservas brutas USD 49.167 M al 3/12, USD 997 M menos que un mes antes"
+   "f": "Actividad",
+   "x": "EMAE de septiembre −1,2 % interanual; anticipa una caída de 1,8 % en el 3.er trimestre. El PBI sale el 17/12"
+  },
+  {
+   "f": "Pobreza",
+   "x": "32,3 % en el 1.er semestre: 4,1 puntos más que en el 2.º semestre de 2025"
   },
   {
    "f": "Fiscal",
-   "x": "Superávit primario de octubre: $ 1,93 billones (dato a validar)"
+   "x": "Superávit primario de octubre: $ 1,93 billones; el gasto cae 7,2 % real"
+  },
+  {
+   "f": "ARCA",
+   "x": "Recaudación de noviembre +31,4 % interanual, por debajo de la inflación"
   },
   {
    "f": "Empleo",
-   "x": "Asalariados privados: 74 mil menos que en diciembre de 2025 (dato a validar)"
+   "x": "Asalariados privados registrados: 74 mil menos que en diciembre de 2025"
+  },
+  {
+   "f": "BCRA",
+   "x": "Reservas brutas USD 49.167 M al 3/12, USD 997 M menos que un mes antes"
   }
  ]
 }
