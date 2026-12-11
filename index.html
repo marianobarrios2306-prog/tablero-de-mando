@@ -75,7 +75,7 @@ header{height:86px;flex:none;display:flex;align-items:center;gap:28px;padding:0 
 .ag{flex:1 1 0;min-height:0;display:flex;gap:12px;align-items:center;background:#031A57;border-radius:6px;padding:4px 12px}
 .ag b{flex:none;width:62px;font:700 19px "Roboto Condensed",Arial;color:#48C3EB}.ag span{font-size:15px;line-height:1.25}
 .up{color:#48C3EB}.dn{color:#F794C5}.ne{color:#AFC2F0}
-#p2{display:none;grid-template-columns:minmax(0,0.9fr) minmax(0,1fr) minmax(0,1fr);gap:18px;padding:16px 20px 12px}
+#p2{display:none;grid-template-columns:minmax(0,0.9fr) minmax(0,1.5fr) minmax(0,0.5fr);gap:18px;padding:16px 20px 12px}
 #p2.on{display:grid}
 .k{display:flex;flex-direction:column;gap:10px;min-height:0}
 .kh{flex:none;display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:2px solid #004DFF;padding-bottom:4px}
@@ -101,7 +101,7 @@ header{height:86px;flex:none;display:flex;align-items:center;gap:28px;padding:0 
 a.pr:hover,a.pr:focus-visible{background:#E6EEFF;outline:none}
 .pr .im{font:700 16px "Roboto Condensed",Arial;text-align:right;color:#6B7A82}.pr .im.gana{font-size:17px}
 .pr span{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pr b{font:700 17px "Roboto Condensed",Arial;text-align:right}.pr em{font-style:normal;font-size:15px;text-align:right;color:#33414A}
-.pv{flex:1 1 0;min-height:0;display:grid;grid-template-columns:150px 82px 86px 100px 92px 116px minmax(0,1fr) 74px 14px;column-gap:5px;align-items:stretch;border-radius:4px;padding:0 4px;color:inherit;text-decoration:none}
+.pv{flex:1 1 0;min-height:0;display:grid;grid-template-columns:150px 82px 86px 100px 92px 116px minmax(0,1fr) 14px;column-gap:5px;align-items:stretch;border-radius:4px;padding:0 4px;color:inherit;text-decoration:none}
 .pv>*{display:flex;align-items:center;justify-content:flex-end;border-radius:3px;padding:0 8px;min-width:0}
 .pv>span:first-child{justify-content:flex-start;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:2px}
 .pv .n{font:700 18px "Roboto Condensed",Arial;font-variant-numeric:tabular-nums}
@@ -111,7 +111,23 @@ a.pr:hover,a.pr:focus-visible{background:#E6EEFF;outline:none}
 .pv .db .pt{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid #fff}
 .pv .db .lb{position:absolute;top:50%;transform:translateY(-50%);font:700 15px "Roboto Condensed",Arial;white-space:nowrap}
 .pv .db .gl{position:absolute;top:8%;bottom:8%;border-left:1px dashed #DDE3E6}
-.pv .vt{font:700 18px "Roboto Condensed",Arial}
+.pv .vb{position:relative;padding:0 6px}.pv .vb>div{position:relative;width:100%;height:100%}
+.pv .vb .c0{position:absolute;left:50%;top:6%;bottom:6%;border-left:2px solid #BDCCD4}
+.pv .vb .br{position:absolute;top:50%;height:12px;margin-top:-6px;border-radius:2px}
+.pv .vb .lb{position:absolute;top:50%;transform:translateY(-50%);font:700 18px "Roboto Condensed",Arial;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pv.on{background:#E6EEFF}
+/* mapa de provincias en mosaico */
+#mapa{flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+#mapa .tl{aspect-ratio:1;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;color:inherit;text-decoration:none;border:2px solid transparent;cursor:pointer}
+#mapa .tl b{font:700 17px "Roboto Condensed",Arial}#mapa .tl span{font:700 16px "Roboto Condensed",Arial;font-variant-numeric:tabular-nums}
+#mapa .tl.pba{border-color:#F6D465;box-shadow:inset 0 0 0 2px #fff}
+#mapa .tl.on,#mapa .tl:hover,#mapa .tl:focus-visible{border-color:#1A1A1A;outline:none}
+#mapaLey{flex:none;display:flex;flex-direction:column;gap:6px;font-size:14px;color:#4A565C}
+#mapaLey .esc{height:14px;border-radius:3px}
+#mapaLey .ex{display:flex;justify-content:space-between;font:700 15px "Roboto Condensed",Arial}
+#mapaLey .cu{display:flex;justify-content:space-between;font:700 22px "Roboto Condensed",Arial}
+#tip{position:fixed;z-index:50;pointer-events:none;background:#fff;color:#1A1A1A;border:2px solid #004DFF;border-radius:8px;padding:8px 12px;font:400 15px/1.35 Roboto,Arial;box-shadow:0 6px 18px rgba(0,26,102,.25);display:none;white-space:nowrap}
+#tip b{font:700 18px "Roboto Condensed",Arial}#tip small{display:block;color:#6B7A82;font-size:12.5px}
 .pv.pg{flex:none;height:24px}.pv.pg em{font-style:normal;justify-content:center;font:700 13px Roboto,Arial;letter-spacing:.04em;text-transform:uppercase;color:#4A565C;border-bottom:2px solid #BDCCD4;border-radius:0;margin:0 2px}.pv.pg em.gi{color:#004DFF;border-color:#004DFF}
 .pv.ph{flex:none;align-items:end;padding-bottom:2px}.pv.ph em{font-style:normal;white-space:nowrap;flex-direction:column;align-items:flex-end;justify-content:flex-end;line-height:1.1}.pv.ph b{font-size:15px;color:#33414A}.pv.ph small{font-size:12px;color:#6B7A82;white-space:nowrap}
 .pv.ph em.dh{align-items:center}.pv.ph em.dh b{font-size:14px}
@@ -121,6 +137,8 @@ a.pr:hover,a.pr:focus-visible{background:#E6EEFF;outline:none}
 .lec>div{background:#fff;border:2px solid #DDE3E6;border-left:5px solid #004DFF;border-radius:8px;padding:8px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center}
 .lec b{font:700 34px/1 "Roboto Condensed",Arial;color:#004DFF;white-space:nowrap}.lec span{font-size:15px;line-height:1.25;color:#1A1A1A}.lec span small{display:block;font-size:12.5px;color:#6B7A82;margin-top:2px}
 .lec>div.m{border-left-color:#D6408F}.lec>div.m b{color:#D6408F}
+/* corte entre el grupo Kicillof y el grupo Milei */
+.pv.m1{margin-top:5px;box-shadow:0 -3px 0 #D6408F}
 a.pv:hover,a.pv:focus-visible{background:#E6EEFF;outline:none}
 .bar{height:12px;background:#EEF1F3;border-radius:2px}.bar i{display:block;height:12px;border-radius:2px}
 .fd{width:12px;height:12px;border-radius:50%}
@@ -182,12 +200,13 @@ html.tc,html.tc body{background:#E9EEF8}
 <div class="scr" id="p2">
 <section class="k"><div class="kh"><h2>Imagen política</h2><span id="imgCorte"></span></div><div class="cand" id="cand"></div>
 <div class="cd mano"><div class="kh" style="border:0;padding:0"><h3 style="margin:0;font:700 20px 'Roboto Condensed',Arial">Imagen negativa en la misma encuesta</h3><span><b style="color:#004DFF">●</b> Kicillof <b style="color:#D6408F">●</b> Milei</span></div><div class="mano" id="mano"></div></div></section>
-<section class="k" style="grid-column:span 2"><div class="kh"><h2>Provincias</h2><span>ordenadas por pobreza · color: posición frente a las demás provincias · clic: descarga la ficha en PDF</span></div>
+<section class="k"><div class="kh"><h2>Provincias</h2><span>arriba ventaja Kicillof, abajo ventaja Milei, de mayor a menor · color: frente a las demás · clic: ficha en PDF</span></div>
 <div class="lec" id="lec"></div>
-<div class="pv pg"><span></span><em style="grid-column:2/5">Condiciones sociales</em><em style="grid-column:5/7">Crédito y empleo</em><em style="grid-column:7/9" class="gi">Imagen positiva</em><span></span></div>
-<div class="pv ph"><span><b>Provincia</b></span><em><b>Pobreza</b><small>% personas · 1S 26</small></em><em><b>Indigencia</b><small>% · 1S 26</small></em><em><b>Desocupación</b><small>% · 2T 26</small></em><em><b>Morosidad</b><small>% del monto · oct 26</small></em><em><b>Empleo privado</b><small>var. i.a. · ago 26</small></em><em class="dh"><span><b style="color:#D6408F">● Milei</b>  <b style="color:#004DFF">● Kicillof</b></span><small id="escala"></small></em><em><b>Ventaja</b><small>Kicillof − Milei</small></em><span></span></div>
+<div class="pv pg"><span></span><em style="grid-column:2/5">Condiciones sociales</em><em style="grid-column:5/7">Crédito y empleo</em><em style="grid-column:7/8" class="gi">Imagen positiva</em><span></span></div>
+<div class="pv ph"><span><b>Provincia</b></span><em><b>Pobreza</b><small>% personas · 1S 26</small></em><em><b>Indigencia</b><small>% · 1S 26</small></em><em><b>Desocupación</b><small>% · 2T 26</small></em><em><b>Morosidad</b><small>% del monto · oct 26</small></em><em><b>Empleo privado</b><small>var. i.a. · ago 26</small></em><em class="dh"><b>Ventaja, en puntos</b><small><b style="color:#D6408F;font-size:12px">◀ Milei</b> · <b style="color:#004DFF;font-size:12px">Kicillof ▶</b> · mouse: valor de cada uno</small></em><span></span></div>
 <div class="lista" id="provT" style="gap:2px"></div>
 <span id="provPie" style="font-size:13px;color:#4A565C;line-height:1.35"></span></section>
+<section class="k"><div class="kh"><h2>Mapa</h2><span>ventaja en imagen positiva</span></div><div id="mapa"></div><div id="mapaLey"></div></section>
 </div>
 <footer><b>Novedades</b><div id="tkw"><div id="tk"></div></div><i id="pie"></i><button type="button" id="full" title="Pantalla completa (tecla F o F11)">⛶ F11 pantalla completa</button></footer>
 </div>
@@ -313,28 +332,59 @@ function pintarP2() {
   $('cand').innerHTML = [['Axel Kicillof', im.kicillof, '#004DFF'], ['Javier Milei', im.milei, '#D6408F']].map(([n, x, c]) => `<div class="cd"><b>${n}</b><div class="nums"><div><small>Negativa</small><span class="ng" style="color:${c}">${f1(x.neg)} %</span></div><div><small>Positiva</small><span class="ps">${f1(x.pos)} %</span></div></div><small>Negativa entre ${f1(x.rango_neg[0])} y ${f1(x.rango_neg[1])} % (${x.n} encuestas)</small></div>`).join('');
   const X = (v) => Math.max(0, Math.min(100, (v - 45) / 20 * 100));
   $('mano').innerHTML = `<div class="mr" style="flex:none"><span></span><span style="display:flex;justify-content:space-between;font-size:13px;color:#4A565C"><span>45 %</span><span>55 %</span><span>65 %</span></span><b style="font:400 13px Roboto;color:#4A565C">brecha</b></div>` + im.mano.map((r) => `<div class="mr"><span>${esc(r.c)}</span><div class="trk"><i style="top:6px;height:3px;left:${X(Math.min(r.k, r.m))}%;width:${Math.abs(X(r.m) - X(r.k))}%;background:#BDCCD4"></i><i style="top:0;width:14px;height:14px;border-radius:50%;margin-left:-7px;left:${X(r.k)}%;background:#004DFF"></i><i style="top:0;width:14px;height:14px;border-radius:50%;margin-left:-7px;left:${X(r.m)}%;background:#D6408F"></i></div><b>${sgn(r.m - r.k, 1)}</b></div>`).join('');
-  const ps = seg.provincias.slice().sort((a, b) => b.pob - a.pob), ip = seg.img_prov || {}, ep = seg.emp_prov || {}, xp = seg.expo_prov || {};
-  const vals = (k) => ps.map(k).filter((v) => v != null && !isNaN(v)), rng = (arr) => [Math.min(...arr), Math.max(...arr)];
+  const ip = seg.img_prov || {}, ep = seg.emp_prov || {}, xp = seg.expo_prov || {};
+  const vals = (k) => seg.provincias.map(k).filter((v) => v != null && !isNaN(v)), rng = (arr) => [Math.min(...arr), Math.max(...arr)];
   const R = { indg: rng(vals((p) => p.indg)), des: rng(vals((p) => p.des)), mor: rng(vals((p) => p.mor)), pob: rng(vals((p) => p.pob)) };
   const eMax = Math.max(...vals((p) => p.emp && Math.abs(p.emp.sipa_ia))), xMax = Math.max(...vals((p) => p.expo && p.expo.expo));
   const mpos = (p) => p.img && p.img.milei_pos, kpos = (p) => p.img && p.img.kicillof_pos, vent = (p) => mpos(p) != null && kpos(p) != null ? kpos(p) - mpos(p) : null;
-  const allImg = vals(mpos).concat(vals(kpos)), lo = Math.floor(Math.min(...allImg) / 10) * 10, hi = Math.ceil(Math.max(...allImg) / 10) * 10, XI = (v) => (v - lo) / (hi - lo) * 100;
-  $('escala').textContent = `escala ${lo} a ${hi} %`;
+  /* primero donde Kicillof supera a Milei (de mayor a menor ventaja), después donde Milei supera a Kicillof (de mayor a menor ventaja); sin dato al final */
+  const grupo = (p) => vent(p) == null ? 2 : vent(p) > 0 ? 0 : 1, ps = seg.provincias.slice().sort((a, b) => grupo(a) - grupo(b) || (grupo(a) === 0 ? vent(b) - vent(a) : grupo(a) === 1 ? vent(a) - vent(b) : 0)), m1 = ps.find((p) => grupo(p) === 1);
+  /* ventaja en puntos (Kicillof − Milei): barra que sale del centro, azul a la derecha, rosa a la izquierda */
+  const vMax = Math.ceil(Math.max(...seg.provincias.map((p) => Math.abs(vent(p) ?? 0))) / 5) * 5 || 5;
+  const tinte = (v) => { const t = Math.min(1, Math.abs(v) / vMax), base = v >= 0 ? [0, 77, 255] : [214, 64, 143], a = 0.14 + 0.86 * t;
+    return `rgb(${base.map((c) => Math.round(255 + (c - 255) * a)).join(',')})`; };
+  const vb = (v) => { if (v == null) return '<span class="vb">—</span>'; const w = Math.abs(v) / vMax * 36, c = v >= 0 ? '#004DFF' : '#D6408F';
+    return `<span class="vb"><div><i class="c0"></i><i class="br" style="${v >= 0 ? 'left:50%' : 'right:50%'};width:${w}%;background:${c}"></i>`
+      + `<span class="lb" style="${v >= 0 ? `left:calc(50% + ${w}% + 8px)` : `right:calc(50% + ${w}% + 8px)`};color:${c}">${sgn(v, 1)}</span></div></span>`; };
   const malo = (v, k) => { if (v == null) return ''; const [a, b] = R[k], t = (v - a) / ((b - a) || 1); return `background:rgba(224,85,157,${(0.05 + 0.5 * t).toFixed(2)})`; };
   const emp = (v) => v == null ? '' : `background:${v < 0 ? `rgba(224,85,157,${(0.07 + 0.5 * Math.abs(v) / eMax).toFixed(2)})` : `rgba(72,195,235,${(0.15 + 0.5 * v / eMax).toFixed(2)})`}`;
-  const db = (m, k) => { if (m == null || k == null) return '<span class="db"></span>'; const a = Math.min(m, k), b = Math.max(m, k), ca = m < k ? '#D6408F' : '#004DFF', cb = m < k ? '#004DFF' : '#D6408F';
-    const gl = [lo + 10, lo + 20, lo + 30, lo + 40].filter((g) => g < hi).map((g) => `<i class="gl" style="left:${XI(g)}%"></i>`).join('');
-    return `<span class="db"><div>${gl}<i class="ln" style="left:${XI(a)}%;width:${XI(b) - XI(a)}%"></i><i class="pt" style="left:${XI(m)}%;background:#D6408F"></i><i class="pt" style="left:${XI(k)}%;background:#004DFF"></i>`
-      + `<span class="lb" style="right:calc(${100 - XI(a)}% + 11px);color:${ca}">${f1(a)}</span><span class="lb" style="left:calc(${XI(b)}% + 11px);color:${cb}">${f1(b)}</span></div></span>`; };
-  const fila = (p, tot) => { const pba = p.p === 'Buenos Aires', e = p.emp ? p.emp.sipa_ia : null, x = p.expo ? p.expo.expo : null, v = vent(p);
-    const tag = p.url ? 'a' : 'div', href = p.url ? ` href="${esc(p.url)}" download="Ficha ${esc(p.p)}.pdf" title="Descargar la ficha de ${esc(p.p)} (PDF)"` : '';
-    return `<${tag} class="pv${tot ? ' tot' : ''}"${href} style="${pba ? 'background:#FDF3C4' : ''}"><span style="font-weight:${pba || tot ? 700 : 400}">${esc(p.p === 'Ciudad de Buenos Aires' ? 'CABA' : p.p)}</span>`
+  const fila = (p, tot) => { const corte = p === m1; const pba = p.p === 'Buenos Aires', e = p.emp ? p.emp.sipa_ia : null, x = p.expo ? p.expo.expo : null, v = vent(p);
+    const tag = p.url ? 'a' : 'div', href = p.url ? ` href="${esc(p.url)}" download="Ficha ${esc(p.p)}.pdf" aria-label="Descargar la ficha de ${esc(p.p)} (PDF)"` : '';
+    return `<${tag} class="pv${tot ? ' tot' : ''}${corte ? ' m1' : ''}" data-pv="${esc(p.p)}"${href} style="${pba ? 'background:#FDF3C4' : ''}"><span style="font-weight:${pba || tot ? 700 : 400}">${esc(p.p === 'Ciudad de Buenos Aires' ? 'CABA' : p.p)}</span>`
       + `<span class="n" style="${tot ? '' : malo(p.pob, 'pob')}">${f1(p.pob)}</span><span class="n" style="${tot ? '' : malo(p.indg, 'indg')}">${f1(p.indg)}</span><span class="n" style="${tot ? '' : malo(p.des, 'des')}">${f1(p.des)}</span><span class="n" style="${tot ? '' : malo(p.mor, 'mor')}">${p.mor == null ? '—' : f1(p.mor)}</span>`
       + `<span class="n" style="${tot ? '' : emp(e)}">${e == null ? '—' : sgn(e, 1) + ' %'}</span>`
-      + db(mpos(p), kpos(p)) + `<span class="vt" style="color:${v == null ? '#6B7A82' : v >= 0 ? '#004DFF' : '#D6408F'}">${v == null ? '—' : sgn(v, 1)}</span>`
+      + vb(v)
       + `<span class="fd" style="align-self:center;padding:0;background:${p.ficha ? '#004DFF' : p.url ? '#BDCCD4' : 'transparent'}"></span></${tag}>`; };
   const tot = { p: 'Total país', pob: 32.3, indg: 7.5, des: 7.9, mor: (seg.mora_prov || {}).nacional ?? null, emp: { sipa_ia: -2.1 }, expo: { expo: xp.total || null }, img: { milei_pos: im.milei.pos, kicillof_pos: im.kicillof.pos } };
   $('provT').innerHTML = fila(tot, true) + ps.map((p) => fila(p)).join('');
+  /* mapa en mosaico: cada provincia una baldosa en su lugar aproximado */
+  const MOS = { 'Jujuy': [1, 0, 'JUJ'], 'Salta': [2, 0, 'SAL'], 'Formosa': [3, 0, 'FOR'], 'Misiones': [4, 0, 'MIS'],
+    'Catamarca': [0, 1, 'CAT'], 'Tucumán': [1, 1, 'TUC'], 'Santiago del Estero': [2, 1, 'SDE'], 'Chaco': [3, 1, 'CHA'], 'Corrientes': [4, 1, 'CTE'],
+    'San Juan': [0, 2, 'SJU'], 'La Rioja': [1, 2, 'LRJ'], 'Córdoba': [2, 2, 'CBA'], 'Santa Fe': [3, 2, 'SFE'], 'Entre Ríos': [4, 2, 'ERI'],
+    'Mendoza': [0, 3, 'MZA'], 'San Luis': [1, 3, 'SLU'], 'La Pampa': [2, 3, 'LPA'], 'Buenos Aires': [3, 3, 'PBA'], 'Ciudad de Buenos Aires': [4, 3, 'CABA'],
+    'Neuquén': [0, 4, 'NQN'], 'Río Negro': [1, 4, 'RNE'], 'Chubut': [1, 5, 'CHU'], 'Santa Cruz': [1, 6, 'SCR'], 'Tierra del Fuego': [2, 7, 'TDF'] };
+  $('mapa').innerHTML = ps.filter((p) => MOS[p.p]).map((p) => { const [c, r, ab] = MOS[p.p], v = vent(p), fondo = v == null ? '#EEF1F3' : tinte(v), claro = v == null || Math.abs(v) / vMax < 0.45;
+    const tag = p.url ? 'a' : 'div', href = p.url ? ` href="${esc(p.url)}" download="Ficha ${esc(p.p)}.pdf" aria-label="${esc(p.p)}: descargar la ficha (PDF)"` : '';
+    return `<${tag} class="tl${p.p === 'Buenos Aires' ? ' pba' : ''}" data-pv="${esc(p.p)}"${href} style="grid-column:${c + 1};grid-row:${r + 1};background:${fondo};color:${claro ? (v == null ? '#6B7A82' : v >= 0 ? '#0038C8' : '#A3236A') : '#fff'}"><b>${ab}</b><span>${v == null ? '—' : sgn(v, 0)}</span></${tag}>`; }).join('');
+  const kN = ps.filter((p) => vent(p) > 0).length, mN = ps.filter((p) => vent(p) < 0).length;
+  $('mapaLey').innerHTML = `<div class="cu"><span style="color:#D6408F">Milei ${mN}</span><span style="color:#004DFF">Kicillof ${kN}</span></div>`
+    + `<div class="esc" style="background:linear-gradient(90deg,${tinte(-vMax)},${tinte(-0.001)} 50%,${tinte(0.001)} 50%,${tinte(vMax)})"></div>`
+    + `<div class="ex"><span style="color:#D6408F">Milei +${vMax}</span><span>0</span><span style="color:#004DFF">Kicillof +${vMax}</span></div>`
+    + `<span>Puntos de ventaja en imagen positiva. Mouse: valor de cada uno · clic: ficha en PDF</span>`;
+  /* al pasar el mouse: lo que mide cada uno, y la provincia marcada en la tabla y en el mapa */
+  const porNombre = Object.fromEntries(ps.concat([tot]).map((p) => [p.p, p]));
+  const tip = $('tip') || document.body.appendChild(Object.assign(document.createElement('div'), { id: 'tip' }));
+  const marcar = (n) => document.querySelectorAll('#p2 [data-pv]').forEach((el) => el.classList.toggle('on', el.dataset.pv === n));
+  if (!pintarP2.tipListo) { pintarP2.tipListo = 1;
+    $('p2').addEventListener('mousemove', (e) => { const el = e.target.closest('[data-pv]'); if (!el) { tip.style.display = 'none'; marcar(null); return; }
+      const p = pintarP2.porNombre[el.dataset.pv]; if (!p) return; const k = kpos(p), m = mpos(p), v = vent(p);
+      tip.innerHTML = `<b>${esc(p.p === 'Ciudad de Buenos Aires' ? 'CABA' : p.p)}</b><small>Imagen positiva</small>`
+        + `<span style="color:#004DFF;font-weight:700">Kicillof ${k == null ? '—' : f1(k) + ' %'}</span> · <span style="color:#D6408F;font-weight:700">Milei ${m == null ? '—' : f1(m) + ' %'}</span>`
+        + (v == null ? '' : `<small>Ventaja ${v >= 0 ? 'Kicillof' : 'Milei'}: ${f1(Math.abs(v))} puntos</small>`);
+      tip.style.display = 'block'; const w = tip.offsetWidth, h = tip.offsetHeight;
+      tip.style.left = Math.min(innerWidth - w - 8, e.clientX + 16) + 'px'; tip.style.top = Math.min(innerHeight - h - 8, e.clientY + 16) + 'px'; marcar(el.dataset.pv); });
+    $('p2').addEventListener('mouseleave', () => { tip.style.display = 'none'; marcar(null); }); }
+  pintarP2.porNombre = porNombre;
   /* lecturas automáticas */
   const conImg = ps.filter((p) => vent(p) != null), kGana = conImg.filter((p) => vent(p) > 0).length;
   const conE = ps.filter((p) => p.emp), caen = conE.filter((p) => p.emp.sipa_ia < 0), peor = conE.slice().sort((a, b) => a.emp.sipa_ia - b.emp.sipa_ia)[0];
@@ -343,7 +393,7 @@ function pintarP2() {
     ['', `${kGana}/${conImg.length}`, `provincias donde Kicillof tiene más imagen positiva que Milei`, `CB Global Data, ${ip.campo || ''}`],
     ['m', `${caen.length}/${conE.length}`, `provincias con menos empleo privado registrado que hace un año`, peor ? `la peor: ${peor.p} ${sgn(peor.emp.sipa_ia, 1)} %` : '']
   ].map(([c, b, t, sm]) => `<div class="${c}"><b>${esc(b)}</b><span>${esc(t)}<small>${esc(sm)}</small></span></div>`).join('');
-  $('provPie').innerHTML = `Pobreza, indigencia y desocupación: INDEC, EPH (aglomerado principal de cada provincia) · Morosidad: Mapa de la Deuda (CEC y Fundación Friedrich Ebert), mora sobre el monto prestado a familias · Empleo privado registrado: SIPA, desestacionalizado · Imagen positiva: ${esc(ip.fuente ? ip.fuente + ', ' + ip.campo : '—')}; en Total país, mediana de ${im.n} encuestas nacionales · <b style="color:#004DFF">●</b> ficha al día <b style="color:#BDCCD4">●</b> por actualizar`;
+  $('provPie').innerHTML = `Pobreza, indigencia y desocupación: INDEC, EPH (aglomerado principal de cada provincia) · Morosidad: Mapa de la Deuda (CEC y Fundación Friedrich Ebert), mora sobre el monto prestado a familias · Empleo privado registrado: SIPA, desestacionalizado · Imagen positiva: ${esc(ip.fuente ? ip.fuente + ', ' + ip.campo : '—')}, ventaja = Kicillof − Milei en puntos; en Total país, mediana de ${im.n} encuestas nacionales · <b style="color:#004DFF">●</b> ficha al día <b style="color:#BDCCD4">●</b> por actualizar`;
 }
 
 /* ---- cabecera, cinta, rotación ---- */
