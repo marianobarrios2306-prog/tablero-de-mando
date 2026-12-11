@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tablero de mando</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap">
+<style>
+/* VOICE sala de situación: datos al hueso, legibles a 4 metros
+   IDEA la pantalla de una mesa de operaciones, con la economía y la política a la vista
+   PICTURE pantalla 1: franja de mercado en vivo y 30 indicadores; pantalla 2: imagen, encuestas, calle y provincias
+   COLOUR azul MDF #004DFF; economía en azul noche, política en fondo claro; celeste bueno, rosa malo, rojo alerta
+   TYPE Roboto Condensed para cifras y títulos, Roboto para texto
+   LAYOUT escenario fijo 1920×1080 escalado a cualquier pantalla; rota cada 30 s */
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#000B2E;overflow:hidden}
+body{font-family:Roboto,Arial,sans-serif;color:#fff}
+#stage{width:1920px;height:1080px;position:absolute;left:50%;top:50%;display:flex;flex-direction:column;background:#000B2E;transition:background .4s}
+#stage.claro{background:#fff;color:#1A1A1A}
+header{height:86px;flex:none;display:flex;align-items:center;gap:28px;padding:0 28px;background:#004DFF;color:#fff}
+.brand b{display:block;font:700 32px/1 "Roboto Condensed",Arial}.brand span{font-size:15px;color:#DCE6FF}
+#ult{flex:1;display:flex;align-items:center;gap:14px;background:#0038C8;border-radius:8px;padding:10px 18px}
+#ult.alerta{background:#E0245E}
+#ult.link{cursor:pointer}#ult.link:hover,#ult.link:focus-visible{filter:brightness(1.12);outline:2px solid #fff;outline-offset:2px}
+#ultIr{flex:none;font:700 15px Roboto,Arial;background:#fff;color:#E0245E;border-radius:4px;padding:4px 10px;white-space:nowrap}
+#tk a{color:inherit;text-decoration:none}#tk a:hover{text-decoration:underline}
+#ultTag{flex:none;background:#F6D465;color:#1A1A1A;font-weight:700;font-size:15px;padding:4px 10px;border-radius:4px}
+#ult.alerta #ultTag{background:#fff;color:#E0245E}
+#ultTxt{font:500 24px "Roboto Condensed",Arial;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hcol{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.hcol span{font-size:15px;color:#DCE6FF}.hcol b{font:700 26px "Roboto Condensed",Arial;white-space:nowrap}
+#reloj{font:700 40px/1 "Roboto Condensed",Arial;font-variant-numeric:tabular-nums;color:#fff}
+.sep{padding-left:24px;border-left:1px solid #5A86FF}
+.dot{width:10px;height:10px;border-radius:50%;background:#48C3EB;display:inline-block;margin-right:8px;animation:pulso 1.6s ease-in-out infinite}
+.dot.viejo{background:#F6D465;animation:none}
+@keyframes pulso{0%,100%{opacity:1}50%{opacity:.25}}
+#giro{height:6px;flex:none;background:#001A66}#giro i{display:block;height:6px;background:#48C3EB;width:0}
+.claro #giro{background:#E6EEFF}.claro #giro i{background:#004DFF}
+.scr{flex:1;min-height:0;display:none;flex-direction:column}.scr.on{display:flex}
+#mkt{height:136px;flex:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;padding:12px 20px 8px;background:#001852;border-bottom:2px solid #004DFF}
+.m{background:#031A57;border:2px solid #0A2A7A;border-radius:10px;padding:8px 12px;display:grid;grid-template-columns:minmax(0,1fr) 110px;grid-template-rows:auto 1fr auto;column-gap:8px}
+.m.on{border-color:#E0245E;animation:latido 1.2s ease-in-out infinite}
+@keyframes latido{0%,100%{box-shadow:0 0 0 0 rgba(224,36,94,0)}50%{box-shadow:0 0 0 6px rgba(224,36,94,.45)}}
+.m .n{grid-column:1/3;display:flex;justify-content:space-between;gap:6px;font-size:16px;font-weight:500;color:#DCE6FF}
+.t .n i u{text-decoration:none;color:#F6D465;font-weight:500}
+.m .n i,.t .n i{font-style:normal;font-size:13px;color:#9FB4E8;font-weight:400}
+.m .v{align-self:center;font:700 36px/1.05 "Roboto Condensed",Arial;white-space:nowrap}
+.m svg{grid-row:2;grid-column:2;align-self:center;width:110px;height:48px}
+.m .d{grid-column:1/3;font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#macro{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:14px;padding:12px 20px 12px}
+.bk{display:flex;flex-direction:column;min-height:0;background:#021448;border:2px solid #DCE6FF;border-radius:12px;padding:0;overflow:hidden}
+.bkh{flex:none;display:flex;align-items:center;gap:10px;background:#DCE6FF;padding:6px 14px}
+.bkh h2{margin:0;flex:1;display:flex;align-items:center;gap:10px;font:700 23px "Roboto Condensed",Arial;color:#001A66;white-space:nowrap}
+.bkh h2 em{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:6px;background:#004DFF;color:#fff;font-size:20px}
+.bkh span{font-size:13px;color:#33508F;white-space:nowrap}
+.rows{flex:1;min-height:0;padding:2px 14px 6px;display:flex;flex-direction:column;justify-content:space-around}
+.rw{flex:1 1 0;max-height:56px;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto 98px 92px;column-gap:12px;align-items:center;border-bottom:1px solid #12306F;padding:0 6px;border-radius:4px;cursor:pointer}
+.rw:last-child{border-bottom:0}
+.rw.nuevo{box-shadow:inset 4px 0 0 #F6D465}
+.rw:hover,.rw:focus-visible{background:#0A2A7A;outline:none}
+.rn{min-width:0;display:flex;flex-direction:column;gap:0;white-space:nowrap;overflow:hidden;line-height:1.15}
+.rn b{font:500 19px "Roboto Condensed",Arial;color:#fff;overflow:hidden;text-overflow:ellipsis}
+.rn small{font-size:13px;color:#8FA6DD}
+.rv{font:700 28px/1 "Roboto Condensed",Arial;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.rv.no{color:#5E74B0}
+.rc{font:700 16px "Roboto Condensed",Arial;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.rw svg{width:92px;height:30px}
+.t{flex:1 1 0;min-height:0;background:#031A57;border:2px solid #0A2A7A;border-radius:8px;padding:5px 10px;display:grid;grid-template-columns:minmax(0,1fr) 110px;grid-template-rows:auto 1fr auto;column-gap:8px;overflow:hidden}
+.t.nuevo{border-color:#F6D465}
+.t .n{grid-column:1/3;display:flex;justify-content:space-between;gap:6px;font-size:15px;font-weight:500;color:#DCE6FF;white-space:nowrap}
+.t .n span:first-child{overflow:hidden;text-overflow:ellipsis}
+.t .v{align-self:center;font:700 30px/1.05 "Roboto Condensed",Arial;white-space:nowrap}
+.t .v.sm{font-size:24px}.t .v.no{color:#5E74B0}
+.t svg{grid-row:2/4;grid-column:2;align-self:center;width:110px;height:38px}
+.t .d{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* pantalla de economía internacional: tres tarjetas con íconos, banderas y barras */
+#intl{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.1fr) minmax(0,1.5fr);gap:16px;padding:14px 20px 12px}
+.ik{--a1:#0B49E0;--a2:#062C8F;--bd:rgba(110,155,255,.45);display:flex;flex-direction:column;min-height:0;border-radius:16px;overflow:hidden;border:1px solid var(--bd);background:linear-gradient(180deg,#072A75 0%,#04174A 55%,#031240 100%);box-shadow:0 12px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07)}
+.ik.k2{--a1:#0B8796;--a2:#064A62;--bd:rgba(46,196,182,.5)}.ik.k3{--a1:#4B3BD6;--a2:#22197A;--bd:rgba(150,135,255,.5)}
+.ikh{flex:none;display:flex;align-items:center;gap:16px;padding:12px 20px;background:linear-gradient(100deg,var(--a1),var(--a2));border-bottom:1px solid rgba(255,255,255,.14)}
+.ikh .ico{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(255,255,255,.55);background:rgba(255,255,255,.08)}
+.ico svg,.ci svg,.pill svg,.ht svg,.pond svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ikh .ico svg{width:32px;height:32px}
+.ikh h2{margin:0;font:700 34px/1.05 "Roboto Condensed",Arial}.ikh small{display:block;font-size:16px;color:#DCE6FF;margin-top:2px}
+.ikb{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:14px 18px 10px}
+.hero{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ht{position:relative;border-radius:12px;padding:9px 10px 8px;background:rgba(255,255,255,.045);border:1px solid var(--bd);text-align:center;cursor:pointer;transition:transform .2s,border-color .2s}
+.ht:hover,.ht:focus-visible{transform:translateY(-2px);border-color:#48C3EB;outline:none}
+.ht.dest{border:2px solid #48C3EB;box-shadow:0 0 22px rgba(72,195,235,.35),inset 0 0 18px rgba(72,195,235,.12)}
+.ht>b{display:flex;align-items:center;justify-content:center;gap:6px;font:500 19px/1.1 "Roboto Condensed",Arial;color:#DCE6FF;min-height:42px}.ht>b svg{width:24px;height:24px;flex:none}
+.ht strong{display:block;font:700 44px/1.05 "Roboto Condensed",Arial;white-space:nowrap;font-variant-numeric:tabular-nums}
+.k3 .ht strong{font-size:36px}
+.ht span{display:block;font:700 18px "Roboto Condensed",Arial;white-space:nowrap}.ht small{display:block;font-size:13px;color:#9FB4E8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st{flex:none;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:700 21px "Roboto Condensed",Arial;border-top:1px solid rgba(140,175,255,.28);padding-top:8px}.st small{font:400 13px Roboto,Arial;color:#9FB4E8;white-space:nowrap}
+.tb{flex:1;min-height:0;display:flex;flex-direction:column}
+.tr{flex:1 1 0;max-height:62px;min-height:0;display:grid;align-items:center;column-gap:6px;border-bottom:1px solid rgba(140,175,255,.14);padding:0 4px;border-radius:6px}
+.tr[data-id]{cursor:pointer}.tr[data-id]:hover,.tr[data-id]:focus-visible{background:rgba(72,195,235,.12);outline:none}
+.tr.th{flex:none;height:26px;border-bottom:0;font-size:13px;color:#9FB4E8;text-align:right}
+.tr .nm{font:500 21px "Roboto Condensed",Arial;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tr .nm small{display:block;font:400 12.5px Roboto,Arial;color:#9FB4E8}
+.tr .vv{font:700 28px "Roboto Condensed",Arial;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tr .cc{font:700 17px "Roboto Condensed",Arial;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.tr .cc small{font:400 12px Roboto,Arial;color:#9FB4E8;margin-left:3px}
+.tr svg.sp{width:100%;height:30px}
+.soc{grid-template-columns:30px minmax(0,1fr) 66px 92px 56px 74px}
+.mp{grid-template-columns:36px minmax(0,1fr) 72px 100px 88px}
+.fl{width:30px;height:30px;border-radius:50%;overflow:hidden;display:block;box-shadow:0 0 0 2px rgba(255,255,255,.25)}.fl svg{width:100%;height:100%;display:block}
+.ci{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(46,196,182,.16);color:#7FE3D6;border:1px solid rgba(46,196,182,.45)}.ci svg{width:24px;height:24px}
+.pill{flex:none;display:flex;align-items:center;gap:10px;padding:5px 14px;border-radius:10px;background:linear-gradient(90deg,rgba(46,196,182,.55),rgba(11,135,150,.25) 60%,transparent);font:700 20px "Roboto Condensed",Arial;margin-top:4px}.pill svg{width:22px;height:22px}
+.pond{flex:none;display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:10px 16px;border-radius:12px;background:linear-gradient(90deg,rgba(72,195,235,.2),rgba(0,77,255,.18));border:1px solid rgba(72,195,235,.55);cursor:pointer}
+.pond svg{width:32px;height:32px;color:#48C3EB}.pond b{font:500 21px "Roboto Condensed",Arial}.pond strong{font:700 36px "Roboto Condensed",Arial}.pond span{font:700 18px "Roboto Condensed",Arial}
+.nota{flex:none;font-size:12.5px;color:#8FA6DD;line-height:1.3}
+.dos{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pn{min-height:0;display:flex;flex-direction:column;gap:4px;border-radius:12px;padding:8px 12px;background:rgba(255,255,255,.035);border:1px solid rgba(150,135,255,.3)}
+.pn h3{margin:0;font:700 19px/1.15 "Roboto Condensed",Arial}.pn h3 small{display:block;font:400 12.5px Roboto,Arial;color:#9FB4E8}
+.br{flex:1 1 0;max-height:44px;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 32% 62px;align-items:center;column-gap:8px;border-radius:5px;padding:0 4px}
+.br.cf{grid-template-columns:26px minmax(0,1fr) 30% 62px}.br .fl{width:24px;height:24px}
+.br[data-id]{cursor:pointer}.br[data-id]:hover{background:rgba(150,135,255,.14)}
+.br>span{font:500 16px "Roboto Condensed",Arial;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br>b{font:700 18px "Roboto Condensed",Arial;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.br .trk{position:relative;height:16px}.br .trk::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;border-left:1px solid rgba(220,230,255,.35)}
+.br .trk i{position:absolute;top:0;height:16px;border-radius:3px}
+.pba{display:flex;flex-direction:column;gap:6px;border-radius:12px;padding:12px 16px;background:linear-gradient(160deg,rgba(72,195,235,.22),rgba(75,59,214,.18));border:2px solid rgba(72,195,235,.6);box-shadow:0 0 22px rgba(72,195,235,.2)}
+.pba .cab{display:flex;align-items:center;gap:12px}.pba .cab svg{width:58px;height:58px;flex:none}.pba .cab b{font:700 30px/1 "Roboto Condensed",Arial}.pba .cab small{display:block;font-size:15px;color:#DCE6FF}
+.pba strong{font:700 40px/1.05 "Roboto Condensed",Arial;white-space:nowrap}.pba hr{border:0;border-top:1px solid rgba(220,230,255,.3);margin:4px 0;width:100%}
+.pba .pt{font:700 46px/1 "Roboto Condensed",Arial;color:#48C3EB}.pba small{font-size:14px;color:#DCE6FF}
+.up2{color:#48C3EB}.dn2{color:#F794C5}.ne2{color:#AFC2F0}
+#actu{display:none}#stage.foto #actu{display:flex}#stage.foto #vivo{display:none}
+.tc .ik{background:#fff;border-color:#AFC3F2;color:#0B1A3F}.tc .ikh{color:#fff}.tc .ht,.tc .pn{background:#F4F7FF}.tc .ht>b,.tc .ht small,.tc .st small,.tc .tr .nm small,.tc .tr.th,.tc .nota,.tc .pn h3 small,.tc .tr .cc small{color:#4A5A86}
+.tc .up2{color:#0067B8}.tc .dn2{color:#C2185B}.tc .pba small,.tc .pba .cab small{color:#33508F}
+.ag{flex:1 1 0;min-height:0;display:flex;gap:12px;align-items:center;background:#031A57;border-radius:6px;padding:4px 12px}
+.ag b{flex:none;width:62px;font:700 19px "Roboto Condensed",Arial;color:#48C3EB}.ag span{font-size:15px;line-height:1.25}
+.up{color:#48C3EB}.dn{color:#F794C5}.ne{color:#AFC2F0}
+#p2{display:none;grid-template-columns:minmax(0,0.95fr) minmax(0,0.85fr) minmax(0,1fr);gap:18px;padding:16px 20px 12px}
+#p2.on{display:grid}
+.k{display:flex;flex-direction:column;gap:10px;min-height:0}
+.kh{flex:none;display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:2px solid #004DFF;padding-bottom:4px}
+.kh h2{margin:0;font:700 24px "Roboto Condensed",Arial}.kh span{font-size:14px;color:#4A565C;white-space:nowrap}
+.cd{background:#fff;border:2px solid #DDE3E6;border-radius:10px;padding:12px 16px}
+.cand{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cand .cd b{display:block;font:700 26px "Roboto Condensed",Arial}
+.cand .nums{display:flex;gap:14px;align-items:flex-end;margin:4px 0}
+.cand small{display:block;font-size:14px;color:#4A565C}
+.cand .ng{font:700 46px/1 "Roboto Condensed",Arial;white-space:nowrap}.cand .ps{font:700 30px/1 "Roboto Condensed",Arial;white-space:nowrap}
+.mano{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
+.mr{flex:1 1 0;min-height:0;display:grid;grid-template-columns:170px minmax(0,1fr) 58px;column-gap:10px;align-items:center}
+.mr span{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mr b{font:700 17px "Roboto Condensed",Arial;text-align:right}
+.trk{position:relative;height:14px}.trk i{position:absolute}
+.lista{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.al{flex:1 1 0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;overflow:hidden;padding:8px 14px}
+.al b{font:700 20px "Roboto Condensed",Arial;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.al b em{font-style:normal;color:#4A565C;font-weight:500}
+.al strong{grid-row:1/3;grid-column:2;align-self:center;font:700 30px "Roboto Condensed",Arial;color:#D6408F;white-space:nowrap}
+.al span{font-size:14px;color:#33414A;line-height:1.3;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.en{display:flex;flex-direction:column;gap:2px;padding:8px 14px;border-left:4px solid #004DFF;background:#F2F5FF;border-radius:4px}
+.en b{font-size:16px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.en span{font-size:13px;color:#4A565C}
+.pr{flex:1 1 0;min-height:0;display:grid;grid-template-columns:128px minmax(0,1fr) 46px 58px 58px 14px;column-gap:8px;align-items:center;border-radius:4px;padding:0 4px;color:inherit;text-decoration:none}
+a.pr:hover,a.pr:focus-visible{background:#E6EEFF;outline:none}
+.pr .im{font:700 16px "Roboto Condensed",Arial;text-align:right;color:#6B7A82}.pr .im.gana{font-size:17px}
+.pr span{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pr b{font:700 17px "Roboto Condensed",Arial;text-align:right}.pr em{font-style:normal;font-size:15px;text-align:right;color:#33414A}
+.pv{flex:1 1 0;min-height:0;display:grid;grid-template-columns:190px minmax(0,1fr) 14px;column-gap:5px;align-items:stretch;border-radius:4px;padding:0 4px;color:inherit;text-decoration:none}
+.pv>*{display:flex;align-items:center;justify-content:flex-end;border-radius:3px;padding:0 8px;min-width:0}
+.pv>span:first-child{justify-content:flex-start;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:2px}
+.pv .n{font:700 18px "Roboto Condensed",Arial;font-variant-numeric:tabular-nums}
+.pv .ex{position:relative;justify-content:flex-end}.pv .ex i{position:absolute;left:6px;top:50%;height:8px;margin-top:-4px;border-radius:2px;background:#9DB8FF}.pv .ex b{position:relative;font:700 18px "Roboto Condensed",Arial;font-variant-numeric:tabular-nums}
+.pv .db{position:relative;padding:0 30px}.pv .db>div{position:relative;width:100%;height:100%}
+.pv .db .ln{position:absolute;top:50%;height:3px;margin-top:-1.5px;background:#BDCCD4}
+.pv .db .pt{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid #fff}
+.pv .db .lb{position:absolute;top:50%;transform:translateY(-50%);font:700 15px "Roboto Condensed",Arial;white-space:nowrap}
+.pv .db .gl{position:absolute;top:8%;bottom:8%;border-left:1px dashed #DDE3E6}
+.pv .vb{position:relative;padding:0 6px}.pv .vb>div{position:relative;width:100%;height:100%}
+.pv .vb .c0{position:absolute;left:50%;top:6%;bottom:6%;border-left:2px solid #BDCCD4}
+.pv .vb .br{position:absolute;top:50%;height:16px;margin-top:-8px;border-radius:2px}
+.pv .vb .lb{position:absolute;top:50%;transform:translateY(-50%);font:700 20px "Roboto Condensed",Arial;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pv.on{background:#E6EEFF}
+/* mapa real */
+#mapa{flex:1;min-height:0;display:flex}#mapa svg{width:100%;height:100%}
+#mapa path{stroke:#fff;stroke-width:1.2;stroke-linejoin:round;cursor:pointer}#mapa path.pba{stroke:#F6D465;stroke-width:3}
+#mapa path.on,#mapa path:hover{stroke:#1A1A1A;stroke-width:3}#mapa g[data-pv]{cursor:pointer}#mapa g.on rect{stroke:#1A1A1A}
+#mapa .lbs{pointer-events:none}#mapa .lbs g{pointer-events:auto}#mapa text{font:700 22px "Roboto Condensed",Arial;text-anchor:middle;font-variant-numeric:tabular-nums}#mapa text .ab,#mapa text.ab{font-size:18px;font-weight:500}
+#mapaLey{flex:none;display:flex;flex-direction:column;gap:6px;font-size:14px;color:#4A565C}
+#mapaLey .esc{height:14px;border-radius:3px}
+#mapaLey .ex{display:flex;justify-content:space-between;font:700 15px "Roboto Condensed",Arial}
+#mapaLey .cu{display:flex;justify-content:space-between;font:700 22px "Roboto Condensed",Arial}
+#tip{position:fixed;z-index:50;pointer-events:none;background:#fff;color:#1A1A1A;border:2px solid #004DFF;border-radius:8px;padding:8px 12px;font:400 15px/1.35 Roboto,Arial;box-shadow:0 6px 18px rgba(0,26,102,.25);display:none;white-space:nowrap}
+#tip b{font:700 18px "Roboto Condensed",Arial}#tip small{display:block;color:#6B7A82;font-size:12.5px}
+.pv.pg{flex:none;height:24px}.pv.pg em{font-style:normal;justify-content:center;font:700 13px Roboto,Arial;letter-spacing:.04em;text-transform:uppercase;color:#4A565C;border-bottom:2px solid #BDCCD4;border-radius:0;margin:0 2px}.pv.pg em.gi{color:#004DFF;border-color:#004DFF}
+.pv.ph{flex:none;align-items:end;padding-bottom:2px}.pv.ph em{font-style:normal;white-space:nowrap;flex-direction:column;align-items:flex-end;justify-content:flex-end;line-height:1.1}.pv.ph b{font-size:15px;color:#33414A}.pv.ph small{font-size:12px;color:#6B7A82;white-space:nowrap}
+.pv.ph em.dh{align-items:center}.pv.ph em.dh b{font-size:14px}
+.pv.ph>span:first-child b{font-size:15px;color:#33414A}
+.pv.tot{flex:1.15 1 0;background:#EEF2FF;box-shadow:inset 0 0 0 1px #C9D6FF}.pv.tot>span:first-child{font-weight:700}
+.lec{flex:none;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.lec>div{background:#fff;border:2px solid #DDE3E6;border-left:5px solid #004DFF;border-radius:8px;padding:8px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center}
+.lec b{font:700 34px/1 "Roboto Condensed",Arial;color:#004DFF;white-space:nowrap}.lec span{font-size:15px;line-height:1.25;color:#1A1A1A}.lec span small{display:block;font-size:12.5px;color:#6B7A82;margin-top:2px}
+.lec>div.m{border-left-color:#D6408F}.lec>div.m b{color:#D6408F}
+/* corte entre el grupo Kicillof y el grupo Milei */
+.pv.m1{margin-top:5px;box-shadow:0 -3px 0 #D6408F}
+a.pv:hover,a.pv:focus-visible{background:#E6EEFF;outline:none}
+.bar{height:12px;background:#EEF1F3;border-radius:2px}.bar i{display:block;height:12px;border-radius:2px}
+.fd{width:12px;height:12px;border-radius:50%}
+footer{height:54px;flex:none;display:flex;align-items:center;background:#001A66;border-top:2px solid #004DFF;overflow:hidden}
+.claro footer{background:#F2F2F2}
+footer>b{flex:none;height:54px;display:flex;align-items:center;padding:0 20px;background:#F6D465;color:#1A1A1A;font:700 20px "Roboto Condensed",Arial}
+#tkw{flex:1;overflow:hidden}#tk{display:flex;width:max-content;animation:tk 90s linear infinite}
+#tk span{font-size:19px;white-space:nowrap;padding:0 28px;border-right:1px solid #2D55C8}#tk span b{color:#48C3EB}#tk span.a b{color:#FF7AA2}
+.claro #tk span{border-color:#BDCCD4}.claro #tk span b{color:#004DFF}.claro #tk span.a b{color:#E0245E}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+footer>i{flex:none;padding:0 20px;font-style:normal;font-size:14px;color:#9FB4E8;white-space:nowrap}.claro footer>i{color:#4A565C}
+.m[data-id],.t[data-id]{cursor:pointer;transition:border-color .2s,transform .2s}
+.m[data-id]:hover,.t[data-id]:hover,.m[data-id]:focus-visible,.t[data-id]:focus-visible{border-color:#48C3EB;outline:none;transform:translateY(-2px)}
+#det{position:fixed;z-index:50;background:#000B2E;border:2px solid #48C3EB;border-radius:10px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);transition:left .55s cubic-bezier(.2,.8,.2,1),top .55s cubic-bezier(.2,.8,.2,1),width .55s cubic-bezier(.2,.8,.2,1),height .55s cubic-bezier(.2,.8,.2,1),border-radius .55s,border-color .55s}
+#det.full{border-radius:0;border-color:transparent}
+#det iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .35s}
+#det.listo iframe{opacity:1}
+#detVelo{position:fixed;inset:0;z-index:49;background:rgba(0,6,30,.55);opacity:0;transition:opacity .45s}
+#detVelo.on{opacity:1}
+@media (prefers-reduced-motion:reduce){#det,#detVelo,#det iframe{transition:none}}
+@media (prefers-reduced-motion:reduce){#tk,.dot,.m.on{animation:none}}
+
+/* tema claro de la pantalla 1 (botón ☀/☾ o tecla T; queda guardado) */
+#tema{flex:none;width:46px;height:46px;border-radius:50%;border:2px solid #9DB8FF;background:transparent;color:#fff;font:700 22px/1 Roboto,Arial;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#tema:hover,#tema:focus-visible{background:#0038C8;outline:2px solid #fff;outline-offset:2px}
+html.tc,html.tc body{background:#E9EEF8}
+.tc #stage{background:#E9EEF8;color:#0A1A4A}
+.tc #giro{background:#C9D6FF}.tc #giro i{background:#004DFF}
+.tc #mkt{background:#DDE5F6;border-bottom-color:#004DFF}
+.tc .m{background:#fff;border-color:#C2D2F5}
+.tc .m .n{color:#2B3F75}.tc .m .n i,.tc .t .n i{color:#5A6B90}
+.tc .bk{background:#fff;border-color:#AFC3F2}
+.tc .bkh{background:#004DFF}.tc .bkh h2{color:#fff}.tc .bkh h2 em{background:#fff;color:#004DFF}.tc .bkh span{color:#DCE6FF}
+.tc .rw{border-bottom-color:#E1E8F5}.tc .rw:hover,.tc .rw:focus-visible{background:#EEF3FF}
+.tc .rn b{color:#0A1A4A}.tc .rn small{color:#5A6B90}.tc .rv.no{color:#9AA8C8}
+.tc .up{color:#0067B8}.tc .dn{color:#C2185B}.tc .ne{color:#5A6B90}
+.tc svg path[stroke="#48C3EB"]{stroke:#0067B8}.tc svg path[stroke="#F794C5"]{stroke:#C2185B}.tc svg path[stroke="#AFC2F0"]{stroke:#7F8FB5}
+.tc svg path[fill="#004DFF"]{fill-opacity:.14}.tc svg circle[fill="#F6D465"]{stroke:#fff}
+.tc footer{background:#fff;border-top-color:#004DFF}.tc #tk span{border-color:#BDCCD4}.tc #tk span b{color:#004DFF}.tc #tk span.a b{color:#E0245E}.tc footer>i{color:#4A565C}
+.tc #det{background:#F3F6FC;border-color:#004DFF}
+/* pantalla completa (botón ⛶ o tecla F; equivale a F11) */
+#otro{flex:none;color:#6F86C2;font:400 13px Roboto,Arial;padding:0 14px;white-space:nowrap;text-decoration:none;opacity:.8}#otro:hover{color:#fff}.claro #otro{color:#4A5A86}
+#full{flex:none;border:0;background:transparent;color:#6F86C2;font:400 13px Roboto,Arial;padding:0 18px 0 0;cursor:pointer;white-space:nowrap;opacity:.8}
+#full:hover,#full:focus-visible{color:#fff;opacity:1;outline:none}
+.tc #full{color:#8A97B5}.tc #full:hover{color:#004DFF}
+:fullscreen #full{display:none}
+</style>
+</head>
+<body>
+<div id="stage">
+<header>
+<div class="brand"><b>Tablero de mando</b><span id="sub">Economía argentina en vivo</span></div>
+<div id="ult"><span id="ultTag">Último dato</span><span id="ultTxt">Cargando…</span><span id="ultIr" hidden>Abrir nota ↗</span></div>
+<div class="hcol"><span id="proxN">Próximo dato</span><b id="proxT">—</b></div>
+<button type="button" id="tema" aria-label="Cambiar a modo claro" title="Modo claro / oscuro (tecla T)">☀</button>
+<div class="hcol sep" id="vivo"><span><i class="dot" id="dot"></i><span id="frescura">conectando</span></span><span id="reloj">--:--:--</span></div><div class="hcol sep" id="actu"><span>Actualización</span><b id="actuF">—</b></div>
+</header>
+<div id="giro"><i id="giroI"></i></div>
+<div class="scr on" id="p1"><section id="mkt"></section><div id="macro"></div></div>
+<div class="scr" id="p3"><div id="intl"></div></div>
+<div class="scr" id="p2">
+<section class="k"><div class="kh"><h2>Imagen política</h2><span id="imgCorte"></span></div><div class="cand" id="cand"></div>
+<div class="cd mano"><div class="kh" style="border:0;padding:0"><h3 style="margin:0;font:700 20px 'Roboto Condensed',Arial">Imagen negativa en la misma encuesta</h3><span><b style="color:#004DFF">●</b> Kicillof <b style="color:#D6408F">●</b> Milei</span></div><div class="mano" id="mano"></div></div></section>
+<section class="k"><div class="kh"><h2>Mapa</h2><span>ventaja en imagen positiva, en puntos</span></div><div id="mapa"></div><div id="mapaLey"></div></section>
+<section class="k"><div class="kh"><h2>Provincias</h2><span>arriba ventaja Kicillof, abajo ventaja Milei · clic: ficha en PDF</span></div>
+<div class="lec" id="lec"></div>
+<div class="pv ph"><span><b>Provincia</b></span><em class="dh"><b><span style="color:#D6408F">◀ Milei</span> · ventaja en puntos · <span style="color:#004DFF">Kicillof ▶</span></b><small>mouse: imagen positiva de cada uno</small></em><span></span></div>
+<div class="lista" id="provT" style="gap:2px"></div>
+<span id="provPie" style="font-size:13px;color:#4A565C;line-height:1.35"></span></section>
+</div>
+<footer><b>Novedades</b><div id="tkw"><div id="tk"></div></div><i id="pie"></i><a id="otro" href="imagen.html">Seguimiento de imagen ↗</a><button type="button" id="full" title="Pantalla completa (tecla F o F11)">⛶ F11 pantalla completa</button></footer>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nf = (v, d = 0) => v == null || isNaN(v) ? '—' : Number(v).toLocaleString('es-AR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const sgn = (v, d = 1) => v == null || isNaN(v) ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + nf(Math.abs(v), d);
+const MES = ['ene.', 'feb.', 'mar.', 'abr.', 'may.', 'jun.', 'jul.', 'ago.', 'sept.', 'oct.', 'nov.', 'dic.'];
+const hoyStr = () => { const n = new Date(); return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); };
+const U = { rp_pb: 50, rp_pct: 5, dolar_pct: 3, bono_pct: -3, panel_pct: -5 };
+const Q = new URLSearchParams(location.search), FIJA = Q.get('p');
+/* dos tableros con el mismo código: el de mando (economía e internacional) y el de imagen (imagen.html o ?t=imagen) */
+const IMAGEN = /imagen\.html$/i.test(location.pathname) || Q.get('t') === 'imagen';
+const SIG = IMAGEN ? { 2: 2 } : { 1: 3, 3: 1 }; /* rotación: economía ↔ internacional */
+let MAPA = null, intl = null, det = null, macro = null, seg = null, estado = null, live = {}, bcra = {}, serie = [], alertas = [], tkKey = '', pant = IMAGEN ? 2 : FIJA === '2' ? 3 : 1, tGiro = Date.now();
+
+function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 1080); $('stage').style.transform = `translate(-50%,-50%) scale(${s})`; }
+addEventListener('resize', fit); fit();
+const ls = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+serie = ls.get('serie-' + hoyStr(), []); alertas = ls.get('alertas-' + hoyStr(), []);
+
+function spark(a, W, H, col) {
+  a = (a || []).filter((v) => v != null && !isNaN(v));
+  if (a.length < 2) return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"></svg>`;
+  const mn = Math.min(...a), mx = Math.max(...a), r = (mx - mn) || 1;
+  const p = a.map((v, k) => [3 + k * ((W - 6) / (a.length - 1)), H - 4 - ((v - mn) / r) * (H - 10)]);
+  const ln = 'M' + p.map((q) => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L'), l = p[p.length - 1];
+  return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${ln} L${W - 3} ${H} L3 ${H} Z" fill="#004DFF" fill-opacity=".45"/><path d="${ln}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${l[0]}" cy="${l[1]}" r="4" fill="${col}"/></svg>`;
+}
+const colOf = (g) => g > 0 ? '#48C3EB' : g < 0 ? '#F794C5' : '#AFC2F0';
+const clsOf = (g) => g > 0 ? 'up' : g < 0 ? 'dn' : 'ne';
+async function J(url, bust) { const r = await fetch(url + (bust ? (url.includes('?') ? '&' : '?') + 't=' + Date.now() : ''), { cache: 'no-store' }); if (!r.ok) throw new Error(r.status); return r.json(); }
+
+/* ---- mercado en vivo, directo desde el navegador ---- */
+async function mercado() {
+  const tareas = {
+    rp: J('https://mercados.ambito.com/riesgopais/variacion', 1).then((a) => ({ valor: +String(a.ultimo).replace(/\./g, '').replace(',', '.'), pct: +String(a.variacion).replace('%', '').replace(/\./g, '').replace(',', '.') })),
+    rc: J('https://api.argentinadatos.com/v1/finanzas/indices/riesgo-pais/ultimo', 1),
+    dol: J('https://dolarapi.com/v1/dolares', 1).then((a) => Object.fromEntries(a.map((x) => [x.casa, x]))),
+    bon: J('https://data912.com/live/arg_bonds', 1).then((a) => Object.fromEntries(a.map((x) => [x.symbol, x]))),
+    acc: J('https://data912.com/live/arg_stocks', 1)
+  };
+  const r = await Promise.allSettled(Object.values(tareas));
+  Object.keys(tareas).forEach((k, i) => { if (r[i].status === 'fulfilled') live[k] = r[i].value; });
+  if (live.acc && Array.isArray(live.acc)) {
+    const L = ['GGAL', 'YPFD', 'PAMP', 'BMA', 'TXAR', 'ALUA', 'CEPU', 'TGSU2', 'BBAR', 'SUPV', 'CRES', 'EDN', 'LOMA', 'COME', 'TRAN', 'VALO'];
+    const v = live.acc.filter((x) => L.includes(x.symbol) && x.pct_change != null).map((x) => x.pct_change);
+    live.panel = v.length ? { pct: v.reduce((a, b) => a + b, 0) / v.length, n: v.length } : null; delete live.acc;
+  }
+  live.hora = new Date();
+  const D = live.dol || {}, g = (c) => (D[c] || {}).venta;
+  const punto = { t: live.hora.toTimeString().slice(0, 5), rp: live.rp && live.rp.valor, ccl: g('contadoconliqui'), mep: g('bolsa'), blue: g('blue'), may: g('mayorista'), gd30: ((live.bon || {}).GD30D || {}).c, panel: live.panel && live.panel.pct };
+  if (!serie.length || serie[serie.length - 1].t !== punto.t) { serie.push(punto); serie = serie.slice(-600); ls.set('serie-' + hoyStr(), serie); }
+  evaluar(); pintarMercado(); pintarCabecera();
+}
+const primero = (k) => { const x = serie.find((p) => p[k] != null); return x ? x[k] : null; };
+function alerta(clave, titulo, texto) {
+  if (alertas.some((a) => a.clave === clave)) return;
+  alertas.push({ clave, titulo, texto, hora: new Date().toISOString() }); ls.set('alertas-' + hoyStr(), alertas);
+}
+function evaluar() {
+  const rp = live.rp, rc = live.rc, h = hoyStr();
+  if (rp && rc && rc.fecha < h) { const pb = rp.valor - rc.valor; if (pb >= U.rp_pb) alerta('rp_pb_' + Math.floor(pb / U.rp_pb), `Riesgo país ${nf(rp.valor)} pb (${sgn(pb, 0)} en el día)`, `cierre anterior ${nf(rc.valor)}`); }
+  if (rp && rp.pct >= U.rp_pct) alerta('rp_pct_' + Math.floor(rp.pct / U.rp_pct), `Riesgo país ${sgn(rp.pct, 2)} % en el día`, `${nf(rp.valor)} pb`);
+  for (const [k, c, n] of [['ccl', 'contadoconliqui', 'Dólar CCL'], ['mep', 'bolsa', 'Dólar MEP'], ['blue', 'blue', 'Dólar blue']]) {
+    const v = ((live.dol || {})[c] || {}).venta, v0 = primero(k);
+    if (v && v0) { const p = (v / v0 - 1) * 100; if (Math.abs(p) >= U.dolar_pct) alerta(c + '_' + Math.trunc(p / U.dolar_pct), `${n} ${sgn(p, 1)} % en el día`, `$ ${nf(v, 2)}`); }
+  }
+  const gd = (live.bon || {}).GD30D; if (gd && gd.pct_change <= U.bono_pct) alerta('GD30_' + Math.trunc(gd.pct_change / U.bono_pct), `Bono GD30 ${sgn(gd.pct_change, 1)} % en el día`, `US$ ${nf(gd.c, 2)}`);
+  if (live.panel && live.panel.pct <= U.panel_pct) alerta('panel_' + Math.trunc(live.panel.pct / U.panel_pct), `Acciones líderes ${sgn(live.panel.pct, 1)} % en el día`, `promedio de ${live.panel.n}`);
+}
+const todasAlertas = () => { const ex = estado ? (estado.alertas_hoy || []).filter((a) => !alertas.some((b) => b.titulo === a.titulo)) : []; const t = alertas.concat(ex).sort((a, b) => a.hora < b.hora ? -1 : 1); return IMAGEN ? t.filter((a) => /encuesta/i.test(a.titulo || '')) : t; };
+const recientes = (min) => { const lim = Date.now() - min * 60000; return todasAlertas().filter((a) => new Date(a.hora).getTime() >= lim); };
+
+function pintarMercado() {
+  const col = (k) => serie.map((r) => r[k]), al = recientes(60).map((a) => a.clave).join(' ');
+  const D = live.dol || {}, may = (D.mayorista || {}).venta, rp = live.rp || {}, rc = live.rc || {};
+  const pb = rp.valor != null && rc.valor != null && rc.fecha < hoyStr() ? rp.valor - rc.valor : null;
+  const dol = (k, casa, n) => { const v = (D[casa] || {}).venta, v0 = primero(k), p = v && v0 ? (v / v0 - 1) * 100 : 0;
+    return { id: k, n, v: '$ ' + nf(v, v % 1 ? 2 : 0), d: `${sgn(p, 2)} % hoy` + (may && casa !== 'mayorista' && v ? ` · brecha ${nf((v / may - 1) * 100, 0)} %` : ''), g: p > 0.3 ? -1 : p < -0.3 ? 1 : 0, s: col(k), on: al.includes(casa), i: 'DolarApi' }; };
+  const gd = (live.bon || {}).GD30D || {}, pl = live.panel || {};
+  const cards = [
+    { id: 'rp', n: 'Riesgo país', v: nf(rp.valor) + ' pb', d: pb == null ? `${sgn(rp.pct, 2)} % hoy` : `${sgn(pb, 0)} pb · ${sgn(rp.pct, 2)} % vs cierre`, g: (rp.pct || 0) > 0 ? -1 : (rp.pct || 0) < 0 ? 1 : 0, s: col('rp'), on: al.includes('rp_'), i: 'Ámbito' },
+    dol('ccl', 'contadoconliqui', 'Dólar CCL'), dol('mep', 'bolsa', 'Dólar MEP'), dol('blue', 'blue', 'Dólar blue'), dol('may', 'mayorista', 'Dólar mayorista'),
+    { id: 'gd30', n: 'Bono GD30 (USD)', v: 'US$ ' + nf(gd.c, 2), d: `${sgn(gd.pct_change, 2)} % hoy`, g: Math.sign(gd.pct_change || 0), s: col('gd30'), on: al.includes('GD30'), i: 'data912' },
+    { id: 'panel', n: 'Acciones líderes', v: sgn(pl.pct, 2) + ' %', d: `promedio de ${pl.n || 0} acciones`, g: Math.sign(pl.pct || 0), s: col('panel'), on: al.includes('panel'), i: 'data912' }
+  ];
+  $('mkt').innerHTML = cards.map((c) => `<div class="m${c.on ? ' on' : ''}" data-id="${c.id}" tabindex="0" role="button" aria-label="Abrir ${esc(c.n)}"><div class="n"><span>${esc(c.n)}</span><i>${esc(c.i)}</i></div><span class="v">${esc(c.v)}</span>${spark(c.s, 110, 48, colOf(c.g))}<span class="d ${clsOf(c.g)}">${esc(c.d)}</span></div>`).join('');
+}
+
+/* ---- BCRA: inflación y reservas en vivo sobre macro.json ---- */
+async function cargarBCRA() {
+  const d = new Date(); d.setMonth(d.getMonth() - 14);
+  const desde = d.toISOString().slice(0, 10), get = (id) => J(`https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/${id}?desde=${desde}&limit=1000`).then((r) => ((r.results || [{}])[0].detalle || []).slice().reverse());
+  const r = await Promise.allSettled([get(27), get(28), get(1)]);
+  ['inf', 'infia', 'res'].forEach((k, i) => { if (r[i].status === 'fulfilled' && r[i].value.length) bcra[k] = r[i].value; });
+  pintarMacro();
+}
+function aplicarBCRA(item) {
+  const per = (f) => MES[+f.slice(5, 7) - 1] + ' ' + f.slice(2, 4);
+  const mens = (a) => { const u = a[a.length - 1], p = a[a.length - 2], dif = u.valor - p.valor;
+    return { ...item, v: nf(u.valor, 1) + ' %', p: per(u.fecha) + ' · BCRA', c: `${dif > 0 ? '▲' : dif < 0 ? '▼' : '='} ${nf(Math.abs(dif), 1)} p.p. vs ${MES[+p.fecha.slice(5, 7) - 1]}`, g: dif > 0 ? -1 : dif < 0 ? 1 : 0, s: a.slice(-12).map((x) => x.valor) }; };
+  if (item.n === 'Inflación mensual' && bcra.inf) return mens(bcra.inf);
+  if (item.n === 'Inflación interanual' && bcra.infia) return mens(bcra.infia);
+  if (item.n === 'Reservas brutas' && bcra.res) { const a = bcra.res, u = a[a.length - 1], m30 = a[Math.max(0, a.length - 22)], dif = u.valor - m30.valor, sem = a.filter((x, i) => i % 5 === 0 || i === a.length - 1).slice(-12);
+    return { ...item, v: 'USD ' + nf(u.valor) + ' M', p: u.fecha.slice(8, 10) + '/' + u.fecha.slice(5, 7) + ' · BCRA', c: `${dif >= 0 ? '▲' : '▼'} USD ${nf(Math.abs(dif))} M en un mes`, g: Math.sign(dif), s: sem.map((x) => x.valor) }; }
+  return item;
+}
+/* bloques con filas (pantalla 1 y pantalla internacional) */
+function filasBloques(data, src) {
+  const sw = 92;
+  const corto = (i) => i.ch != null ? i.ch : String(i.c || '').split(' · ')[0].replace(/ (vs|en un) .*$/, '').trim();
+  const per = (p) => String(p || '').replace(' · BCRA', '').replace(' · SIPA', '').replace('2.º trim.', '2T').replace('1.er trim.', '1T').replace('1.er sem.', '1S').replace('2.º sem.', '2S').replace(' · prelim.', '').replace(' · estim.', '');
+  return data.bloques.map((b) => `<section class="bk"><div class="bkh"><h2><em>${esc(b.l)}</em>${esc(b.nombre)}</h2><span>${esc(b.freq)}</span></div><div class="rows">${b.items.map((i0) => { if (i0.sep) return `<div class="rsep">${esc(i0.sep)}</div>`;
+    const i = src ? i0 : aplicarBCRA(i0), no = i.v === '—';
+    return `<div class="rw${i.nuevo ? ' nuevo' : ''}" data-id="${esc('m:' + i.n)}"${src ? ` data-src="${src}"` : ''} tabindex="0" role="button" aria-label="Abrir ${esc(i.n)}" title="${esc(i.c)} · próximo dato ${esc(i.px || '—')}"><div class="rn"><b>${esc(i.nc || i.n)}</b><small>${esc(per(i.p))}</small></div><span class="rv${no ? ' no' : ''}">${esc(i.v)}</span><span class="rc ${clsOf(i.g)}">${esc(corto(i))}</span>${spark(i.s, sw, 32, colOf(i.g))}</div>`; }).join('')}</div></section>`).join('');
+}
+const ICO = { globo: '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M4.8 7.5h14.4M4.8 16.5h14.4"/>',
+  granos: '<path d="M12 21V8"/><path d="M12 12c-2.8 0-4.5-1.7-4.5-4.5 2.8 0 4.5 1.7 4.5 4.5zM12 12c2.8 0 4.5-1.7 4.5-4.5-2.8 0-4.5 1.7-4.5 4.5zM12 16.5c-2.8 0-4.5-1.7-4.5-4.5 2.8 0 4.5 1.7 4.5 4.5zM12 16.5c2.8 0 4.5-1.7 4.5-4.5-2.8 0-4.5 1.7-4.5 4.5zM12 8c-1 0-2.2-1.2-2.2-3.5C11.4 4.5 12 5.8 12 8zM12 8c1 0 2.2-1.2 2.2-3.5-1.6 0-2.2 1.3-2.2 3.5z"/>',
+  barco: '<path d="M3 14.5h18l-2.4 4.5H5.4z"/><path d="M6 14.5V11h4v3.5M10 14.5V8.5h4v6M14 14.5V11h4v3.5"/><path d="M2 21.5c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/>',
+  soja: '<path d="M4.5 17.5c-2-3.2 1.5-9.3 7.5-11.3s8.8.2 8.6 2.2-2.4 5.2-7.3 7.9-6.8 4.3-8.8 1.2z"/><circle cx="9" cy="13.2" r="1.7"/><circle cx="12.8" cy="10.8" r="1.7"/><circle cx="16.4" cy="8.9" r="1.4"/>',
+  harina: '<path d="M8 3.5h8l-1.2 3.2c3 2 4.3 6 3.3 10-.8 3-3.1 4-6.1 4s-5.3-1-6.1-4c-1-4 .3-8 3.3-10z"/><path d="M8.8 6.7h6.4M9.5 13.5h5"/>',
+  aceite: '<path d="M12 3c3.2 4.2 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.8-6.8 6-11z"/><path d="M9.3 14.6A2.7 2.7 0 0 0 12 17.3"/>',
+  maiz: '<path d="M12 3c2.9 0 4.4 3.6 4.4 8.2S14.9 20 12 20s-4.4-4.2-4.4-8.8S9.1 3 12 3z"/><path d="M8.3 8h7.4M7.7 11.5h8.6M8.2 15h7.6M12 3.5v16"/><path d="M7.6 12.5C5 14.6 5 18.6 7.2 21M16.4 12.5c2.6 2.1 2.6 6.1.4 8.5"/>',
+  trigo: '<path d="M12 21.5V6"/><path d="M12 10c-2.5 0-4-1.5-4-4 2.5 0 4 1.5 4 4zM12 10c2.5 0 4-1.5 4-4-2.5 0-4 1.5-4 4zM12 14.5c-2.5 0-4-1.5-4-4 2.5 0 4 1.5 4 4zM12 14.5c2.5 0 4-1.5 4-4-2.5 0-4 1.5-4 4zM12 6c-.9 0-2-1-2-3.2 1.4 0 2 1 2 3.2zM12 6c.9 0 2-1 2-3.2-1.4 0-2 1-2 3.2z"/>',
+  brent: '<ellipse cx="12" cy="5" rx="6.2" ry="2"/><path d="M5.8 5v14c0 1.1 2.8 2 6.2 2s6.2-.9 6.2-2V5"/><path d="M5.8 10c0 1.1 2.8 2 6.2 2s6.2-.9 6.2-2M5.8 15c0 1.1 2.8 2 6.2 2s6.2-.9 6.2-2"/>',
+  gas_eu: '<path d="M12 2.8c1 3.1 5.2 5.7 5.2 10.4a5.2 5.2 0 0 1-10.4 0c0-2.6 1.5-4.2 2.6-5.2.3 1.9 1.1 2.9 2.1 3.3C11 8.6 11.4 5.5 12 2.8z"/><path d="M12 19.5a2.2 2.2 0 0 1-2.2-2.2c0-1.4 1.2-2.3 2.2-3.6 1 1.3 2.2 2.2 2.2 3.6a2.2 2.2 0 0 1-2.2 2.2z"/>',
+  oro: '<path d="M3.5 19l2-5h6l2 5zM10.5 19l2-5h6l2 5zM7 14l2-5h6l2 5z"/>',
+  balanza: '<path d="M12 4v16M7.5 20h9M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
+  cambio: '<path d="M4 8.5h14l-3.5-3.5M20 15.5H6l3.5 3.5"/>',
+  sube: '<path d="M6 18L18 6M9 6h9v9"/>', baja: '<path d="M18 6L6 18M6 9v9h9"/>', red: '<circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><circle cx="12" cy="12" r="1.8"/><path d="M7.4 12h2.8M13.6 11l3.3-3.6M13.6 13l3.3 3.6"/>' };
+const ic = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k] || ''}</svg>`;
+/* banderas simplificadas, dibujadas (no dependen de emojis) */
+const FLAG = { BR: '<rect width="24" height="24" fill="#009C3B"/><path d="M12 4.5L21.5 12 12 19.5 2.5 12z" fill="#FFDF00"/><circle cx="12" cy="12" r="4.3" fill="#002776"/><path d="M7.9 11.3c2.8-.6 5.6-.2 8.1 1.1" stroke="#fff" stroke-width=".9" fill="none"/>',
+  CN: '<rect width="24" height="24" fill="#DE2910"/><path d="M7 4.6l1 3h3.1l-2.5 1.9.9 3-2.5-1.8-2.5 1.8.9-3L2.9 7.6H6z" fill="#FFDE00"/><circle cx="13" cy="4.5" r=".9" fill="#FFDE00"/><circle cx="15" cy="7" r=".9" fill="#FFDE00"/><circle cx="15" cy="10" r=".9" fill="#FFDE00"/><circle cx="13" cy="12.4" r=".9" fill="#FFDE00"/>',
+  US: '<rect width="24" height="24" fill="#fff"/>' + [0, 2, 4, 6, 8, 10, 12].map((k) => `<rect y="${k * 1.85}" width="24" height="1.85" fill="#B22234"/>`).join('') + '<rect width="11" height="12.95" fill="#3C3B6E"/><g fill="#fff"><circle cx="2.5" cy="2.5" r=".55"/><circle cx="5.5" cy="2.5" r=".55"/><circle cx="8.5" cy="2.5" r=".55"/><circle cx="4" cy="5" r=".55"/><circle cx="7" cy="5" r=".55"/><circle cx="2.5" cy="7.5" r=".55"/><circle cx="5.5" cy="7.5" r=".55"/><circle cx="8.5" cy="7.5" r=".55"/><circle cx="4" cy="10" r=".55"/><circle cx="7" cy="10" r=".55"/></g>',
+  EU: '<rect width="24" height="24" fill="#003399"/>' + Array.from({ length: 12 }, (_, k) => `<circle cx="${(12 + 6.2 * Math.cos(k * Math.PI / 6)).toFixed(2)}" cy="${(12 + 6.2 * Math.sin(k * Math.PI / 6)).toFixed(2)}" r=".95" fill="#FFCC00"/>`).join(''),
+  CL: '<rect width="24" height="12" fill="#fff"/><rect y="12" width="24" height="12" fill="#D52B1E"/><rect width="11" height="12" fill="#0039A6"/><path d="M5.5 3.2l.8 2.5h2.6l-2.1 1.5.8 2.5-2.1-1.5-2.1 1.5.8-2.5-2.1-1.5h2.6z" fill="#fff"/>',
+  IN: '<rect width="24" height="8" fill="#FF9933"/><rect y="8" width="24" height="8" fill="#fff"/><rect y="16" width="24" height="8" fill="#138808"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="#000080" stroke-width=".7"/><circle cx="12" cy="12" r=".6" fill="#000080"/>' };
+const flag = (c) => `<span class="fl"><svg viewBox="0 0 24 24" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${FLAG[c] || ''}</svg></span>`;
+function pintarIntl() {
+  if (!intl) return;
+  const SRC = 'internacional.json', B = Object.fromEntries(intl.bloques.map((b) => [b.l, b])), I = {};
+  intl.bloques.forEach((b) => b.items.forEach((i) => { if (i.n) I[i.n] = i; }));
+  const dir = (v) => v > 0 ? 'up2' : v < 0 ? 'dn2' : 'ne2', fl = (v, d = 1, suf = ' %') => v == null ? '—' : `${v > 0 ? '▲' : v < 0 ? '▼' : '='} ${nf(Math.abs(v), d)}${suf}`;
+  const id = (n) => I[n] ? ` data-id="${esc('m:' + n)}" data-src="${SRC}" tabindex="0" role="button" aria-label="Abrir ${esc(n)}"` : '';
+  const vx = intl.vista || {}, JJ = B.J ? B.J.items.filter((i) => i.n) : [], anio = (JJ[0] && JJ[0].num && JJ[0].num.anio) || '';
+  /* J: crecimiento mundial */
+  const heroJ = ['Mundo', 'Economías avanzadas', 'Emergentes y en desarrollo'].map((n, k) => { const i = I[n]; if (!i) return ''; const x = i.num;
+    return `<div class="ht${k === 0 ? ' dest' : ''}"${id(n)}><b>${n === 'Emergentes y en desarrollo' ? 'Emergentes' : esc(n)}</b><strong>${nf(x.a, 1)} %</strong><span class="${dir(x.dif)}">${fl(x.dif, 1, ' p.p.')}</span><small>vs. ${anio - 1} · ${anio + 1}: ${nf(x.sig, 1)} %</small></div>`; }).join('');
+  const socios = JJ.filter((i) => i.fl).map((i) => { const x = i.num;
+    return `<div class="tr soc"${id(i.n)}>${flag(i.fl)}<span class="nm">${esc(i.n === 'Estados Unidos' ? 'EE. UU.' : i.n)}</span><span class="vv">${nf(x.a, 1)} %</span><span class="cc ${dir(x.dif)}">${fl(x.dif, 1, ' p.p.')}</span><span class="cc ne2">${nf(x.sig, 1)} %</span>${spark(i.s, 92, 30, '#48C3EB').replace('<svg', '<svg class="sp"')}</div>`; }).join('');
+  const pd = I['Socios comerciales (ponderado)'];
+  const colJ = `<section class="ik"><div class="ikh"><span class="ico">${ic('globo')}</span><div><h2>Crecimiento mundial</h2><small>Variación del PBI real · ${anio} estimación del FMI</small></div></div><div class="ikb">
+    <div class="hero">${heroJ}</div>
+    <div class="st">Principales socios comerciales<small>ordenados por peso en el comercio</small></div>
+    <div class="tb"><div class="tr soc th"><span></span><span style="text-align:left">País o región</span><span>${anio}</span><span>vs. ${anio - 1}</span><span>${anio + 1}</span><span>${anio - 7}–${anio + 1}</span></div>${socios}</div>
+    ${pd ? `<div class="pond"${id(pd.n)}>${ic('red')}<b>Socios (promedio ponderado)</b><strong>${nf(pd.num.a, 1)} %</strong><span class="${dir(pd.num.dif)}">${fl(pd.num.dif, 1, ' p.p.')}</span></div>` : ''}
+    <div class="nota">FMI, Perspectivas de la economía mundial. ${anio + 1}: proyección. Ponderado con el peso de cada socio en el comercio de la Argentina (BCRA).</div></div></section>`;
+  /* K: materias primas */
+  const fila = (i, icono, uni, mmTxt, iaTxt) => { const x = i.num || {};
+    return `<div class="tr mp"${id(i.n)}><span class="ci">${ic(icono)}</span><span class="nm">${esc(i.nc || i.n)}<small>${esc(uni)}</small></span><span class="vv">${esc(i.v.replace('USD ', ''))}</span><span class="cc ${dir(x.mm ?? x.tt)}">${mmTxt}</span><span class="cc ${dir(x.ia)}">${iaTxt}</span></div>`; };
+  const mpF = (n) => { const i = I[n]; if (!i) return ''; return fila(i, i.ic, i.p.split(' · ')[1].replace('por ', 'USD por '), fl(i.num.mm), fl(i.num.ia)); };
+  const grupo = (t, icono, ns) => `<div class="pill">${ic(icono)}${t}</div>` + ns.map(mpF).join('');
+  const ti = I['Términos del intercambio'], tm = I['Tipo de cambio real multilateral'], tb = I['Tipo de cambio real con Brasil'];
+  const mesK = (I['Soja'] || { p: '' }).p.split(' · ')[0];
+  const colK = `<section class="ik k2"><div class="ikh"><span class="ico">${ic('granos')}</span><div><h2>Materias primas</h2><small>Precio de referencia internacional · ${esc(mesK)}</small></div></div><div class="ikb" style="gap:5px">
+    <div class="tr mp th"><span></span><span></span><span>USD</span><span>Var. mensual</span><span>Var. interanual</span></div>
+    ${grupo('Complejo sojero', 'soja', ['Soja', 'Harina de soja', 'Aceite de soja'])}${grupo('Cereales', 'trigo', ['Maíz', 'Trigo'])}${grupo('Energía', 'brent', ['Petróleo Brent', 'Gas natural Europa'])}${grupo('Metales', 'oro', ['Oro'])}
+    <div class="pill">${ic('balanza')}Precios relativos</div>
+    ${ti ? fila({ ...ti, nc: 'Términos de interc.' }, 'balanza', `índice 2004 = 100 · ${ti.p}`, `${fl(ti.num.tt)}<small>trim.</small>`, fl(ti.num.ia)) : ''}
+    ${tm ? fila({ ...tm, nc: 'Tipo de cambio real' }, 'cambio', `multilateral · ${tm.p}`, `${fl(tm.num.mm)}<small>${esc(tm.num.mes_mm)}</small>`, fl(tm.num.ia)) : ''}
+    ${tb ? fila({ ...tb, nc: 'TCR con Brasil' }, 'cambio', `índice 2015 = 100 · ${tb.p}`, `${fl(tb.num.mm)}<small>${esc(tb.num.mes_mm)}</small>`, fl(tb.num.ia)) : ''}
+    <div class="nota" style="margin-top:4px">Banco Mundial (Pink Sheet), INDEC y BCRA. Tipo de cambio real: más alto = peso más barato frente a esas monedas.</div></div></section>`;
+  /* L: comercio exterior */
+  const ex = I['Exportaciones'], im = I['Importaciones'], sa = I['Saldo comercial'], pq = vx.pyq || {}, per = ex ? `ene–${ex.num.mes.split(' ')[0].replace('.', '')} ${ex.num.anio}` : '';
+  const hero = (i, icono, txt, extra) => i ? `<div class="ht"${id(i.n)}><b>${ic(icono)}${txt}</b><strong>USD ${nf(i.num.acum, 0)} M</strong>${extra}</div>` : '';
+  const pqT = (k) => pq[k] ? `<small>precio ${fl(pq[k].precio)} · cantidad ${fl(pq[k].cantidad)}</small>` : '';
+  const heroL = hero(ex, 'sube', 'Exportaciones', `<span class="${dir(ex && ex.num.acum_ia)}">${fl(ex && ex.num.acum_ia)} a/a</span>${pqT('expo')}`)
+    + hero(im, 'baja', 'Importaciones', `<span class="${dir(im && im.num.acum_ia)}">${fl(im && im.num.acum_ia)} a/a</span>${pqT('impo')}`)
+    + hero(sa, 'balanza', 'Saldo comercial', `<span class="ne2">${sa ? `${per.replace(/\d{4}$/, '')}${sa.num.anio - 1}: USD ${nf(sa.num.acum0, 0)} M` : ''}</span><small>${sa ? `${sa.num.mes}: USD ${nf(sa.num.v, 0)} M` : ''}</small>`);
+  const barras = (rows, fmt, conFlag) => { const mx = Math.max(...rows.map((r) => Math.abs(r.v ?? 0))) || 1;
+    return rows.map((r) => { const w = Math.abs(r.v ?? 0) / mx * 50, c = r.v >= 0 ? '#48C3EB' : '#F794C5';
+      return `<div class="br${conFlag ? ' cf' : ''}"${r.id || ''}>${conFlag ? flag(r.fl) : ''}<span>${esc(r.n)}</span><div class="trk"><i style="${r.v >= 0 ? 'left:50%' : `left:${50 - w}%`};width:${w}%;background:${c}"></i></div><b class="${dir(r.v)}">${fmt(r.v)}</b></div>`; }).join(''); };
+  const rub = [['Expo. productos primarios', 'Productos primarios'], ['Expo. manufacturas agro (MOA)', 'MOA'], ['Expo. manufacturas industriales (MOI)', 'MOI'], ['Expo. combustibles y energía', 'Combustibles']]
+    .filter(([n]) => I[n]).map(([n, t]) => ({ n: t, v: I[n].num.acum_ia, id: id(n) }));
+  const uso = [['Impo. bienes de capital', 'Bienes de capital'], ['Impo. piezas para bienes de capital', 'Piezas y accesorios'], ['Impo. bienes intermedios', 'Bienes intermedios'], ['Impo. bienes de consumo', 'Bienes de consumo'], ['Impo. combustibles y lubricantes', 'Combustibles'], ['Impo. vehículos de pasajeros', 'Vehículos']]
+    .filter(([n]) => I[n]).map(([n, t]) => ({ n: t, v: I[n].num.acum_ia, id: id(n) }));
+  const soc = (vx.socios || []).map((s) => ({ n: s.n === 'Estados Unidos' ? 'EE. UU.' : s.n === 'Unión Europea' ? 'UE' : s.n, v: s.saldo, fl: s.fl }));
+  const pb = vx.pba || {};
+  let silueta = '';
+  if (MAPA && MAPA.prov['Buenos Aires']) { const d = MAPA.prov['Buenos Aires'].d, nums = d.match(/-?\d+(\.\d+)?/g).map(Number), xs = nums.filter((_, k) => k % 2 === 0), ys = nums.filter((_, k) => k % 2 === 1);
+    const x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0, h = Math.max(...ys) - y0;
+    silueta = `<svg viewBox="${x0 - 2} ${y0 - 2} ${w + 4} ${h + 4}" aria-hidden="true"><path d="${d}" fill="#48C3EB" fill-opacity=".85" stroke="#fff" stroke-width="1.5"/></svg>`; }
+  else if (!pintarIntl.pidio) { pintarIntl.pidio = 1; J('mapa.json').then((m) => { MAPA = MAPA || m; pintarIntl(); }).catch(() => {}); }
+  const colL = `<section class="ik k3"><div class="ikh"><span class="ico">${ic('barco')}</span><div><h2>Comercio exterior</h2><small>Argentina · acumulado ${esc(per)} · INDEC</small></div></div><div class="ikb">
+    <div class="hero">${heroL}</div>
+    <div class="dos"><div class="pn"><h3>Exportaciones por grandes rubros<small>var. % interanual, ${esc(per)}</small></h3>${barras(rub, (v) => sgn(v, 1) + ' %')}</div>
+      <div class="pn"><h3>Importaciones por uso económico<small>var. % interanual, ${esc(per)}</small></h3>${barras(uso, (v) => sgn(v, 1) + ' %')}</div></div>
+    <div class="dos"><div class="pn"><h3>Saldo comercial con principales socios<small>millones de USD, ${esc(per)}</small></h3>${barras(soc, (v) => sgn(v, 0), true)}</div>
+      <div class="pba"><div class="cab">${silueta}<div><b>Provincia de Buenos Aires</b><small>Exportaciones ${esc(pb.periodo || '')}</small></div></div>
+        <strong>USD ${nf(pb.expo, 0)} M</strong><hr><small>Participación en el total del país</small><span class="pt">${nf(pb.part, 1)} %</span><small>de USD ${nf(pb.total, 0)} M · INDEC, origen provincial de las exportaciones</small></div></div>
+    <div class="nota">INDEC, Intercambio Comercial Argentino (cuadros 3, 4, 5 y 7) y origen provincial de las exportaciones. Precio y cantidad: índices del ICA.</div></div></section>`;
+  $('intl').innerHTML = colJ + colK + colL;
+  const f = intl.actualizado.split('-'); if (!IMAGEN) $('actuF').textContent = `${+f[2]} ${['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'][+f[1] - 1]} ${f[0]}`;
+}
+function pintarMacro() {
+  if (!macro) return;
+  const sw = 92;
+  const corto = (i) => i.ch != null ? i.ch : String(i.c || '').split(' · ')[0].replace(/ (vs|en un) .*$/, '').trim();
+  const per = (p) => String(p || '').replace(' · BCRA', '').replace(' · SIPA', '').replace('2.º trim.', '2T').replace('1.er trim.', '1T').replace('1.er sem.', '1S').replace('2.º sem.', '2S').replace(' · prelim.', '').replace(' · estim.', '');
+  $('macro').innerHTML = macro.bloques.map((b) => `<section class="bk"><div class="bkh"><h2><em>${esc(b.l)}</em>${esc(b.nombre)}</h2><span>${esc(b.freq)}</span></div><div class="rows">${b.items.map((i0) => { const i = aplicarBCRA(i0), no = i.v === '—';
+    return `<div class="rw${i.nuevo ? ' nuevo' : ''}" data-id="${esc('m:' + i.n)}" tabindex="0" role="button" aria-label="Abrir ${esc(i.n)}" title="${esc(i.c)} · próximo dato ${esc(i.px || '—')}"><div class="rn"><b>${esc(i.nc || i.n)}</b><small>${esc(per(i.p))}</small></div><span class="rv${no ? ' no' : ''}">${esc(i.v)}</span><span class="rc ${clsOf(i.g)}">${esc(corto(i))}</span>${spark(i.s, sw, 32, colOf(i.g))}</div>`; }).join('')}</div></section>`).join('');
+  if (!IMAGEN) $('pie').textContent = 'macro validado al ' + macro.actualizado.split('-').reverse().join('/') + ' · mercado en vivo';
+}
+
+/* ---- pantalla 2 ---- */
+function pintarP2() {
+  if (!seg) return;
+  const im = seg.imagen, f1 = (v) => nf(v, 1);
+  $('imgCorte').textContent = `Mediana de ${im.n} encuestas · ${im.corte.replace('Datos al ', 'datos al ')}`;
+  $('cand').innerHTML = [['Axel Kicillof', im.kicillof, '#004DFF'], ['Javier Milei', im.milei, '#D6408F']].map(([n, x, c]) => `<div class="cd"><b>${n}</b><div class="nums"><div><small>Negativa</small><span class="ng" style="color:${c}">${f1(x.neg)} %</span></div><div><small>Positiva</small><span class="ps">${f1(x.pos)} %</span></div></div><small>Negativa entre ${f1(x.rango_neg[0])} y ${f1(x.rango_neg[1])} % (${x.n} encuestas)</small></div>`).join('');
+  const X = (v) => Math.max(0, Math.min(100, (v - 45) / 20 * 100));
+  $('mano').innerHTML = `<div class="mr" style="flex:none"><span></span><span style="display:flex;justify-content:space-between;font-size:13px;color:#4A565C"><span>45 %</span><span>55 %</span><span>65 %</span></span><b style="font:400 13px Roboto;color:#4A565C">brecha</b></div>` + im.mano.map((r) => `<div class="mr"><span>${esc(r.c)}</span><div class="trk"><i style="top:6px;height:3px;left:${X(Math.min(r.k, r.m))}%;width:${Math.abs(X(r.m) - X(r.k))}%;background:#BDCCD4"></i><i style="top:0;width:14px;height:14px;border-radius:50%;margin-left:-7px;left:${X(r.k)}%;background:#004DFF"></i><i style="top:0;width:14px;height:14px;border-radius:50%;margin-left:-7px;left:${X(r.m)}%;background:#D6408F"></i></div><b>${sgn(r.m - r.k, 1)}</b></div>`).join('');
+  const ip = seg.img_prov || {};
+  const mpos = (p) => p.img && p.img.milei_pos, kpos = (p) => p.img && p.img.kicillof_pos, vent = (p) => mpos(p) != null && kpos(p) != null ? kpos(p) - mpos(p) : null;
+  /* primero donde Kicillof supera a Milei (de mayor a menor ventaja), después donde Milei supera a Kicillof (de mayor a menor ventaja); sin dato al final */
+  const grupo = (p) => vent(p) == null ? 2 : vent(p) > 0 ? 0 : 1, ps = seg.provincias.slice().sort((a, b) => grupo(a) - grupo(b) || (grupo(a) === 0 ? vent(b) - vent(a) : grupo(a) === 1 ? vent(a) - vent(b) : 0)), m1 = ps.find((p) => grupo(p) === 1);
+  /* ventaja en puntos (Kicillof − Milei): barra que sale del centro, azul a la derecha, rosa a la izquierda */
+  const vMax = Math.ceil(Math.max(...seg.provincias.map((p) => Math.abs(vent(p) ?? 0))) / 5) * 5 || 5;
+  const tinte = (v) => { const t = Math.min(1, Math.abs(v) / vMax), base = v >= 0 ? [0, 77, 255] : [214, 64, 143], a = 0.14 + 0.86 * t;
+    return `rgb(${base.map((c) => Math.round(255 + (c - 255) * a)).join(',')})`; };
+  const vb = (v) => { if (v == null) return '<span class="vb">—</span>'; const w = Math.abs(v) / vMax * 38, c = v >= 0 ? '#004DFF' : '#D6408F';
+    return `<span class="vb"><div><i class="c0"></i><i class="br" style="${v >= 0 ? 'left:50%' : 'right:50%'};width:${w}%;background:${c}"></i>`
+      + `<span class="lb" style="${v >= 0 ? `left:calc(50% + ${w}% + 8px)` : `right:calc(50% + ${w}% + 8px)`};color:${c}">${sgn(v, 1)}</span></div></span>`; };
+  const nom = (p) => p.p === 'Ciudad de Buenos Aires' ? 'CABA' : p.p;
+  const fila = (p, tot) => { const corte = p === m1, pba = p.p === 'Buenos Aires', v = vent(p);
+    const tag = p.url ? 'a' : 'div', href = p.url ? ` href="${esc(p.url)}" download="Ficha ${esc(p.p)}.pdf" aria-label="Descargar la ficha de ${esc(p.p)} (PDF)"` : '';
+    return `<${tag} class="pv${tot ? ' tot' : ''}${corte ? ' m1' : ''}" data-pv="${esc(p.p)}"${href} style="${pba ? 'background:#FDF3C4' : ''}"><span style="font-weight:${pba || tot ? 700 : 400}">${esc(nom(p))}</span>`
+      + vb(v) + `<span class="fd" style="align-self:center;padding:0;background:${p.ficha ? '#004DFF' : p.url ? '#BDCCD4' : 'transparent'}"></span></${tag}>`; };
+  const tot = { p: 'Total país', img: { milei_pos: im.milei.pos, kicillof_pos: im.kicillof.pos } };
+  $('provT').innerHTML = fila(tot, true) + ps.map((p) => fila(p)).join('');
+  /* mapa real (límites del IGN, simplificados en mapa.json) */
+  if (!MAPA) { if (!pintarP2.pidio) { pintarP2.pidio = 1; J('mapa.json').then((m) => { MAPA = m; pintarP2(); }).catch(() => {}); } }
+  else { const [W, H] = MAPA.vb, ABR = { 'Buenos Aires': 'PBA', 'Ciudad de Buenos Aires': 'CABA', 'Santiago del Estero': 'SDE', 'Tierra del Fuego': 'TDF', 'Entre Ríos': 'ER', 'La Pampa': 'LP', 'La Rioja': 'LR', 'Río Negro': 'RN', 'San Juan': 'SJ', 'San Luis': 'SL', 'Santa Cruz': 'SC', 'Santa Fe': 'SF', 'Córdoba': 'CBA', 'Corrientes': 'CTES', 'Catamarca': 'CAT', 'Tucumán': 'TUC', 'Misiones': 'MIS', 'Mendoza': 'MZA', 'Neuquén': 'NQN', 'Chubut': 'CHU', 'Chaco': 'CHA', 'Formosa': 'FSA', 'Salta': 'SAL', 'Jujuy': 'JUJ' };
+    const porP = Object.fromEntries(ps.map((p) => [p.p, p])), txt = (v) => v == null || Math.abs(v) / vMax < 0.45 ? (v == null ? '#6B7A82' : v >= 0 ? '#0038C8' : '#A3236A') : '#fff';
+    let svg = '', lab = '';
+    for (const [n, g] of Object.entries(MAPA.prov)) { const p = porP[n], v = p ? vent(p) : null;
+      svg += `<path data-pv="${esc(n)}" d="${g.d}" fill="${v == null ? '#EEF1F3' : tinte(v)}"${n === 'Buenos Aires' ? ' class="pba"' : ''}></path>`;
+      if (n === 'Ciudad de Buenos Aires' || !g.l) continue; const [x, y] = g.l, chico = g.r < 20;
+      lab += `<text x="${x}" y="${y}" fill="${txt(v)}">${chico ? '' : `<tspan x="${x}" dy="-0.15em" class="ab">${ABR[n] || ''}</tspan>`}<tspan x="${x}" dy="${chico ? '0.35em' : '1.05em'}">${v == null ? '—' : sgn(v, 0)}</tspan></text>`; }
+    /* CABA: recuadro ampliado al costado, unido con una línea */
+    const cb = MAPA.prov['Ciudad de Buenos Aires'], pc = porP['Ciudad de Buenos Aires'], vc = pc ? vent(pc) : null;
+    if (cb && cb.l) { const [x, y] = cb.l, bx = Math.min(W - 92, x + 34), by = y - 96;
+      lab += `<line x1="${x}" y1="${y}" x2="${bx + 4}" y2="${by + 54}" stroke="#1A1A1A" stroke-width="1.5"></line><circle cx="${x}" cy="${y}" r="4" fill="none" stroke="#1A1A1A" stroke-width="1.5"></circle>`
+        + `<g data-pv="Ciudad de Buenos Aires"><rect x="${bx}" y="${by}" width="88" height="58" rx="8" fill="${vc == null ? '#EEF1F3' : tinte(vc)}" stroke="#fff" stroke-width="2"></rect>`
+        + `<text x="${bx + 44}" y="${by + 25}" fill="${txt(vc)}" class="ab">CABA</text><text x="${bx + 44}" y="${by + 49}" fill="${txt(vc)}">${vc == null ? '—' : sgn(vc, 0)}</text></g>`; }
+    $('mapa').innerHTML = `<svg viewBox="-4 -4 ${W + 8} ${H + 8}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mapa de la ventaja en imagen positiva por provincia">${svg}<g class="lbs">${lab}</g></svg>`;
+    $('mapaLey').innerHTML = `<div class="esc" style="background:linear-gradient(90deg,${tinte(-vMax)},${tinte(-0.001)} 50%,${tinte(0.001)} 50%,${tinte(vMax)})"></div>`
+      + `<div class="ex"><span style="color:#D6408F">Milei +${vMax}</span><span>0</span><span style="color:#004DFF">Kicillof +${vMax}</span></div>`
+      + `<span>Límites provinciales: IGN · mouse: imagen positiva de cada uno · clic: ficha en PDF</span>`; }
+  /* al pasar el mouse: lo que mide cada uno, y la provincia marcada en la lista y en el mapa */
+  pintarP2.porNombre = Object.fromEntries(ps.concat([tot]).map((p) => [p.p, p]));
+  const tip = $('tip') || document.body.appendChild(Object.assign(document.createElement('div'), { id: 'tip' }));
+  const marcar = (n) => document.querySelectorAll('#p2 [data-pv]').forEach((el) => el.classList.toggle('on', el.dataset.pv === n));
+  if (!pintarP2.tipListo) { pintarP2.tipListo = 1;
+    $('p2').addEventListener('mousemove', (e) => { const el = e.target.closest('[data-pv]'); if (!el) { tip.style.display = 'none'; marcar(null); return; }
+      const p = pintarP2.porNombre[el.dataset.pv]; if (!p) return; const k = kpos(p), m = mpos(p), v = vent(p);
+      tip.innerHTML = `<b>${esc(nom(p))}</b><small>Imagen positiva</small>`
+        + `<span style="color:#004DFF;font-weight:700">Kicillof ${k == null ? '—' : f1(k) + ' %'}</span> · <span style="color:#D6408F;font-weight:700">Milei ${m == null ? '—' : f1(m) + ' %'}</span>`
+        + (v == null ? '' : `<small>Ventaja ${v >= 0 ? 'Kicillof' : 'Milei'}: ${f1(Math.abs(v))} puntos</small>`);
+      tip.style.display = 'block'; const w = tip.offsetWidth, h = tip.offsetHeight;
+      tip.style.left = Math.min(innerWidth - w - 8, e.clientX + 16) + 'px'; tip.style.top = Math.min(innerHeight - h - 8, e.clientY + 16) + 'px'; marcar(el.dataset.pv); });
+    $('p2').addEventListener('mouseleave', () => { tip.style.display = 'none'; marcar(null); });
+    /* clic en el mapa: baja la ficha, igual que en la lista */
+    $('mapa').addEventListener('click', (e) => { const el = e.target.closest('[data-pv]'), p = el && pintarP2.porNombre[el.dataset.pv]; if (!p || !p.url) return;
+      Object.assign(document.createElement('a'), { href: p.url, download: `Ficha ${p.p}.pdf` }).click(); }); }
+  /* lectura automática */
+  const conImg = ps.filter((p) => vent(p) != null), kGana = conImg.filter((p) => vent(p) > 0).length;
+  $('lec').innerHTML = [['', `${kGana}/${conImg.length}`, `provincias donde Kicillof tiene más imagen positiva que Milei`, `CB Global Data, ${ip.campo || ''}`]]
+    .map(([c, b, t, sm]) => `<div class="${c}"><b>${esc(b)}</b><span>${esc(t)}<small>${esc(sm)}</small></span></div>`).join('');
+  $('provPie').innerHTML = `Imagen positiva: ${esc(ip.fuente ? ip.fuente + ', ' + ip.campo : '—')}; ventaja = Kicillof − Milei, en puntos; en Total país, mediana de ${im.n} encuestas nacionales · <b style="color:#004DFF">●</b> ficha al día <b style="color:#BDCCD4">●</b> por actualizar`;
+}
+
+/* ---- cabecera, cinta, rotación ---- */
+function pintarCabecera() {
+  const linkDe = (x) => x.link || (((estado && estado.noticias_nuevas) || []).find((n) => x.titulo && x.titulo.endsWith(n.titulo)) || {}).link || '';
+  const a = recientes(30).slice(-1)[0];
+  const lk = a ? linkDe(a) : ''; $('ult').dataset.link = lk; $('ultIr').hidden = !lk; if (lk) { $('ult').setAttribute('role', 'link'); $('ult').tabIndex = 0; } else { $('ult').removeAttribute('role'); $('ult').removeAttribute('tabindex'); }
+  if (a) { $('ult').className = 'alerta' + (lk ? ' link' : ''); $('ultTag').textContent = 'Alerta ' + new Date(a.hora).toTimeString().slice(0, 5); $('ultTxt').textContent = a.titulo + (a.texto ? ' · ' + a.texto : ''); }
+  else { $('ult').className = ''; $('ultTag').textContent = pant !== 2 ? 'Último dato' : 'Clave de la semana';
+    $('ultTxt').textContent = pant === 1 ? (macro ? macro.ultimo_dato : '') : pant === 3 ? (intl ? intl.ultimo_dato : '') : (seg ? `Kicillof tiene menos imagen negativa que Milei en ${seg.imagen.k_menos_rechazo} de ${seg.imagen.mano.length} encuestas que miden a los dos` : ''); }
+  const items = todasAlertas().slice(-5).reverse().map((x) => ({ f: 'Alerta ' + new Date(x.hora).toTimeString().slice(0, 5), x: x.titulo, a: 1, l: linkDe(x) }))
+    .concat(estado ? (estado.noticias_nuevas || []).slice(0, 4).map((x) => ({ f: x.grupo, x: x.titulo + ' · ' + x.medio, l: x.link })) : [])
+    .concat(macro && !IMAGEN ? macro.novedades : []);
+  const key = JSON.stringify(items);
+  if (key !== tkKey) { tkKey = key; const h = items.map((t) => t.l ? `<a href="${esc(t.l)}" target="_blank" rel="noopener" class="${t.a ? 'a' : ''}"><b>${esc(t.f)}</b> ${esc(t.x)} ↗</a>` : `<span class="${t.a ? 'a' : ''}"><b>${esc(t.f)}</b> ${esc(t.x)}</span>`).join(''); $('tk').innerHTML = h + h; }
+}
+function mostrar(n) {
+  pant = n; tGiro = Date.now();
+  $('p1').classList.toggle('on', n === 1); $('p2').classList.toggle('on', n === 2); $('p3').classList.toggle('on', n === 3); $('stage').classList.toggle('claro', n === 2); $('stage').classList.toggle('foto', n === 3 || IMAGEN);
+  if (IMAGEN && seg) { $('actuF').textContent = seg.imagen.corte.replace(/^Datos al /i, ''); $('pie').textContent = 'encuestas y fichas provinciales'; }
+  $('sub').textContent = n === 1 ? 'Economía argentina en vivo' : n === 3 ? 'Economía internacional' : 'Imagen política y provincias';
+  if (n === 3) pintarIntl();
+  if (n === 2) pintarP2();
+  pintarCabecera();
+}
+addEventListener('keydown', (e) => { if (det) { if (e.key === 'Escape') cerrarDet(); return; } if (IMAGEN) { if (e.key === 't' || e.key === 'T') cambiarTema(); return; } if (e.key === '1') mostrar(1); else if (e.key === '2') mostrar(3); else if (e.key === ' ') mostrar(SIG[pant]); else if (e.key === 't' || e.key === 'T') cambiarTema(); });
+function tic() {
+  const n = new Date(), p = (x) => String(x).padStart(2, '0');
+  $('reloj').textContent = `${p(n.getHours())}:${p(n.getMinutes())}:${p(n.getSeconds())}`;
+  if (pant === 3 && intl) { const x = (intl.bloques.find((b) => b.l === 'L') || { items: [] }).items.find((i) => i.n === 'Exportaciones'); $('proxN').textContent = 'Próximo dato · Intercambio comercial'; $('proxT').textContent = x ? x.px : '—'; }
+  else if (macro && macro.proximo) { const ms = Math.max(0, new Date(macro.proximo.fecha) - n), d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+    $('proxN').textContent = 'Próximo dato · ' + macro.proximo.nombre; $('proxT').textContent = ms ? 'en ' + (d ? d + ' d ' : '') + h + ' h ' + p(m) + ' min' : 'hoy'; }
+  if (live.hora) { const s = Math.round((n - live.hora) / 1000), viejo = s > 180; $('dot').className = 'dot' + (viejo ? ' viejo' : ''); $('frescura').textContent = viejo ? `sin conexión hace ${Math.round(s / 60)} min` : `en vivo · hace ${s} s`; }
+  if (det) tGiro = Date.now();
+  const fr = Math.min(1, (Date.now() - tGiro) / 30000); $('giroI').style.width = (FIJA || IMAGEN ? 0 : fr * 100) + '%';
+  if (!FIJA && !IMAGEN && fr >= 1) mostrar(recientes(10).length > 0 ? 1 : SIG[pant]);
+}
+async function archivos() {
+  const r = await Promise.allSettled([J('macro.json', 1), J('seguimientos.json', 1), J('vigia/estado.json', 1), J('internacional.json', 1)]);
+  if (r[0].status === 'fulfilled') macro = r[0].value;
+  if (r[1].status === 'fulfilled') seg = r[1].value;
+  if (r[2].status === 'fulfilled') estado = r[2].value;
+  if (r[3].status === 'fulfilled') intl = r[3].value;
+  pintarMacro(); pintarIntl(); if (pant === 2) pintarP2(); pintarCabecera();
+}
+/* ---- detalle de un indicador: la tarjeta se expande a pantalla completa ---- */
+function abrirDet(card) {
+  if (det) return;
+  const r = card.getBoundingClientRect(), id = card.dataset.id, red = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const velo = document.createElement('div'); velo.id = 'detVelo'; document.body.appendChild(velo);
+  const box = document.createElement('div'); box.id = 'det'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+  Object.assign(box.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+  box.innerHTML = card.outerHTML.replace(/ data-id="[^"]*"| tabindex="0"| role="button"/g, '');
+  const clon = box.firstElementChild; Object.assign(clon.style, { position: 'absolute', inset: '0', transform: 'none', border: '0', transition: 'opacity .3s' });
+  document.body.appendChild(box); det = { box, velo, card };
+  const fr = document.createElement('iframe'); fr.title = 'Detalle del indicador'; fr.src = 'indicador.html?embed=1&id=' + encodeURIComponent(id) + (card.dataset.src ? '&src=' + encodeURIComponent(card.dataset.src) : '') + (document.documentElement.classList.contains('tc') ? '&tema=claro' : '');
+  let expandido = red, cargado = false; const ver = () => { if (expandido && cargado) { box.classList.add('listo'); clon.style.opacity = 0; fr.focus(); } };
+  fr.onload = () => { cargado = true; ver(); }; box.appendChild(fr);
+  requestAnimationFrame(() => requestAnimationFrame(() => { velo.classList.add('on'); box.classList.add('full'); Object.assign(box.style, { left: '0px', top: '0px', width: innerWidth + 'px', height: innerHeight + 'px' }); }));
+  setTimeout(() => { expandido = true; box.style.width = '100vw'; box.style.height = '100vh'; ver(); }, red ? 0 : 560);
+}
+function cerrarDet() {
+  if (!det) return; const { box, velo, card } = det, r = card.getBoundingClientRect(); det = null;
+  box.classList.remove('listo'); const c = box.firstElementChild; if (c) c.style.opacity = 1;
+  box.style.width = innerWidth + 'px'; box.style.height = innerHeight + 'px'; box.getBoundingClientRect();
+  box.classList.remove('full'); velo.classList.remove('on');
+  Object.assign(box.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+  setTimeout(() => { box.remove(); velo.remove(); card.focus({ preventScroll: true }); }, 560);
+}
+document.addEventListener('click', (e) => { const c = e.target.closest('[data-id]'); if (c && !det) abrirDet(c); });
+document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && document.activeElement && document.activeElement.dataset && document.activeElement.dataset.id && !det) { e.preventDefault(); e.stopImmediatePropagation(); abrirDet(document.activeElement); } }, true);
+const irNota = () => { const l = $('ult').dataset.link; if (l) window.open(l, '_blank', 'noopener'); };
+function ponerTema(claro) { document.documentElement.classList.toggle('tc', claro); const b = $('tema'); b.textContent = claro ? '☾' : '☀'; b.setAttribute('aria-label', claro ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro'); try { localStorage.setItem('tema', claro ? 'claro' : 'oscuro'); } catch (e) {} }
+function cambiarTema() { ponerTema(!document.documentElement.classList.contains('tc')); }
+{ const q = new URLSearchParams(location.search).get('tema'); let t = q; try { t = t || localStorage.getItem('tema'); } catch (e) {} ponerTema(t === 'claro'); }
+$('tema').addEventListener('click', cambiarTema);
+function pantallaCompleta() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); }
+$('full').addEventListener('click', pantallaCompleta);
+addEventListener('keydown', (e) => { if ((e.key === 'f' || e.key === 'F') && !det) pantallaCompleta(); });
+$('ult').addEventListener('click', irNota); $('ult').addEventListener('keydown', (e) => { if (e.key === 'Enter') irNota(); });
+addEventListener('message', (e) => { if (e.data && e.data.tablero === 'cerrar') cerrarDet(); });
+if (IMAGEN) { document.title = 'Seguimiento de imagen'; document.querySelector('.brand b').textContent = 'Seguimiento de imagen'; $('proxN').parentElement.style.display = 'none';
+  $('actu').firstElementChild.textContent = 'Encuestas al'; $('otro').href = './'; $('otro').textContent = 'Tablero de mando ↗'; }
+archivos().then(() => { mostrar(pant); if (!IMAGEN) { mercado(); cargarBCRA(); } });
+tic(); setInterval(tic, 1000); setInterval(archivos, 60000); if (!IMAGEN) { setInterval(mercado, 60000); setInterval(cargarBCRA, 1800000); }
+}
+</script>
+</body>
+</html>

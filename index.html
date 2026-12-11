@@ -232,6 +232,7 @@ html.tc,html.tc body{background:#E9EEF8}
 .tc footer{background:#fff;border-top-color:#004DFF}.tc #tk span{border-color:#BDCCD4}.tc #tk span b{color:#004DFF}.tc #tk span.a b{color:#E0245E}.tc footer>i{color:#4A565C}
 .tc #det{background:#F3F6FC;border-color:#004DFF}
 /* pantalla completa (botón ⛶ o tecla F; equivale a F11) */
+#otro{flex:none;color:#6F86C2;font:400 13px Roboto,Arial;padding:0 14px;white-space:nowrap;text-decoration:none;opacity:.8}#otro:hover{color:#fff}.claro #otro{color:#4A5A86}
 #full{flex:none;border:0;background:transparent;color:#6F86C2;font:400 13px Roboto,Arial;padding:0 18px 0 0;cursor:pointer;white-space:nowrap;opacity:.8}
 #full:hover,#full:focus-visible{color:#fff;opacity:1;outline:none}
 .tc #full{color:#8A97B5}.tc #full:hover{color:#004DFF}
@@ -260,7 +261,7 @@ html.tc,html.tc body{background:#E9EEF8}
 <div class="lista" id="provT" style="gap:2px"></div>
 <span id="provPie" style="font-size:13px;color:#4A565C;line-height:1.35"></span></section>
 </div>
-<footer><b>Novedades</b><div id="tkw"><div id="tk"></div></div><i id="pie"></i><button type="button" id="full" title="Pantalla completa (tecla F o F11)">⛶ F11 pantalla completa</button></footer>
+<footer><b>Novedades</b><div id="tkw"><div id="tk"></div></div><i id="pie"></i><a id="otro" href="imagen.html">Seguimiento de imagen ↗</a><button type="button" id="full" title="Pantalla completa (tecla F o F11)">⛶ F11 pantalla completa</button></footer>
 </div>
 <script>
 {
@@ -272,8 +273,10 @@ const MES = ['ene.', 'feb.', 'mar.', 'abr.', 'may.', 'jun.', 'jul.', 'ago.', 'se
 const hoyStr = () => { const n = new Date(); return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); };
 const U = { rp_pb: 50, rp_pct: 5, dolar_pct: 3, bono_pct: -3, panel_pct: -5 };
 const Q = new URLSearchParams(location.search), FIJA = Q.get('p');
-const SIG = { 1: 3, 3: 2, 2: 1 }; /* orden en pantalla: economía, internacional, elecciones */
-let MAPA = null, intl = null, det = null, macro = null, seg = null, estado = null, live = {}, bcra = {}, serie = [], alertas = [], tkKey = '', pant = FIJA === '2' ? 3 : FIJA === '3' ? 2 : 1, tGiro = Date.now();
+/* dos tableros con el mismo código: el de mando (economía e internacional) y el de imagen (imagen.html o ?t=imagen) */
+const IMAGEN = /imagen\.html$/i.test(location.pathname) || Q.get('t') === 'imagen';
+const SIG = IMAGEN ? { 2: 2 } : { 1: 3, 3: 1 }; /* rotación: economía ↔ internacional */
+let MAPA = null, intl = null, det = null, macro = null, seg = null, estado = null, live = {}, bcra = {}, serie = [], alertas = [], tkKey = '', pant = IMAGEN ? 2 : FIJA === '2' ? 3 : 1, tGiro = Date.now();
 
 function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 1080); $('stage').style.transform = `translate(-50%,-50%) scale(${s})`; }
 addEventListener('resize', fit); fit();
@@ -330,7 +333,7 @@ function evaluar() {
   const gd = (live.bon || {}).GD30D; if (gd && gd.pct_change <= U.bono_pct) alerta('GD30_' + Math.trunc(gd.pct_change / U.bono_pct), `Bono GD30 ${sgn(gd.pct_change, 1)} % en el día`, `US$ ${nf(gd.c, 2)}`);
   if (live.panel && live.panel.pct <= U.panel_pct) alerta('panel_' + Math.trunc(live.panel.pct / U.panel_pct), `Acciones líderes ${sgn(live.panel.pct, 1)} % en el día`, `promedio de ${live.panel.n}`);
 }
-const todasAlertas = () => { const ex = estado ? (estado.alertas_hoy || []).filter((a) => !alertas.some((b) => b.titulo === a.titulo)) : []; return alertas.concat(ex).sort((a, b) => a.hora < b.hora ? -1 : 1); };
+const todasAlertas = () => { const ex = estado ? (estado.alertas_hoy || []).filter((a) => !alertas.some((b) => b.titulo === a.titulo)) : []; const t = alertas.concat(ex).sort((a, b) => a.hora < b.hora ? -1 : 1); return IMAGEN ? t.filter((a) => /encuesta/i.test(a.titulo || '')) : t; };
 const recientes = (min) => { const lim = Date.now() - min * 60000; return todasAlertas().filter((a) => new Date(a.hora).getTime() >= lim); };
 
 function pintarMercado() {
@@ -463,7 +466,7 @@ function pintarIntl() {
         <strong>USD ${nf(pb.expo, 0)} M</strong><hr><small>Participación en el total del país</small><span class="pt">${nf(pb.part, 1)} %</span><small>de USD ${nf(pb.total, 0)} M · INDEC, origen provincial de las exportaciones</small></div></div>
     <div class="nota">INDEC, Intercambio Comercial Argentino (cuadros 3, 4, 5 y 7) y origen provincial de las exportaciones. Precio y cantidad: índices del ICA.</div></div></section>`;
   $('intl').innerHTML = colJ + colK + colL;
-  const f = intl.actualizado.split('-'); $('actuF').textContent = `${+f[2]} ${['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'][+f[1] - 1]} ${f[0]}`;
+  const f = intl.actualizado.split('-'); if (!IMAGEN) $('actuF').textContent = `${+f[2]} ${['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'][+f[1] - 1]} ${f[0]}`;
 }
 function pintarMacro() {
   if (!macro) return;
@@ -472,7 +475,7 @@ function pintarMacro() {
   const per = (p) => String(p || '').replace(' · BCRA', '').replace(' · SIPA', '').replace('2.º trim.', '2T').replace('1.er trim.', '1T').replace('1.er sem.', '1S').replace('2.º sem.', '2S').replace(' · prelim.', '').replace(' · estim.', '');
   $('macro').innerHTML = macro.bloques.map((b) => `<section class="bk"><div class="bkh"><h2><em>${esc(b.l)}</em>${esc(b.nombre)}</h2><span>${esc(b.freq)}</span></div><div class="rows">${b.items.map((i0) => { const i = aplicarBCRA(i0), no = i.v === '—';
     return `<div class="rw${i.nuevo ? ' nuevo' : ''}" data-id="${esc('m:' + i.n)}" tabindex="0" role="button" aria-label="Abrir ${esc(i.n)}" title="${esc(i.c)} · próximo dato ${esc(i.px || '—')}"><div class="rn"><b>${esc(i.nc || i.n)}</b><small>${esc(per(i.p))}</small></div><span class="rv${no ? ' no' : ''}">${esc(i.v)}</span><span class="rc ${clsOf(i.g)}">${esc(corto(i))}</span>${spark(i.s, sw, 32, colOf(i.g))}</div>`; }).join('')}</div></section>`).join('');
-  $('pie').textContent = 'macro validado al ' + macro.actualizado.split('-').reverse().join('/') + ' · mercado en vivo';
+  if (!IMAGEN) $('pie').textContent = 'macro validado al ' + macro.actualizado.split('-').reverse().join('/') + ' · mercado en vivo';
 }
 
 /* ---- pantalla 2 ---- */
@@ -553,19 +556,20 @@ function pintarCabecera() {
     $('ultTxt').textContent = pant === 1 ? (macro ? macro.ultimo_dato : '') : pant === 3 ? (intl ? intl.ultimo_dato : '') : (seg ? `Kicillof tiene menos imagen negativa que Milei en ${seg.imagen.k_menos_rechazo} de ${seg.imagen.mano.length} encuestas que miden a los dos` : ''); }
   const items = todasAlertas().slice(-5).reverse().map((x) => ({ f: 'Alerta ' + new Date(x.hora).toTimeString().slice(0, 5), x: x.titulo, a: 1, l: linkDe(x) }))
     .concat(estado ? (estado.noticias_nuevas || []).slice(0, 4).map((x) => ({ f: x.grupo, x: x.titulo + ' · ' + x.medio, l: x.link })) : [])
-    .concat(macro ? macro.novedades : []);
+    .concat(macro && !IMAGEN ? macro.novedades : []);
   const key = JSON.stringify(items);
   if (key !== tkKey) { tkKey = key; const h = items.map((t) => t.l ? `<a href="${esc(t.l)}" target="_blank" rel="noopener" class="${t.a ? 'a' : ''}"><b>${esc(t.f)}</b> ${esc(t.x)} ↗</a>` : `<span class="${t.a ? 'a' : ''}"><b>${esc(t.f)}</b> ${esc(t.x)}</span>`).join(''); $('tk').innerHTML = h + h; }
 }
 function mostrar(n) {
   pant = n; tGiro = Date.now();
-  $('p1').classList.toggle('on', n === 1); $('p2').classList.toggle('on', n === 2); $('p3').classList.toggle('on', n === 3); $('stage').classList.toggle('claro', n === 2); $('stage').classList.toggle('foto', n === 3);
+  $('p1').classList.toggle('on', n === 1); $('p2').classList.toggle('on', n === 2); $('p3').classList.toggle('on', n === 3); $('stage').classList.toggle('claro', n === 2); $('stage').classList.toggle('foto', n === 3 || IMAGEN);
+  if (IMAGEN && seg) { $('actuF').textContent = seg.imagen.corte.replace(/^Datos al /i, ''); $('pie').textContent = 'encuestas y fichas provinciales'; }
   $('sub').textContent = n === 1 ? 'Economía argentina en vivo' : n === 3 ? 'Economía internacional' : 'Imagen política y provincias';
   if (n === 3) pintarIntl();
   if (n === 2) pintarP2();
   pintarCabecera();
 }
-addEventListener('keydown', (e) => { if (det) { if (e.key === 'Escape') cerrarDet(); return; } if (e.key === '1') mostrar(1); else if (e.key === '2') mostrar(3); else if (e.key === '3') mostrar(2); else if (e.key === ' ') mostrar(SIG[pant]); else if (e.key === 't' || e.key === 'T') cambiarTema(); });
+addEventListener('keydown', (e) => { if (det) { if (e.key === 'Escape') cerrarDet(); return; } if (IMAGEN) { if (e.key === 't' || e.key === 'T') cambiarTema(); return; } if (e.key === '1') mostrar(1); else if (e.key === '2') mostrar(3); else if (e.key === ' ') mostrar(SIG[pant]); else if (e.key === 't' || e.key === 'T') cambiarTema(); });
 function tic() {
   const n = new Date(), p = (x) => String(x).padStart(2, '0');
   $('reloj').textContent = `${p(n.getHours())}:${p(n.getMinutes())}:${p(n.getSeconds())}`;
@@ -574,8 +578,8 @@ function tic() {
     $('proxN').textContent = 'Próximo dato · ' + macro.proximo.nombre; $('proxT').textContent = ms ? 'en ' + (d ? d + ' d ' : '') + h + ' h ' + p(m) + ' min' : 'hoy'; }
   if (live.hora) { const s = Math.round((n - live.hora) / 1000), viejo = s > 180; $('dot').className = 'dot' + (viejo ? ' viejo' : ''); $('frescura').textContent = viejo ? `sin conexión hace ${Math.round(s / 60)} min` : `en vivo · hace ${s} s`; }
   if (det) tGiro = Date.now();
-  const fr = Math.min(1, (Date.now() - tGiro) / 30000); $('giroI').style.width = (FIJA ? 0 : fr * 100) + '%';
-  if (!FIJA && fr >= 1) mostrar(recientes(10).length > 0 ? 1 : SIG[pant]);
+  const fr = Math.min(1, (Date.now() - tGiro) / 30000); $('giroI').style.width = (FIJA || IMAGEN ? 0 : fr * 100) + '%';
+  if (!FIJA && !IMAGEN && fr >= 1) mostrar(recientes(10).length > 0 ? 1 : SIG[pant]);
 }
 async function archivos() {
   const r = await Promise.allSettled([J('macro.json', 1), J('seguimientos.json', 1), J('vigia/estado.json', 1), J('internacional.json', 1)]);
@@ -621,8 +625,10 @@ $('full').addEventListener('click', pantallaCompleta);
 addEventListener('keydown', (e) => { if ((e.key === 'f' || e.key === 'F') && !det) pantallaCompleta(); });
 $('ult').addEventListener('click', irNota); $('ult').addEventListener('keydown', (e) => { if (e.key === 'Enter') irNota(); });
 addEventListener('message', (e) => { if (e.data && e.data.tablero === 'cerrar') cerrarDet(); });
-archivos().then(() => { mostrar(pant); mercado(); cargarBCRA(); });
-tic(); setInterval(tic, 1000); setInterval(mercado, 60000); setInterval(archivos, 60000); setInterval(cargarBCRA, 1800000);
+if (IMAGEN) { document.title = 'Seguimiento de imagen'; document.querySelector('.brand b').textContent = 'Seguimiento de imagen'; $('proxN').parentElement.style.display = 'none';
+  $('actu').firstElementChild.textContent = 'Encuestas al'; $('otro').href = './'; $('otro').textContent = 'Tablero de mando ↗'; }
+archivos().then(() => { mostrar(pant); if (!IMAGEN) { mercado(); cargarBCRA(); } });
+tic(); setInterval(tic, 1000); setInterval(archivos, 60000); if (!IMAGEN) { setInterval(mercado, 60000); setInterval(cargarBCRA, 1800000); }
 }
 </script>
 </body>
