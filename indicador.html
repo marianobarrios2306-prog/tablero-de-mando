@@ -81,6 +81,24 @@ header{margin:14px max(16px,calc(1.4*var(--vw))) 0;border-radius:26px;background
 .tc .grp,.tc .st,.tc .gob{background:#ffffffb0;border-color:#fff}.tc .fig{background:#f8fbff;border-color:#fff}.tc svg text{stroke:#f8fbff}
 html{color-scheme:dark}html.tc{color-scheme:light}.der{scrollbar-width:thin}
 header{color:#fff}
+
+/* el gráfico manda: controles en una línea fina, encabezado bajo y columna angosta */
+header{padding:9px max(18px,calc(1.8*var(--vw)));margin-top:10px;border-radius:22px;gap:6px 24px}
+.tit span{font-size:13px}.tit h1{font-size:clamp(22px,calc(2.2*var(--vw)),32px)}.cifra b{font-size:clamp(32px,calc(3.2*var(--vw)),48px)}.cifra div{font-size:14px}
+#aparte,#cerrar{min-width:40px;min-height:40px;font-size:20px}
+.cuerpo{grid-template-columns:minmax(0,1fr) 312px;gap:14px;padding-top:8px;padding-bottom:8px}
+.izq{gap:4px}.barra{gap:0 18px;padding:0 6px}
+.grp,.tc .grp{border:0;background:none;padding:0;gap:0;border-radius:0}.grp+.grp{border-left:1px solid #ffffff24;padding-left:14px}.tc .grp+.grp{border-left-color:#0d1b3d24}
+#opc{margin-left:auto;border-left:0}
+.grp button{min-height:28px;padding:0 8px;border-radius:8px;font:400 13px Roboto,Arial;color:#9FB4E8}.tc .grp button{color:#4c5b80}
+.grp button[aria-pressed=true]{background:#ffffff1a;color:#fff;font-weight:500}.tc .grp button[aria-pressed=true]{background:#004dff17;color:#0038c8}
+.fig{min-height:340px;border-radius:18px}
+.der{gap:6px}.st{padding:6px 12px;border-radius:13px}.st span{font-size:13px}.st b{font-size:18px}.st span{white-space:nowrap}.st small{font-size:12px}.gob{padding:8px 12px;border-radius:13px}.gr{grid-template-columns:104px minmax(0,1fr) 62px}
+.acc button{min-height:36px;font-size:13px;border-color:#48c3eb80}
+footer{font-size:12px;line-height:1.35;gap:1px 18px;padding-bottom:10px}
+@media(pointer:coarse){.grp button{min-height:40px;padding:0 11px}#aparte,#cerrar{min-width:46px;min-height:46px}}
+html.angosto .cuerpo{grid-template-columns:minmax(0,1fr)}html.angosto #opc{margin-left:0}
+html.angosto body{height:auto}html.angosto .cuerpo{flex:none}html.angosto .fig{flex:none;height:min(62vh,420px)}html.angosto .der{overflow:visible}
 </style>
 </head>
 <body>
@@ -254,7 +272,7 @@ function pintar(animar) {
   if (mn0 < 0 && mx0 > 0 && !lg) g += `<line x1="${L}" x2="${W - Rr}" y1="${Y(0)}" y2="${Y(0)}" stroke="#DCE6FF" stroke-width="1.5"/>`;
   if (def.sinFechas) { const nT = Math.min(s.length - 1, W < 520 ? 3 : 6); for (let i = 0; i <= nT; i++) { const k = Math.round(i * (s.length - 1) / nT); g += `<text x="${X(s[k], k)}" y="${H - 10}" text-anchor="${k === 0 ? 'start' : k === s.length - 1 ? 'end' : 'middle'}">${esc(s[k].l || '')}</text>`; } }
   if (!def.sinFechas) { const nT = W < 520 ? 3 : 6; for (let i = 0; i <= nT; i++) { const t = t0 + sp * i / nT, d = new Date(t); g += `<text x="${xT(t)}" y="${H - 10}" text-anchor="${i === 0 ? 'start' : i === nT ? 'end' : 'middle'}">${esc(rango === 'hoy' ? d.toTimeString().slice(0, 5) : sp > 4e10 ? fM(d) : fD(d))}</text>`; } }
-  if (hit && !def.sinFechas && rango !== 'hoy') { let fila = 0; HITOS.forEach(([dd, n]) => { const t = +D(dd); if (t < t0 || t > t1) return; const x = xT(t); fila = (fila + 1) % 3; g += `<line x1="${x}" x2="${x}" y1="${T + 26}" y2="${H - B}" stroke="#F6D465" stroke-opacity=".55" stroke-dasharray="3 4"/><text class="hito" x="${x + 4}" y="${T + 40 + fila * 15}">${esc(n)}</text>`; }); }
+  if (hit && !def.sinFechas && rango !== 'hoy') { let fila = 0; HITOS.forEach(([dd, n]) => { const t = +D(dd); if (t < t0 || t > t1) return; const x = xT(t); fila = (fila + 1) % 3; g += `<line x1="${x}" x2="${x}" y1="${T + 26}" y2="${H - B}" stroke="#F6D465" stroke-opacity=".55" stroke-dasharray="3 4"/><text class="hito" x="${x + n.length * 6.4 > W - Rr ? x - 4 : x + 4}" y="${T + 40 + fila * 15}"${x + n.length * 6.4 > W - Rr ? ' text-anchor="end"' : ''}>${esc(n)}</text>`; }); }
   const pts = s.map((p, i) => [X(p, i), Y(p.v)]), ln = 'M' + pts.map((q) => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L'), l = pts[pts.length - 1];
   g += `<path id="ar" d="${ln} L${l[0]} ${H - B} L${pts[0][0]} ${H - B} Z" fill="#48C3EB" fill-opacity=".16"/><path id="ln" d="${ln}" fill="none" stroke="#48C3EB" stroke-width="2.5" stroke-linejoin="round"/>`;
   if (mm) { const n = def.diario ? 30 : 3, m = s.map((p, i) => i < n - 1 ? null : s.slice(i - n + 1, i + 1).reduce((a, b) => a + b.v, 0) / n); const mp = m.map((v, i) => v == null ? null : [pts[i][0], Y(v)]).filter(Boolean); if (mp.length > 1) g += `<path d="M${mp.map((q) => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L')}" fill="none" stroke="#F794C5" stroke-width="2"/><text x="${W - Rr}" y="${mp[mp.length - 1][1] - 10}" text-anchor="end" style="fill:#F794C5">media ${n} ${def.diario ? 'días' : 'meses'}</text>`; }
