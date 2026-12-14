@@ -632,7 +632,7 @@ function pintarSeg() {
         /* la etiqueta va del lado libre: afuera, o adentro si ahí la línea hace un valle o un pico */
         let arriba = v >= w.med[o][key]; const giro = (d) => (a == null || (a - v) * d > 0.35) && (z == null || (z - v) * d > 0.35) && !(a == null && z == null);
         if (lejos && giro(arriba ? 1 : -1)) arriba = !arriba;
-        const sube = arriba ? 1 : -1, dx = (z != null && (z - v) * sube > 0.6 ? -14 : 0) + (a != null && (a - v) * sube > 0.6 ? 14 : 0);
+        const sube = arriba ? 1 : -1, corre = (w) => (w != null && Math.abs(w - v) < 0.3 ? 7 : 14), dx = (z != null && (z - v) * sube > 0.6 ? -corre(a) : 0) + (a != null && (a - v) * sube > 0.6 ? corre(z) : 0);
         h += (ult ? `<circle class="on1" cx="${X(i)}" cy="${y}" r="9" fill="${c}"></circle>` : '') + `<circle class="pt" cx="${X(i)}" cy="${y}" r="${ult ? 10 : 7.5}" stroke="${c}"${ult ? ` style="fill:${c}"` : ''}></circle>`
           + (num ? `<text class="vl" x="${X(i) + dx}" y="${arriba ? y - 22 : y + 40}" text-anchor="middle" fill="${c}">${nf(v, 1)}</text>` : ''); });
       h += (num ? `<text class="fc" x="${X(i)}" y="${H - 10}" text-anchor="middle">${esc(w.corte)}</text>` : '') + '</g>'; });
