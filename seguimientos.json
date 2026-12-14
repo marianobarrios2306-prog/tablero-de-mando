@@ -17,11 +17,11 @@
   "url": "https://datos.gob.ar/dataset/sspm-asalariados-registrados-sector-privado-por-provincia"
  },
  "imagen": {
-  "corte": "Datos al 30 de noviembre",
+  "corte": "Datos al 7 de diciembre",
   "n": 19,
   "kicillof": {
-   "pos": 39.0,
-   "neg": 52.4,
+   "pos": 39.1,
+   "neg": 52.2,
    "rango_neg": [
     49.0,
     59.0
@@ -55,8 +55,8 @@
    },
    {
     "c": "AtlasIntel / Bloomberg",
-    "k": 54.0,
-    "m": 62.0
+    "k": 52.0,
+    "m": 61.0
    },
    {
     "c": "QSocial (QMonitor)",
@@ -65,7 +65,7 @@
    },
    {
     "c": "Pulso Research",
-    "k": 52.0,
+    "k": 52.2,
     "m": 58.7
    },
    {
