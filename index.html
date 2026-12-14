@@ -295,6 +295,78 @@ html.im{background:#dfeaff}html.im body{background:transparent}
 .entra .pv .br{animation:crece .8s .35s cubic-bezier(.2,.8,.2,1) both}.entra .pv .br[style*="left:50%"]{transform-origin:left}.entra .pv .br[style*="right:50%"]{transform-origin:right}@keyframes crece{from{transform:scaleX(0)}}
 .entra .mr .trk{animation:crece .8s .4s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
 @media (prefers-reduced-motion:reduce){#luz i,.img header::after,.vg .on1,.entra,.entra *{animation:none!important}.vg *{transition:none!important}}
+
+/* ---- tablero económico: mismo estilo vidrio animado que el de imagen y el de provincias (claro y oscuro) ---- */
+html.ec{--vb:#0e1a40c2;--vl:#ffffff24;--vs:0 12px 32px #00051e73;--ln:#ffffff17;--hv:#ffffff14;background:#060b1c}html.ec body{background:transparent}
+html.ec.tc{--vb:#ffffffb0;--vl:#fff;--vs:0 10px 30px #2a55b41f;--ln:#0d1b3d17;--hv:#004dff14;background:#dfeaff}html.ec.tc body{background:transparent}
+.ec #stage,.ec.tc #stage{background:transparent}
+.ec #luz{display:block;position:fixed;inset:-20vmax;z-index:-1;pointer-events:none}
+.ec:not(.tc) #luz i:nth-child(1){background:radial-gradient(closest-side,#1a44b8,transparent);opacity:.62}
+.ec:not(.tc) #luz i:nth-child(2){background:radial-gradient(closest-side,#0b6088,transparent);opacity:.55}
+.ec:not(.tc) #luz i:nth-child(3){background:radial-gradient(closest-side,#4a2f9c,transparent);opacity:.42}
+.ec header{height:84px;margin:12px 20px 0;border-radius:26px;background:linear-gradient(115deg,#002a9e,#004dff 62%,#48c3eb);box-shadow:0 14px 34px #0018664d;position:relative;overflow:hidden}
+.ec header>*{position:relative}
+.ec header::after{content:"";position:absolute;top:-60%;left:0;width:240px;height:220%;background:linear-gradient(90deg,transparent,#ffffff2e,transparent);transform:translateX(-400px) rotate(14deg);animation:brillo 11s ease-in-out infinite;pointer-events:none}
+.ec .brand b{font-size:36px}.ec #ult{background:#001a6666;border:1px solid #ffffff38;border-radius:22px}.ec #ult.alerta{background:#E0245E}.ec #ultTag,.ec #ultIr{border-radius:12px}
+.ec .sep{border-color:#ffffff66}.ec #tema{border:1px solid #ffffff80}
+.ec #vivo,.ec #actu{background:#001a6659;border:1px solid #ffffff2e;border-radius:22px;padding:7px 20px}.ec #vivo span,.ec #actu span{color:#fff}
+.ec #giro{height:4px;margin:8px 46px 0;border-radius:4px;background:var(--ln);overflow:hidden}.ec #giro i{height:4px;border-radius:4px;transition:width 1s linear}.ec #giro i.cero{transition:none}
+.ec footer,.ec.tc footer{height:46px;margin:0 20px 12px;border:1px solid var(--vl);border-radius:23px;background:var(--vb)}.ec footer>b{height:46px}
+.ec #tk span,.ec.tc #tk span{border-color:var(--vl)}.ec.tc #tk span{border-color:#0d1b3d1f}
+.ec #mkt,.ec.tc #mkt{height:132px;background:none;border:0;padding:10px 20px 4px;gap:12px}
+.ec .m,.ec.tc .m,.ec .bk,.ec.tc .bk{background:var(--vb);border:1px solid var(--vl);box-shadow:var(--vs)}
+.ec .m{border-radius:20px;padding:9px 16px}.ec .bk{border-radius:22px}
+.ec .m.on{border-color:#E0245E}
+.ec .m[data-id]:hover,.ec .m[data-id]:focus-visible{border-color:#48C3EB;transform:translateY(-3px)}
+.ec #macro{padding:10px 20px 12px;gap:12px}
+.ec .bkh,.ec.tc .bkh{background:none;padding:9px 18px 1px}.ec .bkh h2{color:#fff;font-size:24px}.ec.tc .bkh h2{color:#0d1b3d}
+.ec .bkh h2 em,.ec.tc .bkh h2 em{background:linear-gradient(135deg,#004dff,#48c3eb);color:#fff;border-radius:10px}
+.ec .bkh span{color:#9FB4E8}.ec.tc .bkh span{color:#4c5b80}
+.ec .rows{padding:0 12px 7px}.ec .rw,.ec.tc .rw{border-bottom-color:var(--ln);border-radius:10px;transition:background .2s}
+.ec .rw:hover,.ec .rw:focus-visible,.ec.tc .rw:hover,.ec.tc .rw:focus-visible{background:var(--hv)}
+.ec .rw.nuevo{box-shadow:none}.ec .rw.nuevo .rn b::after{content:"";display:inline-block;width:9px;height:9px;margin-left:8px;border-radius:50%;background:#F6D465;vertical-align:2px}
+.ec.tc .rn small,.ec.tc .m .n i{color:#4c5b80}
+.ec #intl{padding:12px 20px;gap:14px}
+.ec .ik{background:var(--vb);border-radius:24px;box-shadow:var(--vs)}.ec.tc .ik{border-color:#fff}
+.ec .ikh{border-bottom:0}.ec .ht,.ec .pn{border-radius:16px}.ec .pba,.ec .pond{border-radius:18px}
+.ec.tc .ht,.ec.tc .pn{background:#ffffff8c}.ec .tr,.ec.tc .tr{border-bottom-color:var(--ln)}
+.ec.tc .pill{background:linear-gradient(90deg,#2ec4b659,#0b87961f 60%,transparent)}.ec.tc .pba .pt{color:#0067B8}.ec.tc .ci{color:#0B7A74}
+.ec.tc .br .trk::before{border-color:#0d1b3d40}
+.ec #det{border-radius:22px}.ec #det.full{border-radius:0}.ec:not(.tc) #det{background:#0a1230}.ec.tc #det{background:#eaf1ff}
+.ec .m{grid-template-columns:max-content minmax(0,1fr)}.ec .m svg{width:100%;max-width:110px;justify-self:end}
+.ec #mkt,.ec.tc #mkt{height:126px}.ec .rn{line-height:1.08}.ec .rw{grid-template-columns:minmax(0,1fr) auto 122px 92px}
+.ec.tc .ne2{color:#5A6B90}.ec.tc .rw.nuevo .rn b::after{background:#E8A400}
+/* entrada: una vez por pantalla; delays escalonados por tarjeta */
+.ec .entra :is(.m,.bk,.ik){animation:sube .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--o,0)*55ms)}
+.ec .entra .sl{stroke-dasharray:1;animation:traza 1.3s calc(.3s + var(--o,0)*55ms) cubic-bezier(.5,.1,.3,1) both}
+.ec .entra :is(.sa,.sc){animation:aparece .5s calc(1.15s + var(--o,0)*55ms) both}
+.ec .entra .br .trk i{animation:crece .8s calc(.45s + var(--o,0)*55ms) cubic-bezier(.2,.8,.2,1) both;transform-origin:right}.ec .entra .br .trk i[style^="left:50%;"]{transform-origin:left}
+.ec .m .sc2{transform-box:fill-box;transform-origin:center;animation:onda 2.4s ease-out infinite}
+/* cotización que cambió desde la lectura anterior */
+.ec .m.movio .v{animation:movio 1.8s ease-out}@keyframes movio{0%,35%{color:#F6D465;transform:translateY(-3px)}100%{transform:none}}.ec.tc .m.movio .v{animation-name:movioc}@keyframes movioc{0%,35%{color:#004dff;transform:translateY(-3px)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.ec header::after,.ec .sc2,.ec .m.movio .v,.ec .entra *{animation:none!important}.ec #giro i,.ec .m,.ec .rw{transition:none!important}}
+/* pantalla 1 con el diseño de la internacional: encabezado de color con ícono, reflejos e ícono por indicador */
+.ec .bk,.ec .m{--a1:#0B49E0;--a2:#062C8F;--bd:rgba(110,155,255,.45);--tn:72,195,235;--ti:#8fdcf5}
+.ec .bk.k2,.ec .m.k2{--a1:#0B8796;--a2:#064A62;--bd:rgba(46,196,182,.5);--tn:46,196,182;--ti:#7FE3D6}
+.ec .bk.k3,.ec .m.k3{--a1:#4B3BD6;--a2:#22197A;--bd:rgba(150,135,255,.5);--tn:150,135,255;--ti:#c4baff}
+.ec.tc .bk,.ec.tc .m{--ti:#0057d9}.ec.tc :is(.bk,.m).k2{--ti:#0B7A74}.ec.tc :is(.bk,.m).k3{--ti:#4B3BD6}
+.ec .bk,.ec.tc .bk,.ec .m,.ec.tc .m{border-color:var(--bd);background:radial-gradient(90% 75% at 100% 0,rgba(var(--tn),.2),transparent 70%),radial-gradient(70% 60% at 0 100%,rgba(var(--tn),.1),transparent 70%),var(--vb)}
+.ec .m{box-shadow:var(--vs),inset 0 1px 0 #ffffff30}.ec .m.on{border-color:#E0245E}
+.ec .bkh,.ec.tc .bkh{position:relative;overflow:hidden;background:linear-gradient(100deg,var(--a1),var(--a2));padding:4px 16px 4px 12px;gap:12px}
+.ec .bkh h2,.ec.tc .bkh h2{color:#fff;font-size:25px}.ec .bkh span.fq,.ec.tc .bkh span.fq{color:#DCE6FF}
+.ec .bkh .ico{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #ffffff8c;background:#ffffff1a;color:#fff}.ec .bkh .ico svg{width:22px;height:22px}
+.ec .ikh{position:relative;overflow:hidden}
+/* reflejo: luz fija arriba y un brillo que cruza al entrar */
+.ec :is(.bkh,.ikh)::before{content:"";position:absolute;inset:0 0 52%;background:linear-gradient(#ffffff2b,#ffffff08);pointer-events:none}
+.ec :is(.bkh,.ikh)::after{content:"";position:absolute;top:-60%;left:0;width:110px;height:220%;background:linear-gradient(90deg,transparent,#ffffff4d,transparent);transform:translateX(-260px) rotate(14deg);pointer-events:none}
+.ec .entra :is(.bkh,.ikh)::after{animation:brillo2 1.5s calc(.5s + var(--o,0)*70ms) ease-in-out both}@keyframes brillo2{to{transform:translateX(900px) rotate(14deg)}}
+.ec .rw{grid-template-columns:30px minmax(0,1fr) auto 108px 80px;column-gap:10px}.ec .rw svg.sp{width:80px}
+.ec .rw .ci,.ec.tc .rw .ci,.ec .m .ci{width:30px;height:30px;color:var(--ti);background:rgba(var(--tn),.16);border:1px solid rgba(var(--tn),.45)}
+.ec .rw .ci svg,.ec .m .ci svg{width:20px;height:20px;max-width:none;grid-area:auto}
+.ec .m .n{align-items:center}.ec .m .n>span:first-child{display:flex;align-items:center;gap:8px;white-space:nowrap}.ec .m .ci{width:26px;height:26px}.ec .m .ci svg{width:17px;height:17px}
+.ec .rows{padding:2px 10px 5px}
+@media (prefers-reduced-motion:reduce){.ec :is(.bkh,.ikh)::after{animation:none!important}}
+.ec.tc .bkh .ico,.ec .bkh .ico{color:#fff}
 </style>
 </head>
 <body>
@@ -354,12 +426,14 @@ function spark(a, W, H, col) {
   const mn = Math.min(...a), mx = Math.max(...a), r = (mx - mn) || 1;
   const p = a.map((v, k) => [3 + k * ((W - 6) / (a.length - 1)), H - 4 - ((v - mn) / r) * (H - 10)]);
   const ln = 'M' + p.map((q) => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L'), l = p[p.length - 1];
-  return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${ln} L${W - 3} ${H} L3 ${H} Z" fill="#004DFF" fill-opacity=".45"/><path d="${ln}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${l[0]}" cy="${l[1]}" r="4" fill="${col}"/></svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><path class="sa" d="${ln} L${W - 3} ${H} L3 ${H} Z" fill="#004DFF" fill-opacity=".45"/><path class="sl" pathLength="1" d="${ln}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/><circle class="sc2" cx="${l[0]}" cy="${l[1]}" r="4" fill="${col}" opacity="0"/><circle class="sc" cx="${l[0]}" cy="${l[1]}" r="4" fill="${col}"/></svg>`;
 }
 const colOf = (g) => g > 0 ? '#48C3EB' : g < 0 ? '#F794C5' : '#AFC2F0';
 const clsOf = (g) => g > 0 ? 'up' : g < 0 ? 'dn' : 'ne';
 async function J(url, bust) { const r = await fetch(url + (bust ? (url.includes('?') ? '&' : '?') + 't=' + Date.now() : ''), { cache: 'no-store' }); if (!r.ok) throw new Error(r.status); return r.json(); }
 
+/* escribe solo si cambió algo; si la pantalla está entrando, espera a que termine */
+function pon(el, html) { if (el._h === html) return; if (el._h && el.closest('.entra')) { el._p = html; return; } el._h = html; el._p = null; el.innerHTML = html; }
 /* ---- mercado en vivo, directo desde el navegador ---- */
 async function mercado() {
   const tareas = {
@@ -414,7 +488,10 @@ function pintarMercado() {
     { id: 'gd30', n: 'Bono GD30 (USD)', v: 'US$ ' + nf(gd.c, 2), d: `${sgn(gd.pct_change, 2)} % hoy`, g: Math.sign(gd.pct_change || 0), s: col('gd30'), on: al.includes('GD30'), i: 'data912' },
     { id: 'panel', n: 'Acciones líderes', v: sgn(pl.pct, 2) + ' %', d: `promedio de ${pl.n || 0} acciones`, g: Math.sign(pl.pct || 0), s: col('panel'), on: al.includes('panel'), i: 'data912' }
   ];
-  $('mkt').innerHTML = cards.map((c) => `<div class="m${c.on ? ' on' : ''}" data-id="${c.id}" tabindex="0" role="button" aria-label="Abrir ${esc(c.n)}"><div class="n"><span>${esc(c.n)}</span><i>${esc(c.i)}</i></div><span class="v">${esc(c.v)}</span>${spark(c.s, 110, 48, colOf(c.g))}<span class="d ${clsOf(c.g)}">${esc(c.d)}</span></div>`).join('');
+  const prev = pintarMercado.v || {}, estreno = !pintarMercado.v && cards.some((c) => /\d/.test(c.v)); if (estreno || pintarMercado.v) pintarMercado.v = Object.fromEntries(cards.map((c) => [c.id, c.v]));
+  if (estreno) { $('mkt')._p = null; $('mkt').classList.add('entra'); setTimeout(() => $('mkt').classList.remove('entra'), 2600); }
+  $('mkt').innerHTML = cards.map((c, o) => `<div style="--o:${o}" class="m k${{ rp: 1, gd30: 3, panel: 3 }[c.id] || 2}${c.on ? ' on' : ''}${prev[c.id] && prev[c.id] !== c.v ? ' movio' : ''}" data-id="${c.id}" tabindex="0" role="button" aria-label="Abrir ${esc(c.n)}"><div class="n"><span><span class="ci">${ic(ICO_MK[c.id])}</span>${esc(c.n)}</span><i>${esc(c.i)}</i></div><span class="v">${esc(c.v)}</span>${spark(c.s, 110, 48, colOf(c.g))}<span class="d ${clsOf(c.g)}">${esc(c.d)}</span></div>`).join('');
+  if (estreno && !QUIETO) document.querySelectorAll('#mkt .v').forEach(contarTxt);
 }
 
 /* ---- BCRA: inflación y reservas en vivo sobre macro.json ---- */
@@ -458,6 +535,49 @@ const ICO = { globo: '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx
   balanza: '<path d="M12 4v16M7.5 20h9M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
   cambio: '<path d="M4 8.5h14l-3.5-3.5M20 15.5H6l3.5 3.5"/>',
   sube: '<path d="M6 18L18 6M9 6h9v9"/>', baja: '<path d="M18 6L6 18M6 9v9h9"/>', red: '<circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><circle cx="12" cy="12" r="1.8"/><path d="M7.4 12h2.8M13.6 11l3.3-3.6M13.6 13l3.3 3.6"/>' };
+/* íconos de línea de la pantalla 1 (mismo trazo que los de la internacional) */
+Object.assign(ICO, {
+  barras: '<path d="M3 20h18M5 20v-8h3.5v8M10.3 20V5h3.5v15M15.5 20v-11H19v11"/>',
+  linea: '<path d="M4 4v16h16"/><path d="M7 15.5l4-5 3.5 2.5 5-6.5"/>',
+  pulso: '<path d="M3 12h4l3-7 4 14 3-7h4"/>',
+  billete: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v5M18 9.5v5"/>',
+  persona: '<circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/>',
+  grupo: '<circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c0-3.6 2.6-5.5 6-5.5s6 1.9 6 5.5"/><path d="M15.5 5.6a3.2 3.2 0 0 1 0 5.8M17.5 14.4c2.2.7 3.5 2.5 3.5 5.1"/>',
+  persona_no: '<circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c0-4 2.8-6 6.5-6 2 0 3.7.6 4.9 1.8M17 9l4 4M21 9l-4 4"/>',
+  persona_si: '<circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c0-4 2.8-6 6.5-6 2 0 3.7.6 4.9 1.8M15.8 11.2l2 2 3.7-4"/>',
+  etiqueta: '<path d="M3.5 11.5v-8h8l9 9-8 8z"/><circle cx="8" cy="8" r="1.5"/>',
+  calendario: '<rect x="4" y="5" width="16" height="15.5" rx="2"/><path d="M4 10h16M8.5 3v4M15.5 3v4M8 14h2M14 14h2M8 17h2"/>',
+  canasta: '<path d="M3.5 10h17l-2 10h-13z"/><path d="M7.5 10l3.5-6M16.5 10L13 4M9.5 13.5v3M14.5 13.5v3"/>',
+  billetera: '<path d="M4 7.5h14.5V19H4zM4 7.5L15 4v3.5"/><path d="M20.5 11.2h-4a2 2 0 0 0 0 4h4z"/>',
+  banco: '<path d="M3 9.5l9-5.5 9 5.5zM5.5 9.5V18M10 9.5V18M14 9.5V18M18.5 9.5V18M3 20.5h18"/>',
+  recibo: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+  monedas: '<ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6"/>',
+  porciento: '<path d="M6 18L18 6"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/>',
+  torta: '<path d="M11 4.5a8.2 8.2 0 1 0 8.5 8.5H11z"/><path d="M14.5 3.5a7 7 0 0 1 6 6h-6z"/>',
+  documento: '<path d="M6 3h8.5L19 7.5V21H6zM14.5 3v4.5H19M9 12h7M9 16h7"/>',
+  documento_no: '<path d="M6 3h8.5L19 7.5V21H6zM14.5 3v4.5H19M10 12l5 5M15 12l-5 5"/>',
+  caja: '<rect x="4" y="4" width="16" height="15" rx="2"/><circle cx="12" cy="11.5" r="3.5"/><path d="M12 8v1.5M12 13.5V15M8.5 11.5H10M14 11.5h1.5M7 19v2M17 19v2"/>',
+  maletin: '<rect x="3.5" y="8" width="17" height="11.5" rx="2"/><path d="M9 8V5h6v3M3.5 13h17M12 12v2.5"/>',
+  casa: '<path d="M3 11.5L12 4l9 7.5M6 10v10h12V10M10 20v-6h4v6"/>',
+  gini: '<path d="M4 4v16h16V4"/><path d="M4 20L20 4M4 20c9 0 15-6 16-16"/>',
+  fabrica: '<path d="M3 20.5V10.5l5.5 4v-4l5.5 4V4h5.5v16.5zM7 17.5h2M12 17.5h2"/>',
+  grua: '<path d="M7 21V4h13M7 9l5-5M3.5 21h7M17 4v5M14 9h6v5h-6z"/>',
+  tarjeta: '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M6.5 15h4"/>',
+  engranaje: '<circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.8"/><path d="M12 3v3.5M12 17.5V21M3 12h3.5M17.5 12H21M5.6 5.6l2.5 2.5M15.9 15.9l2.5 2.5M5.6 18.4l2.5-2.5M15.9 8.1l2.5-2.5"/>',
+  escudo: '<path d="M12 3l7.5 3v5.5c0 4.7-3.2 8-7.5 9.5-4.3-1.5-7.5-4.8-7.5-9.5V6z"/><path d="M12 8v4.5M12 15.8v.2"/>',
+  dolar: '<circle cx="12" cy="12" r="9"/><path d="M15 9.3c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .8-3 2.1 0 3 6.2 1.5 6.2 4.4 0 1.3-1.3 2.1-3.2 2.1-1.4 0-2.6-.5-3.2-1.6M12 6v12"/>',
+  velas: '<path d="M7.5 3.5V7M7.5 15v5M5 7h5v8H5zM16.5 4v4.5M16.5 17v3.5M14 8.5h5V17h-5z"/>' });
+const ICO_BK = { A: 'barras', B: 'etiqueta', C: 'banco', D: 'documento', E: 'globo', F: 'maletin', G: 'grupo', H: 'grua', I: 'barco' };
+const ICO_MK = { rp: 'escudo', ccl: 'dolar', mep: 'dolar', blue: 'dolar', may: 'dolar', gd30: 'documento', panel: 'velas' };
+const ICO_IT = { 'Crecimiento del PBI': 'linea', 'EMAE': 'pulso', 'PBI nominal': 'billete', 'PBI per cápita': 'persona',
+  'Inflación mensual': 'etiqueta', 'Inflación interanual': 'calendario', 'Canasta básica total': 'canasta', 'Salario real': 'billetera',
+  'Resultado primario': 'balanza', 'Resultado financiero': 'banco', 'Gasto primario': 'recibo', 'Recaudación (ARCA)': 'monedas', 'Presión tributaria': 'porciento',
+  'Deuda bruta / PBI': 'torta', 'Deuda bruta en dólares': 'documento', 'Deuda en moneda extranjera': 'cambio', 'Vencimientos 2027': 'calendario',
+  'Reservas brutas': 'caja', 'Reservas netas': 'oro', 'Saldo comercial': 'balanza', 'Cuenta corriente': 'globo',
+  'Desempleo': 'persona_no', 'Tasa de actividad': 'grupo', 'Tasa de empleo': 'persona_si', 'Empleo privado registrado': 'maletin', 'Informalidad': 'documento_no',
+  'Pobreza (personas)': 'casa', 'Indigencia': 'canasta', 'Coeficiente de Gini': 'gini',
+  'Inversión bruta fija': 'fabrica', 'Crédito privado / PBI': 'tarjeta', 'Productividad laboral': 'engranaje',
+  'Exportaciones': 'sube', 'Importaciones': 'baja', 'Exportaciones / PBI': 'torta' };
 const ic = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k] || ''}</svg>`;
 /* banderas simplificadas, dibujadas (no dependen de emojis) */
 const FLAG = { BR: '<rect width="24" height="24" fill="#009C3B"/><path d="M12 4.5L21.5 12 12 19.5 2.5 12z" fill="#FFDF00"/><circle cx="12" cy="12" r="4.3" fill="#002776"/><path d="M7.9 11.3c2.8-.6 5.6-.2 8.1 1.1" stroke="#fff" stroke-width=".9" fill="none"/>',
@@ -530,7 +650,7 @@ function pintarIntl() {
       <div class="pba"><div class="cab">${silueta}<div><b>Provincia de Buenos Aires</b><small>Exportaciones ${esc(pb.periodo || '')}</small></div></div>
         <strong>USD ${nf(pb.expo, 0)} M</strong><hr><small>Participación en el total del país</small><span class="pt">${nf(pb.part, 1)} %</span><small>de USD ${nf(pb.total, 0)} M · INDEC, origen provincial de las exportaciones</small></div></div>
     <div class="nota">INDEC, Intercambio Comercial Argentino (cuadros 3, 4, 5 y 7) y origen provincial de las exportaciones. Precio y cantidad: índices del ICA.</div></div></section>`;
-  $('intl').innerHTML = colJ + colK + colL;
+  pon($('intl'), [colJ, colK, colL].map((c, o) => c.replace('<section ', `<section style="--o:${o * 2}" `)).join(''));
   const f = intl.actualizado.split('-'); if (!IMAGEN) $('actuF').textContent = `${+f[2]} ${['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'][+f[1] - 1]} ${f[0]}`;
 }
 function pintarMacro() {
@@ -538,8 +658,8 @@ function pintarMacro() {
   const sw = 92;
   const corto = (i) => i.ch != null ? i.ch : String(i.c || '').split(' · ')[0].replace(/ (vs|en un) .*$/, '').trim();
   const per = (p) => String(p || '').replace(' · BCRA', '').replace(' · SIPA', '').replace('2.º trim.', '2T').replace('1.er trim.', '1T').replace('1.er sem.', '1S').replace('2.º sem.', '2S').replace(' · prelim.', '').replace(' · estim.', '');
-  $('macro').innerHTML = macro.bloques.map((b) => `<section class="bk"><div class="bkh"><h2><em>${esc(b.l)}</em>${esc(b.nombre)}</h2><span>${esc(b.freq)}</span></div><div class="rows">${b.items.map((i0) => { const i = aplicarBCRA(i0), no = i.v === '—';
-    return `<div class="rw${i.nuevo ? ' nuevo' : ''}" data-id="${esc('m:' + i.n)}" tabindex="0" role="button" aria-label="Abrir ${esc(i.n)}" title="${esc(i.c)} · próximo dato ${esc(i.px || '—')}"><div class="rn"><b>${esc(i.nc || i.n)}</b><small>${esc(per(i.p))}</small></div><span class="rv${no ? ' no' : ''}">${esc(i.v)}</span><span class="rc ${clsOf(i.g)}">${esc(corto(i))}</span>${spark(i.s, sw, 32, colOf(i.g))}</div>`; }).join('')}</div></section>`).join('');
+  pon($('macro'), macro.bloques.map((b, o) => `<section class="bk k${o % 3 + 1}" style="--o:${o + 2}"><div class="bkh"><span class="ico">${ic(ICO_BK[b.l] || 'barras')}</span><h2>${esc(b.nombre)}</h2><span class="fq">${esc(b.freq)}</span></div><div class="rows">${b.items.map((i0) => { const i = aplicarBCRA(i0), no = i.v === '—';
+    return `<div class="rw${i.nuevo ? ' nuevo' : ''}" data-id="${esc('m:' + i.n)}" tabindex="0" role="button" aria-label="Abrir ${esc(i.n)}" title="${esc(i.c)} · próximo dato ${esc(i.px || '—')}"><span class="ci">${ic(ICO_IT[i.n] || 'linea')}</span><div class="rn"><b>${esc(i.nc || i.n)}</b><small>${esc(per(i.p))}</small></div><span class="rv${no ? ' no' : ''}">${esc(i.v)}</span><span class="rc ${clsOf(i.g)}">${esc(corto(i))}</span>${spark(i.s, sw, 32, colOf(i.g)).replace('<svg', '<svg class="sp"')}</div>`; }).join('')}</div></section>`).join(''));
   if (!IMAGEN) $('pie').textContent = 'macro validado al ' + macro.actualizado.split('-').reverse().join('/') + ' · mercado en vivo';
 }
 
@@ -657,6 +777,13 @@ function corteOn(i) { document.querySelectorAll('#p4 .cx').forEach((e) => e.clas
   document.querySelectorAll('#p4 .gu').forEach((e) => { e.classList.toggle('ver', i != null); if (i != null) e.style.transform = `translateX(${pintarSeg.X(i)}px)`; }); }
 if (IMAGEN && !QUIETO) { let k = -6; setInterval(() => { if (pant !== 4 || !pintarSeg.S) { k = -6; return; } if (Date.now() - (pintarSeg.mouse || 0) < 4000) return;
   const n = pintarSeg.S.length; k++; if (k >= 0 && k < n) corteOn(k); else if (k === n + 1) corteOn(null); else if (k > n + 18) k = -1; }, 900); }
+/* cifras de un texto con unidad: suben hasta el valor publicado y quedan con el texto original */
+function contarTxt(el) { const txt = el.textContent, m = txt.match(/\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?/); if (!m) return;
+  const v = +m[0].replace(/\./g, '').replace(',', '.'), d = (m[0].split(',')[1] || '').length, t0 = performance.now();
+  const p = (t) => { const x = Math.min(1, Math.max(0, (t - t0) / 1200)), e = 1 - Math.pow(1 - x, 4); el.textContent = x < 1 ? txt.replace(m[0], nf(v * (.82 + .18 * e), d)) : txt; if (x < 1) requestAnimationFrame(p); }; requestAnimationFrame(p); }
+function entrarEco(n) { if (entrarEco.n === n) return; entrarEco.n = n; const e = $('p' + n); document.querySelectorAll('.scr.entra').forEach(finEco); e.classList.add('entra'); clearTimeout(entrarEco.t); entrarEco.t = setTimeout(() => finEco(e), 2600);
+  if (!QUIETO) e.querySelectorAll('.rv,.m .v,.ht strong,.tr .vv,.pond strong,.pba strong,.pba .pt').forEach(contarTxt); }
+function finEco(e) { e.classList.remove('entra'); ['macro', 'intl'].forEach((k) => { const x = $(k); if (x._p && e.contains(x)) { const h = x._p; x._p = null; pon(x, h); } }); }
 function entrar(id) { if (!IMAGEN) return; const e = $(id); e.classList.remove('entra'); void e.offsetWidth; e.classList.add('entra'); clearTimeout(entrar.t); entrar.t = setTimeout(() => e.classList.remove('entra'), 4200);
   if (id === 'p4') e.querySelectorAll('[data-v]').forEach((x) => contar(x, +x.dataset.v, 1)); }
 /* botón de descarga: el informe del monitor en PDF, con la fecha de corte que tiene el archivo */
@@ -686,6 +813,7 @@ function mostrar(n) {
   if (n === 3) pintarIntl();
   if (n === 2) { pintarP2(); entrar('p2'); }
   if (n === 4) { pintarSeg(); entrar('p4'); }
+  if (!IMAGEN) entrarEco(n);
   pintarCabecera();
 }
 addEventListener('keydown', (e) => { if (det) { if (e.key === 'Escape') cerrarDet(); return; } if (IMAGEN) { if (e.key === '1') mostrar(2); else if (e.key === '2') mostrar(4); return; } if (e.key === '1') mostrar(1); else if (e.key === '2') mostrar(3); else if (e.key === ' ') mostrar(SIG[pant]); else if (e.key === 't' || e.key === 'T') cambiarTema(); });
@@ -697,7 +825,7 @@ function tic() {
     $('proxN').textContent = 'Próximo dato · ' + macro.proximo.nombre; $('proxT').textContent = ms ? 'en ' + (d ? d + ' d ' : '') + h + ' h ' + p(m) + ' min' : 'hoy'; }
   if (live.hora) { const s = Math.round((n - live.hora) / 1000), viejo = s > 180; $('dot').className = 'dot' + (viejo ? ' viejo' : ''); $('frescura').textContent = viejo ? `sin conexión hace ${Math.round(s / 60)} min` : `en vivo · hace ${s} s`; }
   if (det) tGiro = Date.now();
-  const fr = Math.min(1, (Date.now() - tGiro) / 30000); $('giroI').style.width = (FIJA || IMAGEN ? 0 : fr * 100) + '%';
+  const fr = Math.min(1, (Date.now() - tGiro) / 30000); $('giroI').classList.toggle('cero', fr < .04); $('giroI').style.width = (FIJA || IMAGEN ? 0 : fr * 100) + '%';
   if (!FIJA && !IMAGEN && fr >= 1) mostrar(recientes(10).length > 0 ? 1 : SIG[pant]);
 }
 async function archivos() {
@@ -745,6 +873,7 @@ $('full').addEventListener('click', pantallaCompleta);
 addEventListener('keydown', (e) => { if ((e.key === 'f' || e.key === 'F') && !det) pantallaCompleta(); });
 $('ult').addEventListener('click', irNota); $('ult').addEventListener('keydown', (e) => { if (e.key === 'Enter') irNota(); });
 addEventListener('message', (e) => { if (e.data && e.data.tablero === 'cerrar') cerrarDet(); });
+if (!IMAGEN) document.documentElement.classList.add('ec');
 if (IMAGEN) { document.documentElement.classList.add('im'); document.title = 'Seguimiento de imagen'; document.querySelector('.brand b').textContent = 'Seguimiento de imagen'; $('proxN').parentElement.style.display = 'none';
   $('actu').firstElementChild.textContent = 'Encuestas al'; $('otro').href = './'; $('otro').textContent = 'Tablero de mando ↗'; }
 archivos().then(() => { mostrar(pant); if (!IMAGEN) { mercado(); cargarBCRA(); } });
