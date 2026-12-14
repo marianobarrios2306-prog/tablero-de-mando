@@ -808,7 +808,7 @@ function mostrar(n) {
   pant = n; tGiro = Date.now();
   $('p1').classList.toggle('on', n === 1); $('p2').classList.toggle('on', n === 2); $('p3').classList.toggle('on', n === 3); $('p4').classList.toggle('on', n === 4); $('stage').classList.toggle('img', IMAGEN); $('stage').classList.toggle('claro', n === 2 || n === 4); $('stage').classList.toggle('foto', n === 3 || IMAGEN);
   if (IMAGEN && seg) { $('actuF').textContent = seg.imagen.corte.replace(/^Datos al /i, ''); $('pie').textContent = 'encuestas y fichas provinciales'; }
-  $('sub').textContent = n === 1 ? 'Economía argentina en vivo' : n === 3 ? 'Economía internacional' : n === 4 ? 'Desde la primera medición' : 'Imagen política y provincias';
+  $('sub').textContent = IMAGEN ? 'Las encuestas se actualizan todos los lunes' : n === 1 ? 'Economía argentina en vivo' : n === 3 ? 'Economía internacional' : n === 4 ? 'Desde la primera medición' : 'Imagen política y provincias';
   document.querySelectorAll('#vistas [data-v]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.v === n));
   if (n === 3) pintarIntl();
   if (n === 2) { pintarP2(); entrar('p2'); }
