@@ -23,16 +23,16 @@
    "pos": 39.1,
    "neg": 52.2,
    "rango_neg": [
-    49.0,
-    59.0
+    49,
+    59
    ],
    "n": 13
   },
   "milei": {
    "pos": 35.9,
-   "neg": 58.0,
+   "neg": 58,
    "rango_neg": [
-    52.0,
+    52,
     64.1
    ],
    "n": 19
@@ -40,8 +40,8 @@
   "mano": [
    {
     "c": "Delfos",
-    "k": 49.0,
-    "m": 61.0
+    "k": 49,
+    "m": 61
    },
    {
     "c": "Zuban Córdoba",
@@ -55,13 +55,13 @@
    },
    {
     "c": "AtlasIntel / Bloomberg",
-    "k": 52.0,
-    "m": 61.0
+    "k": 52,
+    "m": 61
    },
    {
     "c": "QSocial (QMonitor)",
-    "k": 49.0,
-    "m": 57.0
+    "k": 49,
+    "m": 57
    },
    {
     "c": "Pulso Research",
@@ -80,8 +80,8 @@
    },
    {
     "c": "Zentrix",
-    "k": 54.0,
-    "m": 58.0
+    "k": 54,
+    "m": 58
    },
    {
     "c": "Giacobbe",
@@ -90,21 +90,481 @@
    },
    {
     "c": "D'Alessio IROL–Berensztein",
-    "k": 59.0,
-    "m": 62.0
+    "k": 59,
+    "m": 62
    },
    {
     "c": "Arena Pública",
-    "k": 50.0,
-    "m": 53.0
+    "k": 50,
+    "m": 53
    },
    {
     "c": "Proyección Consultores",
-    "k": 55.0,
+    "k": 55,
     "m": 56.1
    }
   ],
   "k_menos_rechazo": 13
+ },
+ "seguimiento": {
+  "semanas": [
+   {
+    "semana": "21–27 sep",
+    "corte": "25/9",
+    "k": {
+     "c": 8,
+     "p": [
+      30,
+      46
+     ],
+     "n": [
+      50,
+      61
+     ],
+     "s": [
+      -31,
+      -4
+     ]
+    },
+    "m": {
+     "c": 16,
+     "p": [
+      30,
+      43
+     ],
+     "n": [
+      47,
+      62
+     ],
+     "s": [
+      -28,
+      -10
+     ]
+    },
+    "nov": "Inicio del registro. Nuevas: CB Global Data, Arena Pública, Analogías, UdeSA."
+   },
+   {
+    "semana": "28 sep–4 oct",
+    "corte": "5/10",
+    "k": {
+     "c": 9,
+     "p": [
+      30,
+      46
+     ],
+     "n": [
+      50,
+      61
+     ],
+     "s": [
+      -31,
+      -4
+     ]
+    },
+    "m": {
+     "c": 16,
+     "p": [
+      30,
+      43
+     ],
+     "n": [
+      47,
+      62
+     ],
+     "s": [
+      -28,
+      -10
+     ]
+    },
+    "nov": "Nuevas: Zentrix (22–30 sep) y Zuban Córdoba (16–19 sep), ambas con Kicillof y Milei."
+   },
+   {
+    "semana": "5–11 oct",
+    "corte": "12/10",
+    "k": {
+     "c": 10,
+     "p": [
+      28,
+      46
+     ],
+     "n": [
+      50,
+      61
+     ],
+     "s": [
+      -31,
+      -4
+     ]
+    },
+    "m": {
+     "c": 17,
+     "p": [
+      30,
+      43
+     ],
+     "n": [
+      47,
+      62
+     ],
+     "s": [
+      -28,
+      -10
+     ]
+    },
+    "nov": "Nuevas: Equipo Mide (18–25 sep, solo Milei), que reemplaza su ronda de agosto, y Management & Fit (14–28 sep)."
+   },
+   {
+    "semana": "12–18 oct",
+    "corte": "19/10",
+    "k": {
+     "c": 12,
+     "p": [
+      28.1,
+      46
+     ],
+     "n": [
+      50,
+      61
+     ],
+     "s": [
+      -31,
+      -4
+     ]
+    },
+    "m": {
+     "c": 17,
+     "p": [
+      30,
+      43
+     ],
+     "n": [
+      47,
+      62
+     ],
+     "s": [
+      -28,
+      -10
+     ]
+    },
+    "nov": "Nuevas: Analogías (10–14 oct), D'Alessio IROL–Berensztein (6–7 oct), AtlasIntel (2–7 oct, solo Milei) y Giacobbe (30 sep–5 oct)."
+   },
+   {
+    "semana": "19–25 oct",
+    "corte": "26/10",
+    "k": {
+     "c": 11,
+     "p": [
+      28.1,
+      46
+     ],
+     "n": [
+      50,
+      61
+     ],
+     "s": [
+      -31,
+      -4
+     ]
+    },
+    "m": {
+     "c": 18,
+     "p": [
+      30,
+      43
+     ],
+     "n": [
+      47,
+      64.1
+     ],
+     "s": [
+      -29.2,
+      -10
+     ]
+    },
+    "nov": "Nuevas: Zuban Córdoba (16–19 oct), que reemplaza su ronda de septiembre, y CELAG (30 sep–20 oct, solo Milei). Sale Rubikon (25–26 jul)."
+   },
+   {
+    "semana": "26 oct–1 nov",
+    "corte": "2/11",
+    "k": {
+     "c": 11,
+     "p": [
+      28.1,
+      46
+     ],
+     "n": [
+      49,
+      61
+     ],
+     "s": [
+      -31,
+      -4
+     ]
+    },
+    "m": {
+     "c": 18,
+     "p": [
+      30,
+      43
+     ],
+     "n": [
+      47,
+      64.1
+     ],
+     "s": [
+      -29.2,
+      -10
+     ]
+    },
+    "nov": "Nuevas: Delfos (20–26 oct, con Kicillof y Milei) y CB Global Data (5–8 oct, solo Milei), que reemplaza su ronda de septiembre. Sale de la ventana de 90 días OPSA–UBA (28–31 jul)."
+   },
+   {
+    "semana": "2–8 nov",
+    "corte": "9/11",
+    "k": {
+     "c": 13,
+     "p": [
+      28.1,
+      46
+     ],
+     "n": [
+      49,
+      61
+     ],
+     "s": [
+      -31,
+      -4
+     ]
+    },
+    "m": {
+     "c": 20,
+     "p": [
+      30,
+      43
+     ],
+     "n": [
+      47,
+      64.6
+     ],
+     "s": [
+      -32.2,
+      -10
+     ]
+    },
+    "nov": "Nuevas: Pulso Research (10–17 oct) y QSocial/QMonitor (8–26 oct). AtlasIntel (2–7 oct) suma a Kicillof (37% y 54%), confirmado en dos medios."
+   },
+   {
+    "semana": "9–15 nov",
+    "corte": "16/11",
+    "k": {
+     "c": 14,
+     "p": [
+      28.1,
+      46
+     ],
+     "n": [
+      49,
+      61
+     ],
+     "s": [
+      -31,
+      -4
+     ]
+    },
+    "m": {
+     "c": 21,
+     "p": [
+      30,
+      43
+     ],
+     "n": [
+      47,
+      64.6
+     ],
+     "s": [
+      -32.2,
+      -10
+     ]
+    },
+    "nov": "Nueva: Proyección (1–9 nov). Rondas nuevas: AtlasIntel (5–9 nov), CB (4–9 nov), Equipo Mide (28 oct–6 nov) y Zentrix (19–30 oct)."
+   },
+   {
+    "semana": "16–22 nov",
+    "corte": "23/11",
+    "k": {
+     "c": 13,
+     "p": [
+      28.1,
+      46
+     ],
+     "n": [
+      49,
+      61
+     ],
+     "s": [
+      -31,
+      -4
+     ]
+    },
+    "m": {
+     "c": 19,
+     "p": [
+      30,
+      43
+     ],
+     "n": [
+      47,
+      64.6
+     ],
+     "s": [
+      -32.2,
+      -10
+     ]
+    },
+    "nov": "Ronda nueva de Giacobbe (28 oct–2 nov). Salen de la ventana Reale Dalla Torre (21–24 ago) y Synopsis (10–18 ago)."
+   },
+   {
+    "semana": "23–29 nov",
+    "corte": "30/11",
+    "k": {
+     "c": 13,
+     "p": [
+      31,
+      46
+     ],
+     "n": [
+      49,
+      59
+     ],
+     "s": [
+      -22,
+      -4
+     ]
+    },
+    "m": {
+     "c": 19,
+     "p": [
+      31,
+      43
+     ],
+     "n": [
+      52,
+      64.1
+     ],
+     "s": [
+      -31,
+      -10
+     ]
+    },
+    "nov": "Nueva: Tendencias (26 oct–2 nov). Rondas nuevas de Management & Fit (12–17 nov), Pulso Research (7–16 nov) y UdeSA (4–12 nov, solo Milei). Sale Aresco (ago)."
+   },
+   {
+    "semana": "30 nov–6 dic",
+    "corte": "7/12",
+    "k": {
+     "c": 13,
+     "p": [
+      31,
+      46
+     ],
+     "n": [
+      49,
+      59
+     ],
+     "s": [
+      -22,
+      -4
+     ]
+    },
+    "m": {
+     "c": 19,
+     "p": [
+      31,
+      43
+     ],
+     "n": [
+      52,
+      64.1
+     ],
+     "s": [
+      -31,
+      -10
+     ]
+    },
+    "nov": "Ronda nueva de AtlasIntel (23–27 nov). Pulso Research: Kicillof con decimales (39,1% y 52,2%). No salen filas."
+   }
+  ],
+  "atlas": {
+   "meses": [
+    "Feb",
+    "Mar",
+    "Abr",
+    "May",
+    "Jun",
+    "Jul",
+    "Ago",
+    "Oct",
+    "Nov I",
+    "Nov II"
+   ],
+   "k": {
+    "p": [
+     40,
+     38,
+     46,
+     40,
+     38,
+     38,
+     36,
+     37,
+     39,
+     39
+    ],
+    "n": [
+     53,
+     54,
+     49,
+     55,
+     56,
+     58,
+     55,
+     54,
+     54,
+     52
+    ]
+   },
+   "m": {
+    "p": [
+     41,
+     37,
+     36,
+     38,
+     40,
+     39,
+     35,
+     38,
+     36,
+     37
+    ],
+    "n": [
+     57,
+     62,
+     62,
+     61,
+     57,
+     59,
+     62,
+     59,
+     62,
+     61
+    ]
+   }
+  },
+  "informe": {
+   "corte": "7/12",
+   "paginas": 6,
+   "url": "informe/monitor-imagen.pdf"
+  }
  },
  "demandas": {
   "corte": "2026-09",
