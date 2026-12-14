@@ -178,15 +178,6 @@ a.pr:hover,a.pr:focus-visible{background:#E6EEFF;outline:none}
 #vistas button:focus-visible,#bajar:focus-visible{outline:3px solid #F6D465;outline-offset:2px}
 #bajar{display:flex;align-items:center;gap:8px;background:#F6D465;color:#1A1A1A;font:700 19px "Roboto Condensed",Arial;padding:11px 16px;border-radius:10px;text-decoration:none;white-space:nowrap}#bajar:hover{background:#FFE48A}
 #bajar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-#p4{display:none;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr) minmax(0,1.08fr);gap:14px 22px;padding:16px 20px 12px}#p4.on{display:grid}
-#p4 .gr{flex:1;min-height:0}#p4 .gr svg{width:100%;height:100%;display:block}
-#p4 svg text{font-family:"Roboto Condensed",Arial;font-variant-numeric:tabular-nums}
-#p4 .pie4{flex:none;font-size:13.5px;color:#4A565C;line-height:1.3}
-#p4 .ref b{font-size:16px}
-#sem{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column}
-.sr{flex:1 0 34px;display:grid;grid-template-columns:104px 44px 84px 84px 84px 84px minmax(0,1fr);column-gap:8px;align-items:center;border-bottom:1px solid #E1E7EA;font:500 16px "Roboto Condensed",Arial;font-variant-numeric:tabular-nums;padding:1px 4px}
-.sr>span{white-space:nowrap;text-align:right}.sr>span:first-child{text-align:left;font-weight:700}.sr>span:last-child{text-align:left;margin-left:10px;white-space:normal;font:400 13px/1.2 Roboto,Arial;color:#33414A;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.sr.sh{flex:none;position:sticky;top:0;background:#fff;font-size:14px;color:#4A565C;border-bottom:2px solid #BDCCD4}.sr.sh>span:last-child{font:500 14px "Roboto Condensed",Arial;color:#4A565C}.sr:nth-child(2){background:#EEF2FF}
 /* mapa real */
 #mapa{flex:1;min-height:0;display:flex}#mapa svg{width:100%;height:100%}
 #mapa path{stroke:#fff;stroke-width:1.2;stroke-linejoin:round;cursor:pointer}#mapa path.pba{stroke:#F6D465;stroke-width:3}
@@ -255,9 +246,59 @@ html.tc,html.tc body{background:#E9EEF8}
 #full:hover,#full:focus-visible{color:#fff;opacity:1;outline:none}
 .tc #full{color:#8A97B5}.tc #full:hover{color:#004DFF}
 :fullscreen #full{display:none}
+
+/* ---- tablero de imagen: estilo vidrio, igual que el tablero de provincias ---- */
+html.im{background:#dfeaff}html.im body{background:transparent}
+#stage.img{background:transparent;color:#0d1b3d}
+#luz{display:none}html.im #luz{display:block;position:fixed;inset:-20vmax;z-index:-1;pointer-events:none}
+#luz i{position:absolute;border-radius:50%;will-change:transform}
+#luz i:nth-child(1){width:75vmax;height:60vmax;right:2vmax;top:0;background:radial-gradient(closest-side,#9fc2ff,transparent);animation:deriva1 26s ease-in-out infinite alternate}
+#luz i:nth-child(2){width:70vmax;height:60vmax;left:4vmax;bottom:4vmax;background:radial-gradient(closest-side,#b9e6f8,transparent);animation:deriva2 32s ease-in-out infinite alternate}
+#luz i:nth-child(3){width:46vmax;height:40vmax;left:45%;top:48%;background:radial-gradient(closest-side,#f6cfe4,transparent);opacity:.75;animation:deriva1 38s ease-in-out infinite alternate-reverse}
+@keyframes deriva1{to{transform:translate(-14vmax,9vmax) scale(1.12)}}@keyframes deriva2{to{transform:translate(16vmax,-8vmax) scale(1.1)}}
+.img #giro,.img #tema{display:none}
+.img header{height:96px;margin:16px 20px 0;border-radius:26px;background:linear-gradient(115deg,#002a9e,#004dff 62%,#48c3eb);box-shadow:0 14px 34px #2a55b43d;position:relative;overflow:hidden}
+.img header>*{position:relative}
+.img header::after{content:"";position:absolute;top:-60%;left:0;width:240px;height:220%;background:linear-gradient(90deg,transparent,#ffffff2e,transparent);transform:translateX(-400px) rotate(14deg);animation:brillo 11s ease-in-out infinite;pointer-events:none}
+@keyframes brillo{0%,55%{transform:translateX(-400px) rotate(14deg)}100%{transform:translateX(2200px) rotate(14deg)}}
+.img .brand b{font-size:38px}.img #ult{background:#ffffff1f;border:1px solid #ffffff38;border-radius:22px}.img #ult.alerta{background:#E0245E}
+.img .sep{border-color:#ffffff66}
+.img #vistas{padding:0}.img #vistas .sg{border:1px solid #ffffff80;border-radius:26px;padding:4px}.img #vistas button{border-radius:22px;transition:background .3s,color .3s}
+.img #bajar{border-radius:26px;padding:13px 20px;transition:transform .2s,box-shadow .2s}.img #bajar:hover{transform:translateY(-2px);box-shadow:0 8px 20px #001a6655}
+.img footer{height:50px;margin:0 20px 14px;border:1px solid #fff;border-radius:25px;background:#ffffffa8}.img footer>b{height:50px;border-radius:25px 0 0 25px}
+.img #p2,.img #p4{padding:16px 20px 14px;gap:16px}
+.img #p2>.k,.vg{background:#ffffffb0;border:1px solid #fff;border-radius:24px;box-shadow:0 10px 30px #2a55b41f}
+.img #p2>.k{padding:14px 18px}.img .kh{border-bottom:0;padding-bottom:0}
+.img #p2 .cd{background:#ffffffb8;border:0;border-radius:16px}.img #p2 .cand .cd{transition:transform .2s}.img #p2 .cand .cd:hover{transform:translateY(-3px)}
+.img #p2 .lec>div{background:#ffffffb8;border:0;border-radius:14px}.img .pv.tot{background:#dfe8ff;box-shadow:none;border-radius:8px}
+#p4{display:none;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr) auto}#p4.on{display:grid}
+.vg{display:flex;flex-direction:column;padding:22px 28px 12px;min-height:0}
+.vt{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.vt h2{margin:0;font:700 42px/1.05 "Roboto Condensed",Arial}.vt small{display:block;font-size:17px;color:#4c5b80;margin-top:4px}
+.vn{display:flex;gap:34px}.vn div{text-align:right}.vn span{display:block;font:500 20px "Roboto Condensed",Arial}.vn b{display:block;font:700 66px/1 "Roboto Condensed",Arial;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vn em{display:block;font:500 17px "Roboto Condensed",Arial;color:#4c5b80;margin-top:4px;white-space:nowrap}
+.vg .gr{flex:1;min-height:0}.vg svg{width:100%;height:100%;display:block;overflow:visible}
+.vg svg text{font-family:"Roboto Condensed",Arial;font-variant-numeric:tabular-nums}
+.vg .ln{fill:none;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.vg .pt{fill:#fff;stroke-width:5;transform-box:fill-box;transform-origin:center;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.vg .vl{font-size:25px;font-weight:700;transform-box:fill-box;transform-origin:center;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.vg .fc{font-size:21px;font-weight:500;fill:#4c5b80;transition:fill .3s}
+.vg .gu{opacity:0;transition:opacity .4s,transform .6s cubic-bezier(.3,.9,.3,1)}.vg .gu.ver{opacity:1}
+.vg .cx.on .pt{transform:scale(1.45)}.vg .cx.on .vl{transform:scale(1.28)}.vg .cx.on .fc{fill:#0d1b3d;font-weight:700}
+.vg .on1{transform-box:fill-box;transform-origin:center;animation:onda 2.4s ease-out infinite}@keyframes onda{0%{transform:scale(1);opacity:.55}100%{transform:scale(3.4);opacity:0}}
+.n4{grid-column:1/-1;font-size:15px;color:#4c5b80;padding:0 6px}
+/* entrada: corre una sola vez al abrir cada vista */
+.entra .vg,.entra.scr>.k{animation:sube .7s cubic-bezier(.2,.8,.2,1) both}.entra>:nth-child(2){animation-delay:.12s!important}.entra>:nth-child(3){animation-delay:.24s!important}
+@keyframes sube{from{opacity:0;transform:translateY(34px)}}
+.entra .vg .ln{stroke-dasharray:1;animation:traza 2.2s .35s cubic-bezier(.5,.1,.3,1) both}@keyframes traza{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.entra .vg .cx{animation:aparece .5s both;animation-delay:calc(.45s + var(--i)*1.9s)}@keyframes aparece{from{opacity:0}}
+.entra #mapa path{animation:aparece .6s both;animation-delay:calc(.3s + var(--i,0)*.04s)}.entra #mapa .lbs{animation:aparece .6s 1.3s both}
+.entra .pv .br{animation:crece .8s .35s cubic-bezier(.2,.8,.2,1) both}.entra .pv .br[style*="left:50%"]{transform-origin:left}.entra .pv .br[style*="right:50%"]{transform-origin:right}@keyframes crece{from{transform:scaleX(0)}}
+.entra .mr .trk{animation:crece .8s .4s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
+@media (prefers-reduced-motion:reduce){#luz i,.img header::after,.vg .on1,.entra,.entra *{animation:none!important}.vg *{transition:none!important}}
 </style>
 </head>
 <body>
+<div id="luz" aria-hidden="true"><i></i><i></i><i></i></div>
 <div id="stage">
 <header>
 <div class="brand"><b>Tablero de mando</b><span id="sub">Economía argentina en vivo</span></div>
@@ -281,10 +322,9 @@ html.tc,html.tc body{background:#E9EEF8}
 <span id="provPie" style="font-size:13px;color:#4A565C;line-height:1.35"></span></section>
 </div>
 <div class="scr" id="p4">
-<section class="k"><div class="kh"><h2>Imagen negativa, semana a semana</h2><span class="ref"><b style="color:#004DFF">■</b> Kicillof <b style="color:#D6408F">■</b> Milei · mínimo y máximo entre encuestas</span></div><div class="gr" id="gN"></div></section>
-<section class="k"><div class="kh"><h2>Imagen positiva, semana a semana</h2><span class="ref"><b style="color:#004DFF">■</b> Kicillof <b style="color:#D6408F">■</b> Milei · mínimo y máximo entre encuestas</span></div><div class="gr" id="gP"></div></section>
-<section class="k"><div class="kh"><h2>La misma encuestadora, mes a mes</h2><span id="atT"></span></div><div class="gr" id="gA" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px"></div><span class="pie4" id="atP"></span></section>
-<section class="k"><div class="kh"><h2>Registro semanal</h2><span id="semT"></span></div><div id="sem" tabindex="0" aria-label="Registro semanal"></div></section>
+<section class="vg"><div class="vt"><div><h2>Imagen negativa</h2><small>Mediana de las encuestas, en % · desde el <span class="desde"></span></small></div><div class="vn" id="vnN"></div></div><div class="gr" id="gN"></div></section>
+<section class="vg"><div class="vt"><div><h2>Imagen positiva</h2><small>Mediana de las encuestas, en % · desde el <span class="desde"></span></small></div><div class="vn" id="vnP"></div></div><div class="gr" id="gP"></div></section>
+<span class="n4" id="n4"></span>
 </div>
 <footer><b>Novedades</b><div id="tkw"><div id="tk"></div></div><i id="pie"></i><a id="otro" href="imagen.html">Seguimiento de imagen ↗</a><button type="button" id="full" title="Pantalla completa (tecla F o F11)">⛶ F11 pantalla completa</button></footer>
 </div>
@@ -535,7 +575,7 @@ function pintarP2() {
     const porP = Object.fromEntries(ps.map((p) => [p.p, p])), txt = (v) => v == null || Math.abs(v) / vMax < 0.45 ? (v == null ? '#6B7A82' : v >= 0 ? '#0038C8' : '#A3236A') : '#fff';
     let svg = '', lab = '';
     for (const [n, g] of Object.entries(MAPA.prov)) { const p = porP[n], v = p ? vent(p) : null;
-      svg += `<path data-pv="${esc(n)}" d="${g.d}" fill="${v == null ? '#EEF1F3' : tinte(v)}"${n === 'Buenos Aires' ? ' class="pba"' : ''}></path>`;
+      svg += `<path style="--i:${Math.round((g.l ? g.l[1] : 0) / 40)}" data-pv="${esc(n)}" d="${g.d}" fill="${v == null ? '#EEF1F3' : tinte(v)}"${n === 'Buenos Aires' ? ' class="pba"' : ''}></path>`;
       if (n === 'Ciudad de Buenos Aires' || !g.l) continue; const [x, y] = g.l, chico = g.r < 20;
       lab += `<text x="${x}" y="${y}" fill="${txt(v)}">${chico ? '' : `<tspan x="${x}" dy="-0.15em" class="ab">${ABR[n] || ''}</tspan>`}<tspan x="${x}" dy="${chico ? '0.35em' : '1.05em'}">${v == null ? '—' : sgn(v, 0)}</tspan></text>`; }
     /* CABA: recuadro ampliado al costado, unido con una línea */
@@ -572,42 +612,53 @@ function pintarP2() {
 }
 
 /* ---- vista Seguimiento del tablero de imagen: registro desde la primera semana ---- */
-const KC = '#004DFF', MC = '#D6408F';
+const KC = '#004DFF', MC = '#D6408F', QUIETO = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function contar(el, v, d) { if (QUIETO) { el.textContent = nf(v, d); return; } const t0 = performance.now(), a = v * 0.82;
+  const p = (t) => { const x = Math.min(1, Math.max(0, (t - t0) / 1500)), e = 1 - Math.pow(1 - x, 4); el.textContent = nf(a + (v - a) * e, d); if (x < 1) requestAnimationFrame(p); }; requestAnimationFrame(p); }
 function pintarSeg() {
   const g = seg && seg.seguimiento; if (!g) return;
-  const S = g.semanas, f1 = (v) => nf(v, v % 1 ? 1 : 0), W = 920, H = 372, L = 48, R = 8, T = 26, B = 34;
-  /* barras de mínimo a máximo, una por candidato y por corte */
-  const rango = (el, key, nom) => {
-    const vs = S.flatMap((w) => [...w.k[key], ...w.m[key]]), mn = Math.floor((Math.min(...vs) - 2) / 5) * 5, mx = Math.ceil((Math.max(...vs) + 1) / 5) * 5;
-    const Y = (v) => T + (H - T - B) * (1 - (v - mn) / (mx - mn)), paso = (W - L - R) / S.length, a = Math.min(18, paso * 0.22), off = Math.min(18, paso * 0.24); let h = '';
-    for (let v = mn; v <= mx; v += 5) h += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E1E7EA"></line><text x="${L - 8}" y="${Y(v) + 5}" text-anchor="end" font-size="15" fill="#4A565C">${v} %</text>`;
-    S.forEach((w, i) => { const cx = L + paso * (i + .5), ult = i === S.length - 1, num = paso >= 62 || ult || i === 0;
-      if (ult) h += `<rect x="${cx - paso / 2 + 2}" y="${T - 22}" width="${paso - 4}" height="${H - T + 18}" rx="6" fill="#EEF2FF"></rect>`;
-      h += `<g><title>Corte ${esc(w.corte)} · ${nom}: Kicillof ${f1(w.k[key][0])} a ${f1(w.k[key][1])} % (${w.k.c} encuestas) · Milei ${f1(w.m[key][0])} a ${f1(w.m[key][1])} % (${w.m.c})</title><rect x="${cx - paso / 2}" y="0" width="${paso}" height="${H}" fill="transparent"></rect>`;
-      [['k', -off, KC], ['m', off, MC]].forEach(([q, o, c]) => { const [x0, x1] = w[q][key];
-        h += `<rect x="${cx + o - a / 2}" y="${Y(x1)}" width="${a}" height="${Math.max(3, Y(x0) - Y(x1))}" rx="4" fill="${c}"></rect>`;
-        if (num) h += `<text x="${cx + o}" y="${Y(x1) - 6}" text-anchor="middle" font-size="16" font-weight="700" fill="${c}">${f1(x1)}</text><text x="${cx + o}" y="${Y(x0) + 17}" text-anchor="middle" font-size="16" font-weight="700" fill="${c}">${f1(x0)}</text>`; });
-      h += `<text x="${cx}" y="${H - 8}" text-anchor="middle" font-size="16" font-weight="${ult ? 700 : 500}" fill="#1A1A1A">${esc(w.corte)}</text></g>`; });
-    $(el).innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${nom}: mínimo y máximo por semana">${h}</svg>`; };
-  rango('gN', 'n', 'Imagen negativa'); rango('gP', 'p', 'Imagen positiva');
-  /* AtlasIntel: misma encuestadora y mismo método, de febrero a la última ronda */
-  const A = g.atlas, linea = (key, nom) => { const w = 450, hh = 340, l = 40, r = 16, t = 46, b = 28, vs = [...A.k[key], ...A.m[key]], mn = Math.floor((Math.min(...vs) - 1) / 5) * 5, mx = Math.ceil((Math.max(...vs) + 1) / 5) * 5;
-    const X = (i) => l + 10 + (w - l - r - 10) * i / (A.meses.length - 1), Y = (v) => t + (hh - t - b) * (1 - (v - mn) / (mx - mn));
-    let h = `<text x="0" y="17" font-size="19" font-weight="700" fill="#1A1A1A">${nom}</text>`;
-    for (let v = mn; v <= mx; v += 5) h += `<line x1="${l}" x2="${w - r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E1E7EA"></line><text x="${l - 6}" y="${Y(v) + 5}" text-anchor="end" font-size="14" fill="#4A565C">${v} %</text>`;
-    A.meses.forEach((m, i) => { h += `<text x="${X(i)}" y="${hh - 6}" text-anchor="middle" font-size="14" fill="#1A1A1A">${esc(m)}</text>`; });
-    [['k', KC, 'm'], ['m', MC, 'k']].forEach(([q, c, o]) => { const a = A[q][key];
-      h += `<path d="M${a.map((v, i) => X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join(' L')}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round"></path>`;
-      a.forEach((v, i) => { const arriba = v > A[o][key][i] || (v === A[o][key][i] && q === 'k'); h += `<circle cx="${X(i)}" cy="${Y(v)}" r="4.5" fill="#fff" stroke="${c}" stroke-width="3"></circle><text x="${X(i)}" y="${arriba ? Y(v) - 10 : Y(v) + 21}" text-anchor="middle" font-size="16" font-weight="700" fill="${c}">${f1(v)}</text>`; }); });
-    return `<svg viewBox="0 0 ${w} ${hh}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="AtlasIntel, ${nom}">${h}</svg>`; };
-  $('gA').innerHTML = linea('n', 'Imagen negativa') + linea('p', 'Imagen positiva');
-  $('atT').textContent = 'AtlasIntel / Bloomberg, Latam Pulse · 2026';
-  $('atP').textContent = 'El mes es el del inicio del campo. Ago: 30 de agosto al 3 de septiembre; Oct: 2 al 7; Nov I: 5 al 9; Nov II: 23 al 27.';
-  const rg = (a) => `${f1(a[0])}–${f1(a[1])}`;
-  $('semT').textContent = `${S.length} semanas, desde el ${S[0].corte} · mínimo y máximo, en %`;
-  $('sem').innerHTML = `<div class="sr sh"><span>Semana</span><span>Corte</span><span style="color:${KC}">K negativa</span><span style="color:${KC}">K positiva</span><span style="color:${MC}">M negativa</span><span style="color:${MC}">M positiva</span><span>Qué entró y qué salió</span></div>`
-    + S.slice().reverse().map((w) => `<div class="sr" title="${esc(w.nov)}"><span>${esc(w.semana)}</span><span>${esc(w.corte)}</span><span>${rg(w.k.n)}</span><span>${rg(w.k.p)}</span><span>${rg(w.m.n)}</span><span>${rg(w.m.p)}</span><span>${esc(w.nov)}</span></div>`).join('');
+  const S = g.semanas.filter((w) => w.med), n = S.length; if (!n) return;
+  const key0 = JSON.stringify(S); if (pintarSeg.key === key0) return; pintarSeg.key = key0;
+  const W = 900, H = 600, L = 62, R = 44, T = 40, B = 46, X = (i) => L + 26 + (W - L - 26 - R) * (n === 1 ? .5 : i / (n - 1)), paso = (W - L - 26 - R) / Math.max(1, n - 1);
+  const graf = (el, key) => {
+    const vs = S.flatMap((w) => [w.med.k[key], w.med.m[key]]); let mn = Math.floor(Math.min(...vs) - 0.8), mx = Math.ceil(Math.max(...vs) + 0.8); if ((mx - mn) % 2) mx++;
+    const Y = (v) => T + (H - T - B) * (1 - (v - mn) / (mx - mn)); let h = '';
+    for (let v = mn; v <= mx; v += 2) h += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#0d1b3d1a"></line><text x="${L - 18}" y="${Y(v) + 6}" text-anchor="end" font-size="19" fill="#4c5b80">${v}</text>`;
+    h += `<g class="gu" style="transform:translateX(${X(n - 1)}px)"><rect x="-30" y="${T - 22}" width="60" height="${H - T + 16}" rx="18" fill="#004DFF" fill-opacity=".09"></rect></g>`;
+    [['k', KC], ['m', MC]].forEach(([q, c]) => { h += `<path class="ln" pathLength="1" d="M${S.map((w, i) => X(i).toFixed(1) + ' ' + Y(w.med[q][key]).toFixed(1)).join(' L')}" stroke="${c}" style="filter:drop-shadow(0 7px 9px ${c}55)"></path>`; });
+    S.forEach((w, i) => { const num = paso >= 50 || i === 0 || i === n - 1 || (n - 1 - i) % 2 === 0, ult = i === n - 1;
+      h += `<g class="cx" data-i="${i}" style="--i:${(i / Math.max(1, n - 1)).toFixed(2)}"><rect x="${X(i) - paso / 2}" y="0" width="${paso}" height="${H}" fill="transparent"></rect>`;
+      [['k', KC, 'm'], ['m', MC, 'k']].forEach(([q, c, o]) => { const v = w.med[q][key], a = i ? S[i - 1].med[q][key] : null, z = i < n - 1 ? S[i + 1].med[q][key] : null, y = Y(v), lejos = Math.abs(v - w.med[o][key]) > (mx - mn) * .2;
+        /* la etiqueta va del lado libre: afuera, o adentro si ahí la línea hace un valle o un pico */
+        let arriba = v >= w.med[o][key]; const giro = (d) => (a == null || (a - v) * d > 0.35) && (z == null || (z - v) * d > 0.35) && !(a == null && z == null);
+        if (lejos && giro(arriba ? 1 : -1)) arriba = !arriba;
+        const sube = arriba ? 1 : -1, dx = (z != null && (z - v) * sube > 0.6 ? -14 : 0) + (a != null && (a - v) * sube > 0.6 ? 14 : 0);
+        h += (ult ? `<circle class="on1" cx="${X(i)}" cy="${y}" r="9" fill="${c}"></circle>` : '') + `<circle class="pt" cx="${X(i)}" cy="${y}" r="${ult ? 10 : 7.5}" stroke="${c}"${ult ? ` style="fill:${c}"` : ''}></circle>`
+          + (num ? `<text class="vl" x="${X(i) + dx}" y="${arriba ? y - 22 : y + 40}" text-anchor="middle" fill="${c}">${nf(v, 1)}</text>` : ''); });
+      h += (num ? `<text class="fc" x="${X(i)}" y="${H - 10}" text-anchor="middle">${esc(w.corte)}</text>` : '') + '</g>'; });
+    $('g' + el).innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${key === 'n' ? 'Imagen negativa' : 'Imagen positiva'}, mediana por corte">${h}</svg>`;
+    const u = S[n - 1].med, a = S[0].med;
+    $('vn' + el).innerHTML = [['k', 'Kicillof', KC], ['m', 'Milei', MC]].map(([q, nom, c]) => { const d = Math.round((u[q][key] - a[q][key]) * 10) / 10;
+      return `<div style="color:${c}"><span>${nom}</span><b><i style="font-style:normal" data-v="${u[q][key]}">${nf(u[q][key], 1)}</i> %</b><em>${d ? sgn(d, 1) : 'igual'} ${d ? 'puntos desde' : 'que'} el ${esc(S[0].corte)}</em></div>`; }).join(''); };
+  graf('N', 'n'); graf('P', 'p'); pintarSeg.X = X; pintarSeg.S = S;
+  document.querySelectorAll('#p4 .desde').forEach((e) => { e.textContent = S[0].corte; });
+  const c = (q) => { const v = S.map((w) => w.med[q].c); return Math.min(...v) + ' a ' + Math.max(...v); };
+  $('n4').textContent = `Mediana de las encuestas con campo en los últimos 90 días a cada fecha de corte. El conjunto cambia cada semana: ${c('k')} encuestas miden a Kicillof y ${c('m')} a Milei. El eje no empieza en cero. Mouse: detalle de cada corte.`;
+  if (!pintarSeg.listo) { pintarSeg.listo = 1;
+    $('p4').addEventListener('mousemove', (e) => { const x = e.target.closest('.cx'), tip = $('tip') || document.body.appendChild(Object.assign(document.createElement('div'), { id: 'tip' })); if (!x) { tip.style.display = 'none'; return; }
+      const w = pintarSeg.S[+x.dataset.i], key = x.closest('#gN') ? 'n' : 'p', l = (q, nom, col) => `<span style="color:${col};font-weight:700">${nom} ${nf(w.med[q][key], 1)} %</span><small>entre ${nf(w[q][key][0], 1)} y ${nf(w[q][key][1], 1)} % · ${w.med[q].c} encuestas</small>`;
+      pintarSeg.mouse = Date.now(); corteOn(+x.dataset.i);
+      tip.style.whiteSpace = 'normal'; tip.style.maxWidth = '340px'; tip.innerHTML = `<b>Corte ${esc(w.corte)} · imagen ${key === 'n' ? 'negativa' : 'positiva'}</b><br>${l('k', 'Kicillof', KC)}${l('m', 'Milei', MC)}<small style="margin-top:6px">${esc(w.nov)}</small>`;
+      tip.style.display = 'block'; tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, e.clientX + 18) + 'px'; tip.style.top = Math.min(innerHeight - tip.offsetHeight - 8, e.clientY + 18) + 'px'; });
+    $('p4').addEventListener('mouseleave', () => { if ($('tip')) $('tip').style.display = 'none'; }); }
 }
+/* recorrido: cada tanto una marca pasa por los cortes, en los dos gráficos a la vez */
+function corteOn(i) { document.querySelectorAll('#p4 .cx').forEach((e) => e.classList.toggle('on', +e.dataset.i === i));
+  document.querySelectorAll('#p4 .gu').forEach((e) => { e.classList.toggle('ver', i != null); if (i != null) e.style.transform = `translateX(${pintarSeg.X(i)}px)`; }); }
+if (IMAGEN && !QUIETO) { let k = -6; setInterval(() => { if (pant !== 4 || !pintarSeg.S) { k = -6; return; } if (Date.now() - (pintarSeg.mouse || 0) < 4000) return;
+  const n = pintarSeg.S.length; k++; if (k >= 0 && k < n) corteOn(k); else if (k === n + 1) corteOn(null); else if (k > n + 18) k = -1; }, 900); }
+function entrar(id) { if (!IMAGEN) return; const e = $(id); e.classList.remove('entra'); void e.offsetWidth; e.classList.add('entra'); clearTimeout(entrar.t); entrar.t = setTimeout(() => e.classList.remove('entra'), 4200);
+  if (id === 'p4') e.querySelectorAll('[data-v]').forEach((x) => contar(x, +x.dataset.v, 1)); }
 /* botón de descarga: el informe del monitor en PDF, con la fecha de corte que tiene el archivo */
 function pintarBajar() { const i = seg && seg.seguimiento && seg.seguimiento.informe, a = $('bajar'); a.hidden = !i; if (!i) return;
   a.href = i.url + '?c=' + encodeURIComponent(i.corte); a.download = `Monitor de imagen política, corte ${i.corte.replace('/', '-')}.pdf`; $('bajarT').textContent = `Informe PDF · ${i.corte}`; a.title = `Descargar el informe completo (${i.paginas} páginas), corte ${i.corte}`; }
@@ -633,11 +684,11 @@ function mostrar(n) {
   $('sub').textContent = n === 1 ? 'Economía argentina en vivo' : n === 3 ? 'Economía internacional' : n === 4 ? 'Desde la primera medición' : 'Imagen política y provincias';
   document.querySelectorAll('#vistas [data-v]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.v === n));
   if (n === 3) pintarIntl();
-  if (n === 2) pintarP2();
-  if (n === 4) pintarSeg();
+  if (n === 2) { pintarP2(); entrar('p2'); }
+  if (n === 4) { pintarSeg(); entrar('p4'); }
   pintarCabecera();
 }
-addEventListener('keydown', (e) => { if (det) { if (e.key === 'Escape') cerrarDet(); return; } if (IMAGEN) { if (e.key === '1') mostrar(2); else if (e.key === '2') mostrar(4); else if (e.key === 't' || e.key === 'T') cambiarTema(); return; } if (e.key === '1') mostrar(1); else if (e.key === '2') mostrar(3); else if (e.key === ' ') mostrar(SIG[pant]); else if (e.key === 't' || e.key === 'T') cambiarTema(); });
+addEventListener('keydown', (e) => { if (det) { if (e.key === 'Escape') cerrarDet(); return; } if (IMAGEN) { if (e.key === '1') mostrar(2); else if (e.key === '2') mostrar(4); return; } if (e.key === '1') mostrar(1); else if (e.key === '2') mostrar(3); else if (e.key === ' ') mostrar(SIG[pant]); else if (e.key === 't' || e.key === 'T') cambiarTema(); });
 function tic() {
   const n = new Date(), p = (x) => String(x).padStart(2, '0');
   $('reloj').textContent = `${p(n.getHours())}:${p(n.getMinutes())}:${p(n.getSeconds())}`;
@@ -694,7 +745,7 @@ $('full').addEventListener('click', pantallaCompleta);
 addEventListener('keydown', (e) => { if ((e.key === 'f' || e.key === 'F') && !det) pantallaCompleta(); });
 $('ult').addEventListener('click', irNota); $('ult').addEventListener('keydown', (e) => { if (e.key === 'Enter') irNota(); });
 addEventListener('message', (e) => { if (e.data && e.data.tablero === 'cerrar') cerrarDet(); });
-if (IMAGEN) { document.title = 'Seguimiento de imagen'; document.querySelector('.brand b').textContent = 'Seguimiento de imagen'; $('proxN').parentElement.style.display = 'none';
+if (IMAGEN) { document.documentElement.classList.add('im'); document.title = 'Seguimiento de imagen'; document.querySelector('.brand b').textContent = 'Seguimiento de imagen'; $('proxN').parentElement.style.display = 'none';
   $('actu').firstElementChild.textContent = 'Encuestas al'; $('otro').href = './'; $('otro').textContent = 'Tablero de mando ↗'; }
 archivos().then(() => { mostrar(pant); if (!IMAGEN) { mercado(); cargarBCRA(); } });
 tic(); setInterval(tic, 1000); setInterval(archivos, 60000); if (!IMAGEN) { setInterval(mercado, 60000); setInterval(cargarBCRA, 1800000); }

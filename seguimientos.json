@@ -141,7 +141,19 @@
       -10
      ]
     },
-    "nov": "Inicio del registro. Nuevas: CB Global Data, Arena Pública, Analogías, UdeSA."
+    "nov": "Inicio del registro. Nuevas: CB Global Data, Arena Pública, Analogías, UdeSA.",
+    "med": {
+     "k": {
+      "p": 37.6,
+      "n": 54.5,
+      "c": 8
+     },
+     "m": {
+      "p": 35.0,
+      "n": 58.1,
+      "c": 16
+     }
+    }
    },
    {
     "semana": "28 sep–4 oct",
@@ -176,7 +188,19 @@
       -10
      ]
     },
-    "nov": "Nuevas: Zentrix (22–30 sep) y Zuban Córdoba (16–19 sep), ambas con Kicillof y Milei."
+    "nov": "Nuevas: Zentrix (22–30 sep) y Zuban Córdoba (16–19 sep), ambas con Kicillof y Milei.",
+    "med": {
+     "k": {
+      "p": 39.2,
+      "n": 54.0,
+      "c": 9
+     },
+     "m": {
+      "p": 35.3,
+      "n": 58.1,
+      "c": 16
+     }
+    }
    },
    {
     "semana": "5–11 oct",
@@ -211,7 +235,19 @@
       -10
      ]
     },
-    "nov": "Nuevas: Equipo Mide (18–25 sep, solo Milei), que reemplaza su ronda de agosto, y Management & Fit (14–28 sep)."
+    "nov": "Nuevas: Equipo Mide (18–25 sep, solo Milei), que reemplaza su ronda de agosto, y Management & Fit (14–28 sep).",
+    "med": {
+     "k": {
+      "p": 38.7,
+      "n": 53.8,
+      "c": 10
+     },
+     "m": {
+      "p": 35.0,
+      "n": 57.0,
+      "c": 17
+     }
+    }
    },
    {
     "semana": "12–18 oct",
@@ -246,7 +282,19 @@
       -10
      ]
     },
-    "nov": "Nuevas: Analogías (10–14 oct), D'Alessio IROL–Berensztein (6–7 oct), AtlasIntel (2–7 oct, solo Milei) y Giacobbe (30 sep–5 oct)."
+    "nov": "Nuevas: Analogías (10–14 oct), D'Alessio IROL–Berensztein (6–7 oct), AtlasIntel (2–7 oct, solo Milei) y Giacobbe (30 sep–5 oct).",
+    "med": {
+     "k": {
+      "p": 38.2,
+      "n": 52.9,
+      "c": 11
+     },
+     "m": {
+      "p": 35.5,
+      "n": 57.0,
+      "c": 17
+     }
+    }
    },
    {
     "semana": "19–25 oct",
@@ -281,7 +329,19 @@
       -10
      ]
     },
-    "nov": "Nuevas: Zuban Córdoba (16–19 oct), que reemplaza su ronda de septiembre, y CELAG (30 sep–20 oct, solo Milei). Sale Rubikon (25–26 jul)."
+    "nov": "Nuevas: Zuban Córdoba (16–19 oct), que reemplaza su ronda de septiembre, y CELAG (30 sep–20 oct, solo Milei). Sale Rubikon (25–26 jul).",
+    "med": {
+     "k": {
+      "p": 37.6,
+      "n": 52.7,
+      "c": 10
+     },
+     "m": {
+      "p": 35.3,
+      "n": 57.5,
+      "c": 18
+     }
+    }
    },
    {
     "semana": "26 oct–1 nov",
@@ -316,7 +376,19 @@
       -10
      ]
     },
-    "nov": "Nuevas: Delfos (20–26 oct, con Kicillof y Milei) y CB Global Data (5–8 oct, solo Milei), que reemplaza su ronda de septiembre. Sale de la ventana de 90 días OPSA–UBA (28–31 jul)."
+    "nov": "Nuevas: Delfos (20–26 oct, con Kicillof y Milei) y CB Global Data (5–8 oct, solo Milei), que reemplaza su ronda de septiembre. Sale de la ventana de 90 días OPSA–UBA (28–31 jul).",
+    "med": {
+     "k": {
+      "p": 37.6,
+      "n": 52.3,
+      "c": 10
+     },
+     "m": {
+      "p": 35.0,
+      "n": 57.5,
+      "c": 18
+     }
+    }
    },
    {
     "semana": "2–8 nov",
@@ -351,7 +423,19 @@
       -10
      ]
     },
-    "nov": "Nuevas: Pulso Research (10–17 oct) y QSocial/QMonitor (8–26 oct). AtlasIntel (2–7 oct) suma a Kicillof (37% y 54%), confirmado en dos medios."
+    "nov": "Nuevas: Pulso Research (10–17 oct) y QSocial/QMonitor (8–26 oct). AtlasIntel (2–7 oct) suma a Kicillof (37% y 54%), confirmado en dos medios.",
+    "med": {
+     "k": {
+      "p": 37.0,
+      "n": 52.2,
+      "c": 13
+     },
+     "m": {
+      "p": 35.0,
+      "n": 57.5,
+      "c": 20
+     }
+    }
    },
    {
     "semana": "9–15 nov",
@@ -386,7 +470,19 @@
       -10
      ]
     },
-    "nov": "Nueva: Proyección (1–9 nov). Rondas nuevas: AtlasIntel (5–9 nov), CB (4–9 nov), Equipo Mide (28 oct–6 nov) y Zentrix (19–30 oct)."
+    "nov": "Nueva: Proyección (1–9 nov). Rondas nuevas: AtlasIntel (5–9 nov), CB (4–9 nov), Equipo Mide (28 oct–6 nov) y Zentrix (19–30 oct).",
+    "med": {
+     "k": {
+      "p": 38.0,
+      "n": 52.3,
+      "c": 14
+     },
+     "m": {
+      "p": 35.0,
+      "n": 57.7,
+      "c": 21
+     }
+    }
    },
    {
     "semana": "16–22 nov",
@@ -421,7 +517,19 @@
       -10
      ]
     },
-    "nov": "Ronda nueva de Giacobbe (28 oct–2 nov). Salen de la ventana Reale Dalla Torre (21–24 ago) y Synopsis (10–18 ago)."
+    "nov": "Ronda nueva de Giacobbe (28 oct–2 nov). Salen de la ventana Reale Dalla Torre (21–24 ago) y Synopsis (10–18 ago).",
+    "med": {
+     "k": {
+      "p": 39.0,
+      "n": 52.4,
+      "c": 13
+     },
+     "m": {
+      "p": 35.0,
+      "n": 58.0,
+      "c": 19
+     }
+    }
    },
    {
     "semana": "23–29 nov",
@@ -456,7 +564,19 @@
       -10
      ]
     },
-    "nov": "Nueva: Tendencias (26 oct–2 nov). Rondas nuevas de Management & Fit (12–17 nov), Pulso Research (7–16 nov) y UdeSA (4–12 nov, solo Milei). Sale Aresco (ago)."
+    "nov": "Nueva: Tendencias (26 oct–2 nov). Rondas nuevas de Management & Fit (12–17 nov), Pulso Research (7–16 nov) y UdeSA (4–12 nov, solo Milei). Sale Aresco (ago).",
+    "med": {
+     "k": {
+      "p": 39.0,
+      "n": 52.4,
+      "c": 13
+     },
+     "m": {
+      "p": 35.9,
+      "n": 58.0,
+      "c": 19
+     }
+    }
    },
    {
     "semana": "30 nov–6 dic",
@@ -491,75 +611,21 @@
       -10
      ]
     },
-    "nov": "Ronda nueva de AtlasIntel (23–27 nov). Pulso Research: Kicillof con decimales (39,1% y 52,2%). No salen filas."
+    "nov": "Ronda nueva de AtlasIntel (23–27 nov). Pulso Research: Kicillof con decimales (39,1% y 52,2%). No salen filas.",
+    "med": {
+     "k": {
+      "p": 39.1,
+      "n": 52.2,
+      "c": 13
+     },
+     "m": {
+      "p": 35.9,
+      "n": 58,
+      "c": 19
+     }
+    }
    }
   ],
-  "atlas": {
-   "meses": [
-    "Feb",
-    "Mar",
-    "Abr",
-    "May",
-    "Jun",
-    "Jul",
-    "Ago",
-    "Oct",
-    "Nov I",
-    "Nov II"
-   ],
-   "k": {
-    "p": [
-     40,
-     38,
-     46,
-     40,
-     38,
-     38,
-     36,
-     37,
-     39,
-     39
-    ],
-    "n": [
-     53,
-     54,
-     49,
-     55,
-     56,
-     58,
-     55,
-     54,
-     54,
-     52
-    ]
-   },
-   "m": {
-    "p": [
-     41,
-     37,
-     36,
-     38,
-     40,
-     39,
-     35,
-     38,
-     36,
-     37
-    ],
-    "n": [
-     57,
-     62,
-     62,
-     61,
-     57,
-     59,
-     62,
-     59,
-     62,
-     61
-    ]
-   }
-  },
   "informe": {
    "corte": "7/12",
    "paginas": 6,
