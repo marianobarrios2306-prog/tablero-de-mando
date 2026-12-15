@@ -90,7 +90,6 @@
      "fuente": "INDEC, Estimador mensual de actividad económica",
      "url": "https://www.indec.gob.ar/uploads/informesdeprensa/emae_11_26C3D902DB86.pdf",
      "proximo": "21/12",
-     "nuevo": true,
      "nota": "Serie: variación i.a. oct. 25 – sept. 26. Tendencia-ciclo 0,0 %. Acumulado ene–sept +1,0 %. El −1,8 % del 3.er trimestre es el promedio trimestral desestacionalizado del EMAE (cálculo propio), no el PBI.",
      "sl": [
       "oct 25",
@@ -126,6 +125,7 @@
       ],
       "def": "ia"
      },
+     "nuevo": true,
      "nuevo_d": "2026-12-15"
     },
     {
@@ -221,8 +221,8 @@
       2.2,
       1.5
      ],
-     "nuevo": true,
      "px": "ene.",
+     "nuevo": true,
      "nuevo_d": "2026-12-15"
     },
     {
@@ -558,7 +558,6 @@
      "fuente": "ARCA",
      "url": "https://www.arca.gob.ar/institucional/documentos/ARCA-Recaudacion-112026.pdf",
      "proximo": "principios de enero",
-     "nuevo": true,
      "nota": "Acumulado ene–nov $ 216,5 bill. (+30 %). Serie dic. 25 – nov. 26 en billones.",
      "sl": [
       "dic 25",
@@ -596,6 +595,7 @@
       ],
       "def": "nivel"
      },
+     "nuevo": true,
      "nuevo_d": "2026-12-15"
     },
     {
