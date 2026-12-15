@@ -791,13 +791,25 @@ function pintarBajar() { const i = seg && seg.seguimiento && seg.seguimiento.inf
   a.href = i.url + '?c=' + encodeURIComponent(i.corte); a.download = `Monitor de imagen política, corte ${i.corte.replace('/', '-')}.pdf`; $('bajarT').textContent = `Informe PDF · ${i.corte}`; a.title = `Descargar el informe completo (${i.paginas} páginas), corte ${i.corte}`; }
 
 /* ---- cabecera, cinta, rotación ---- */
+/* si el BCRA ya publicó una inflación más nueva que la de macro.json, el encabezado la muestra sin esperar la carga manual */
+const MESL = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+function infNueva() { const a = bcra.inf, ia = bcra.infia, it = macro && macro.bloques.flatMap((x) => x.items).find((x) => x.n === 'Inflación mensual');
+  if (!a || a.length < 2 || !it) return ''; const u = a[a.length - 1], m = +u.fecha.slice(5, 7) - 1;
+  if (String(it.p || '').startsWith(MES[m])) return ''; const d = u.valor - a[a.length - 2].valor, iu = ia && ia[ia.length - 1];
+  return `Inflación de ${MESL[m]}: ${nf(u.valor, 1)} % mensual${iu && iu.fecha === u.fecha ? `, ${nf(iu.valor, 1)} % interanual` : ''} (${d ? `${nf(Math.abs(d), 1)} puntos ${d < 0 ? 'menos' : 'más'} que ${MESL[(m + 11) % 12]}` : `igual que ${MESL[(m + 11) % 12]}`}) · BCRA sobre INDEC`; }
+/* próximo dato: el de macro.json; si ya pasó, la fecha más cercana entre los "px" de cada indicador (publicaciones a las 16 h) */
+function proximoDato(n) { const p = macro.proximo, f = p && new Date(p.fecha); if (f && f - n > -3 * 36e5) return { nombre: p.nombre, fecha: f };
+  let best = null; macro.bloques.forEach((b) => b.items.forEach((i) => { const r = /^(\d{1,2})\/(\d{1,2})$/.exec(i.px || ''); if (!r) return;
+    let d = new Date(n.getFullYear(), +r[2] - 1, +r[1], 16); if (n - d > 180 * 864e5) d.setFullYear(d.getFullYear() + 1); if (d - n < -3 * 36e5) return;
+    if (!best || d < best.fecha) best = { nombre: i.n, fecha: d, k: 1 }; else if (+d === +best.fecha) best.k++; }));
+  return best ? { nombre: best.nombre + (best.k > 1 ? ` y ${best.k - 1} más` : ''), fecha: best.fecha } : null; }
 function pintarCabecera() {
   const linkDe = (x) => x.link || (((estado && estado.noticias_nuevas) || []).find((n) => x.titulo && x.titulo.endsWith(n.titulo)) || {}).link || '';
   const a = recientes(30).slice(-1)[0];
   const lk = a ? linkDe(a) : ''; $('ult').dataset.link = lk; $('ultIr').hidden = !lk; if (lk) { $('ult').setAttribute('role', 'link'); $('ult').tabIndex = 0; } else { $('ult').removeAttribute('role'); $('ult').removeAttribute('tabindex'); }
   if (a) { $('ult').className = 'alerta' + (lk ? ' link' : ''); $('ultTag').textContent = 'Alerta ' + new Date(a.hora).toTimeString().slice(0, 5); $('ultTxt').textContent = a.titulo + (a.texto ? ' · ' + a.texto : ''); }
   else { $('ult').className = ''; $('ultTag').textContent = !IMAGEN ? 'Último dato' : 'Clave de la semana';
-    $('ultTxt').textContent = pant === 1 ? (macro ? macro.ultimo_dato : '') : pant === 3 ? (intl ? intl.ultimo_dato : '') : (seg ? `Kicillof tiene menos negativa que Milei en ${seg.imagen.k_menos_rechazo} de ${seg.imagen.mano.length} encuestas` : ''); }
+    $('ultTxt').textContent = pant === 1 ? (macro ? infNueva() || macro.ultimo_dato : '') : pant === 3 ? (intl ? intl.ultimo_dato : '') : (seg ? `Kicillof tiene menos negativa que Milei en ${seg.imagen.k_menos_rechazo} de ${seg.imagen.mano.length} encuestas` : ''); }
   const items = todasAlertas().slice(-5).reverse().map((x) => ({ f: 'Alerta ' + new Date(x.hora).toTimeString().slice(0, 5), x: x.titulo, a: 1, l: linkDe(x) }))
     .concat(estado ? (estado.noticias_nuevas || []).slice(0, 4).map((x) => ({ f: x.grupo, x: x.titulo + ' · ' + x.medio, l: x.link })) : [])
     .concat(macro && !IMAGEN ? macro.novedades : []);
@@ -821,8 +833,8 @@ function tic() {
   const n = new Date(), p = (x) => String(x).padStart(2, '0');
   $('reloj').textContent = `${p(n.getHours())}:${p(n.getMinutes())}:${p(n.getSeconds())}`;
   if (pant === 3 && intl) { const x = (intl.bloques.find((b) => b.l === 'L') || { items: [] }).items.find((i) => i.n === 'Exportaciones'); $('proxN').textContent = 'Próximo dato · Intercambio comercial'; $('proxT').textContent = x ? x.px : '—'; }
-  else if (macro && macro.proximo) { const ms = Math.max(0, new Date(macro.proximo.fecha) - n), d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
-    $('proxN').textContent = 'Próximo dato · ' + macro.proximo.nombre; $('proxT').textContent = ms ? 'en ' + (d ? d + ' d ' : '') + h + ' h ' + p(m) + ' min' : 'hoy'; }
+  else if (macro && proximoDato(n)) { const px = proximoDato(n), ms = Math.max(0, px.fecha - n), d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+    $('proxN').textContent = 'Próximo dato · ' + px.nombre; $('proxT').textContent = ms ? 'en ' + (d ? d + ' d ' : '') + h + ' h ' + p(m) + ' min' : 'hoy'; }
   if (live.hora) { const s = Math.round((n - live.hora) / 1000), viejo = s > 180; $('dot').className = 'dot' + (viejo ? ' viejo' : ''); $('frescura').textContent = viejo ? `sin conexión hace ${Math.round(s / 60)} min` : `en vivo · hace ${s} s`; }
   if (det) tGiro = Date.now();
   const fr = Math.min(1, (Date.now() - tGiro) / 30000); $('giroI').classList.toggle('cero', fr < .04); $('giroI').style.width = (FIJA || IMAGEN ? 0 : fr * 100) + '%';
@@ -877,7 +889,7 @@ if (!IMAGEN) document.documentElement.classList.add('ec');
 if (IMAGEN) { document.documentElement.classList.add('im'); document.title = 'Seguimiento de imagen'; document.querySelector('.brand b').textContent = 'Seguimiento de imagen'; $('proxN').parentElement.style.display = 'none';
   $('actu').firstElementChild.textContent = 'Encuestas al'; $('otro').href = './'; $('otro').textContent = 'Tablero de mando ↗'; }
 archivos().then(() => { mostrar(pant); if (!IMAGEN) { mercado(); cargarBCRA(); } });
-tic(); setInterval(tic, 1000); setInterval(archivos, 60000); if (!IMAGEN) { setInterval(mercado, 60000); setInterval(cargarBCRA, 1800000); }
+tic(); setInterval(tic, 1000); setInterval(archivos, 60000); if (!IMAGEN) { setInterval(mercado, 60000); setInterval(cargarBCRA, 600000); }
 }
 </script>
 </body>

@@ -1,10 +1,10 @@
 {
- "actualizado": "2026-12-10",
+ "actualizado": "2026-12-15",
  "ejemplo": false,
- "ultimo_dato": "Inflación de octubre 2,2 %: sube por segundo mes (BCRA)",
+ "ultimo_dato": "Inflación de noviembre 1,5 %: 0,7 puntos menos que octubre (INDEC)",
  "proximo": {
-  "nombre": "IPC noviembre",
-  "fecha": "2026-12-10T16:00:00"
+  "nombre": "Canasta básica (noviembre)",
+  "fecha": "2026-12-15T16:00:00"
  },
  "bloques": [
   {
@@ -202,12 +202,11 @@
    "items": [
     {
      "n": "Inflación mensual",
-     "v": "2,2 %",
-     "p": "oct. 26",
-     "c": "▼ 0,3 p.p. vs sept.",
+     "v": "1,5 %",
+     "p": "nov. 26",
+     "c": "▼ 0,7 p.p. vs oct.",
      "g": 1,
      "s": [
-      3.1,
       2.8,
       2.7,
       2.9,
@@ -218,18 +217,19 @@
       2.4,
       2.3,
       2.5,
-      2.2
+      2.2,
+      1.5
      ],
-     "nuevo": true
+     "nuevo": true,
+     "px": "ene."
     },
     {
      "n": "Inflación interanual",
-     "v": "33,1 %",
-     "p": "oct. 26",
+     "v": "31,9 %",
+     "p": "nov. 26",
      "c": "▼ 1,2 p.p.",
      "g": 1,
      "s": [
-      41,
       39.5,
       38.2,
       37.4,
@@ -240,8 +240,10 @@
       34.6,
       34.2,
       34.3,
-      33.1
-     ]
+      33.1,
+      31.9
+     ],
+     "px": "ene."
     },
     {
      "n": "Canasta básica total",
@@ -1466,7 +1468,7 @@
  "novedades": [
   {
    "f": "INDEC",
-   "x": "Hoy a las 16 h: inflación de noviembre. Octubre fue 2,2 %, 0,3 puntos más que septiembre"
+   "x": "Inflación de noviembre: 1,5 % mensual y 31,9 % interanual. Octubre había sido 2,2 %"
   },
   {
    "f": "Actividad",
