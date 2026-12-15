@@ -1,0 +1,37 @@
+# Actualiza solo macro.json y series.json desde el BCRA y datos.gob.ar (programa: actualizar/actualizar_macro.py).
+# Si un dato no pasa los controles, queda el anterior y la corrida termina en error: GitHub avisa por mail.
+name: Actualizar datos
+on:
+  schedule:
+    - cron: "5,25,45 19-21 * * 1-5"   # 16:05 a 18:45 (hora argentina), días hábiles: cuando publica el INDEC
+    - cron: "15 11-18,22-23,0-2 * * *" # el resto del día, una vez por hora
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: actualizar-datos
+  cancel-in-progress: false
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Bajar y controlar los datos
+        id: act
+        continue-on-error: true
+        run: python actualizar/actualizar_macro.py .
+      - name: Publicar si hay datos nuevos
+        run: |
+          git config user.name "tablero-de-mando (automático)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add macro.json series.json
+          if git diff --cached --quiet; then echo "sin cambios"; exit 0; fi
+          git commit -m "Datos actualizados solos"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done; exit 1
+      - name: Avisar si algo no cerró
+        if: steps.act.outcome == 'failure'
+        run: exit 1
