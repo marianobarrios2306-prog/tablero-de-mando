@@ -125,7 +125,8 @@
        "nivel"
       ],
       "def": "ia"
-     }
+     },
+     "nuevo_d": "2026-12-15"
     },
     {
      "n": "PBI nominal",
@@ -221,7 +222,8 @@
       1.5
      ],
      "nuevo": true,
-     "px": "ene."
+     "px": "ene.",
+     "nuevo_d": "2026-12-15"
     },
     {
      "n": "Inflación interanual",
@@ -593,7 +595,8 @@
        "u12"
       ],
       "def": "nivel"
-     }
+     },
+     "nuevo_d": "2026-12-15"
     },
     {
      "n": "Presión tributaria",
