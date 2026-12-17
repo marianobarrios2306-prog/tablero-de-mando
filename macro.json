@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-15",
+ "actualizado": "2026-12-16",
  "ejemplo": false,
- "ultimo_dato": "Inflación de noviembre 1,5 %: 0,7 puntos menos que octubre (INDEC)",
+ "ultimo_dato": "Crecimiento del PBI (3.er trim. 26): −1,3 % i.a. · ▼ 1,6 % trim. · fuente oficial",
  "proximo": {
   "nombre": "Canasta básica (noviembre)",
   "fecha": "2026-12-15T16:00:00"
@@ -14,12 +14,11 @@
    "items": [
     {
      "n": "Crecimiento del PBI",
-     "v": "+2,0 % i.a.",
-     "p": "2.º trim. 26",
-     "c": "▼ −0,6 % trimestral s.e.",
+     "v": "−1,3 % i.a.",
+     "p": "3.er trim. 26",
+     "c": "▼ −1,6 % trimestral s.e.",
      "g": -1,
      "s": [
-      -5.1,
       -1.1,
       -2.0,
       2.7,
@@ -28,14 +27,14 @@
       3.2,
       2.2,
       2.4,
-      2.0
+      1.9,
+      -1.3
      ],
      "fuente": "INDEC, Informe de avance del nivel de actividad",
-     "url": "https://www.indec.gob.ar/uploads/informesdeprensa/pib_09_26065D6A3612.pdf",
-     "proximo": "17/12",
-     "nota": "Serie: variación i.a. 1T 24 – 2T 26. Variación trimestral desestacionalizada: −1,8; −0,4; 3,6; 1,9; 0,7; 0,3; 0,3; 1,1; 0,7; −0,6. El EMAE anticipa −1,8 % trimestral en el 3.er trimestre.",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=4.2_OGP_2004_T_17&format=csv",
+     "proximo": null,
+     "nota": "Serie: variación i.a. 2T 24 – 3T 26. Variación trimestral desestacionalizada: −1,6 %.",
      "sl": [
-      "1T 24",
       "2T 24",
       "3T 24",
       "4T 24",
@@ -44,11 +43,12 @@
       "3T 25",
       "4T 25",
       "1T 26",
-      "2T 26"
+      "2T 26",
+      "3T 26"
      ],
      "su": "% i.a.",
-     "px": "17/12",
-     "ch": "▼ 0,6 % trim.",
+     "px": null,
+     "ch": "▼ 1,6 % trim.",
      "ds": {
       "id": "4.2_OGP_2004_T_17",
       "idd": "3.2_OGP_D_2004_T_17",
@@ -65,7 +65,10 @@
        "nivel"
       ],
       "def": "ia"
-     }
+     },
+     "per": "2026-07-01",
+     "nuevo": true,
+     "nuevo_d": "2026-12-16"
     },
     {
      "n": "EMAE",
@@ -130,12 +133,11 @@
     },
     {
      "n": "PBI nominal",
-     "v": "$ 1.127 bill.",
-     "p": "2.º trim. 26",
-     "c": "anualizado · últimos 4 trim.: $ 985,2 bill.",
+     "v": "$ 1.164 bill.",
+     "p": "3.er trim. 26",
+     "c": "anualizado · últimos 4 trim.: $ 1.054,1 bill.",
      "g": 0,
      "s": [
-      431.8,
       559.5,
       637.6,
       708.5,
@@ -144,14 +146,14 @@
       888.0,
       947.8,
       977.7,
-      1127.3
+      1126.4,
+      1164.4
      ],
      "fuente": "INDEC, precios corrientes (cuadro 8); dólar BCRA A 3500",
-     "url": "https://www.indec.gob.ar/ftp/cuadros/economia/sh_oferta_demanda_09_26.xls",
-     "proximo": "17/12",
-     "nota": "Nivel trimestral anualizado. Últimos 4 trimestres: $ 985,2 bill. (≈ USD 703 mil M). Año 2025: $ 850,2 bill. Per cápita (últimos 4 trim.): $ 21,2 M ≈ USD 15.137, con población INDEC 46,47 M. La conversión a dólares es cálculo propio.",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=4.4_OGP_2004_T_17&format=csv",
+     "proximo": null,
+     "nota": "Nivel trimestral anualizado. Últimos 4 trimestres (4T 25 – 3T 26): $ 1.054,1 bill.",
      "sl": [
-      "1T 24",
       "2T 24",
       "3T 24",
       "4T 24",
@@ -160,10 +162,11 @@
       "3T 25",
       "4T 25",
       "1T 26",
-      "2T 26"
+      "2T 26",
+      "3T 26"
      ],
      "su": "bill. $",
-     "px": "17/12",
+     "px": null,
      "ch": "",
      "ds": {
       "id": "4.4_OGP_2004_T_17",
@@ -179,20 +182,27 @@
        "real"
       ],
       "def": "nivel"
-     }
+     },
+     "per": "2026-07-01",
+     "nuevo": true,
+     "nuevo_d": "2026-12-16"
     },
     {
      "n": "PBI per cápita",
-     "v": "USD 15.137",
-     "p": "3T 25 – 2T 26",
-     "c": "$ 21,2 M por habitante · cálculo propio",
+     "v": "USD 15.726",
+     "p": "4T 25 – 3T 26",
+     "c": "$ 22,7 M por habitante · cálculo propio",
      "g": 0,
      "su": "USD",
      "fuente": "INDEC (PBI corriente y proyección de población) y dólar BCRA A 3500",
      "url": "https://www.indec.gob.ar/ftp/cuadros/economia/sh_oferta_demanda_09_26.xls",
-     "px": "17/12",
-     "nota": "No hay dato oficial. PBI de los últimos 4 trimestres sobre población INDEC al 1/7/2026 (46,47 M), al mayorista promedio de cada trimestre. 2025: USD 14.712.",
-     "ch": ""
+     "px": null,
+     "nota": "PBI corriente de los últimos 4 trimestres sobre 46,47 M de habitantes (proyección INDEC 2026), al dólar mayorista promedio del período (BCRA A 3500, 1.442).",
+     "ch": "",
+     "per": "2026-07-01",
+     "nuevo": true,
+     "nuevo_d": "2026-12-16",
+     "proximo": null
     }
    ]
   },
@@ -1227,12 +1237,11 @@
    "items": [
     {
      "n": "Inversión bruta fija",
-     "v": "−11,1 % i.a.",
-     "p": "2.º trim. 26",
-     "c": "▼ −0,8 % trim. · 15,1 % del PBI",
+     "v": "−11,3 % i.a.",
+     "p": "3.er trim. 26",
+     "c": "▼ −4,1 % trimestral s.e.",
      "g": -1,
      "s": [
-      -24.0,
       -29.4,
       -16.8,
       1.9,
@@ -1241,14 +1250,14 @@
       10.2,
       -2.6,
       -12.0,
-      -11.1
+      -11.0,
+      -11.3
      ],
      "fuente": "INDEC, Informe de avance del nivel de actividad",
-     "url": "https://www.indec.gob.ar/uploads/informesdeprensa/pib_09_26065D6A3612.pdf",
-     "proximo": "17/12",
-     "nota": "Seis caídas trimestrales desestacionalizadas seguidas desde el 2T 25. Maquinaria y equipo −15,2 % i.a.; equipo de transporte −22,1 %. Serie: variación i.a. 1T 24 – 2T 26.",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=4.2_DGIT_2004_T_25&format=csv",
+     "proximo": null,
+     "nota": "Serie: variación i.a. 2T 24 – 3T 26. Variación trimestral desestacionalizada: −4,1 %.",
      "sl": [
-      "1T 24",
       "2T 24",
       "3T 24",
       "4T 24",
@@ -1257,11 +1266,12 @@
       "3T 25",
       "4T 25",
       "1T 26",
-      "2T 26"
+      "2T 26",
+      "3T 26"
      ],
      "su": "% i.a.",
-     "px": "17/12",
-     "ch": "▼ 0,8 % trim.",
+     "px": null,
+     "ch": "▼ 4,1 % trim.",
      "ds": {
       "id": "4.2_DGIT_2004_T_25",
       "idd": "3.2_DGI_D_2004_T_19",
@@ -1278,7 +1288,10 @@
        "nivel"
       ],
       "def": "ia"
-     }
+     },
+     "per": "2026-07-01",
+     "nuevo": true,
+     "nuevo_d": "2026-12-16"
     },
     {
      "n": "Crédito privado / PBI",
@@ -1470,6 +1483,26 @@
  ],
  "novedades": [
   {
+   "f": "Actividad",
+   "x": "Crecimiento del PBI de 3.er trim. 26: −1,3 % i.a., ▼ −1,6 % trimestral s.e.",
+   "d": "2026-12-16"
+  },
+  {
+   "f": "Actividad",
+   "x": "PBI nominal de 3.er trim. 26: $ 1.164 bill., anualizado · últimos 4 trim.: $ 1.054,1 bill.",
+   "d": "2026-12-16"
+  },
+  {
+   "f": "Actividad",
+   "x": "PBI per cápita de 4T 25 – 3T 26: USD 15.726, $ 22,7 M por habitante · cálculo propio",
+   "d": "2026-12-16"
+  },
+  {
+   "f": "Inversión",
+   "x": "Inversión bruta fija de 3.er trim. 26: −11,3 % i.a., ▼ −4,1 % trimestral s.e.",
+   "d": "2026-12-16"
+  },
+  {
    "f": "INDEC",
    "x": "Inflación de noviembre: 1,5 % mensual y 31,9 % interanual. Octubre había sido 2,2 %"
   },
@@ -1484,18 +1517,6 @@
   {
    "f": "Fiscal",
    "x": "Superávit primario de octubre: $ 1,93 billones; el gasto cae 7,2 % real"
-  },
-  {
-   "f": "ARCA",
-   "x": "Recaudación de noviembre +31,4 % interanual, por debajo de la inflación"
-  },
-  {
-   "f": "Empleo",
-   "x": "Asalariados privados registrados: 74 mil menos que en diciembre de 2025"
-  },
-  {
-   "f": "BCRA",
-   "x": "Reservas brutas USD 49.167 M al 3/12, USD 997 M menos que un mes antes"
   }
  ]
 }
