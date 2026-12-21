@@ -17,11 +17,11 @@
   "url": "https://datos.gob.ar/dataset/sspm-asalariados-registrados-sector-privado-por-provincia"
  },
  "imagen": {
-  "corte": "Datos al 14 de diciembre",
+  "corte": "Datos al 21 de diciembre",
   "n": 17,
   "kicillof": {
    "pos": 39.1,
-   "neg": 52.6,
+   "neg": 52.5,
    "rango_neg": [
     49,
     59
@@ -30,7 +30,7 @@
   },
   "milei": {
    "pos": 35.2,
-   "neg": 58.2,
+   "neg": 58.0,
    "rango_neg": [
     52,
     63.8
@@ -74,6 +74,11 @@
     "m": 54.1
    },
    {
+    "c": "Proyección Consultores",
+    "k": 52.7,
+    "m": 57.5
+   },
+   {
     "c": "Analogías",
     "k": 52.2,
     "m": 56.7
@@ -92,11 +97,6 @@
     "c": "Giacobbe",
     "k": 54,
     "m": 56.5
-   },
-   {
-    "c": "Proyección Consultores",
-    "k": 55,
-    "m": 56.1
    }
   ],
   "k_menos_rechazo": 12
@@ -666,10 +666,57 @@
       "c": 17
      }
     }
+   },
+   {
+    "semana": "14–20 dic",
+    "corte": "21/12",
+    "k": {
+     "c": 12,
+     "p": [
+      31,
+      45
+     ],
+     "n": [
+      49,
+      59
+     ],
+     "s": [
+      -22,
+      -4
+     ]
+    },
+    "m": {
+     "c": 17,
+     "p": [
+      31,
+      41
+     ],
+     "n": [
+      52,
+      63.8
+     ],
+     "s": [
+      -31,
+      -14
+     ]
+    },
+    "nov": "Rondas nuevas de Equipo Mide (2–11 dic, solo Milei) y Proyección (1–9 dic). No salen filas.",
+    "med": {
+     "k": {
+      "p": 39.1,
+      "n": 52.5,
+      "c": 12
+     },
+     "m": {
+      "p": 35.2,
+      "n": 58.0,
+      "c": 17
+     }
+    }
    }
   ],
   "informe": {
-   "corte": "14/12",
+   "corte": "21/12",
    "paginas": 6,
    "url": "informe/monitor-imagen.pdf"
   }
