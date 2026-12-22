@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-21",
+ "actualizado": "2026-12-22",
  "ejemplo": false,
- "ultimo_dato": "EMAE (oct. 26): −1,8 % i.a. · ▼ 0,0 % mens. · fuente oficial",
+ "ultimo_dato": "Resultado primario (nov. 26): +$ 2,03 bill. · ▼ 5 % i.a. · fuente oficial",
  "proximo": {
   "nombre": "Canasta básica (noviembre)",
   "fecha": "2026-12-15T16:00:00"
@@ -390,11 +390,12 @@
    "items": [
     {
      "n": "Resultado primario",
-     "v": "+$ 1,93 bill.",
-     "p": "oct. 26",
-     "c": "▲ 134 % i.a. · acum. ≈ 1,4 % PBI",
+     "v": "+$ 2,03 bill.",
+     "p": "nov. 26",
+     "c": "▼ 5 % i.a. · acum. ene–nov $ 17,66 bill.",
      "g": 1,
      "s": [
+      -2.876,
       3.126,
       1.411,
       0.93,
@@ -404,13 +405,15 @@
       2.96,
       1.99,
       1.428,
-      1.931
+      1.931,
+      2.025
      ],
      "fuente": "Secretaría de Hacienda",
-     "url": "https://www.argentina.gob.ar/sites/default/files/2026/11/imig_octubre_2026_0.xlsx",
-     "proximo": "mediados de dic.",
-     "nota": "Sector Público Nacional, base caja. Serie ene–oct 2026 en billones. Enero incluye $ 1,04 bill. por venta de hidroeléctricas. Junio fue el único mes en rojo.",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=379.9_SUPERAVIT_017__23_94&format=csv",
+     "proximo": null,
+     "nota": "Sector Público Nacional, base caja, en billones. Acumulado ene–nov: $ 17,66 bill.",
      "sl": [
+      "dic 25",
       "ene 26",
       "feb 26",
       "mar 26",
@@ -420,11 +423,12 @@
       "jul 26",
       "ago 26",
       "sept 26",
-      "oct 26"
+      "oct 26",
+      "nov 26"
      ],
      "su": "bill. $",
-     "px": "~16/12",
-     "ch": "▲ 134 % i.a.",
+     "px": null,
+     "ch": "▼ 5 % i.a.",
      "ds": {
       "id": "379.9_SUPERAVIT_017__23_94",
       "f": "m",
@@ -440,15 +444,19 @@
        "u12"
       ],
       "def": "nivel"
-     }
+     },
+     "per": "2026-11-01",
+     "nuevo": true,
+     "nuevo_d": "2026-12-22"
     },
     {
      "n": "Resultado financiero",
-     "v": "+$ 1,58 bill.",
-     "p": "oct. 26",
-     "c": "▲ intereses $ 0,35 bill. · acum. ≈ 0,4 % PBI",
+     "v": "+$ 0,03 bill.",
+     "p": "nov. 26",
+     "c": "▼ 94 % i.a. · acum. ene–nov $ 4,93 bill.",
      "g": 1,
      "s": [
+      -3.29,
       1.105,
       0.144,
       0.485,
@@ -458,13 +466,15 @@
       0.245,
       0.636,
       0.977,
-      1.579
+      1.579,
+      0.033
      ],
      "fuente": "Secretaría de Hacienda",
-     "url": "https://www.argentina.gob.ar/noticias/en-octubre-el-sector-publico-nacional-volvio-registrar-superavit-financiero-1578627-0",
-     "proximo": "mediados de dic.",
-     "nota": "Acumulado ene–oct $ 4,89 bill. Serie ene–oct 2026 en billones.",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=379.9_RESULTADO_017__18_38&format=csv",
+     "proximo": null,
+     "nota": "Sector Público Nacional, base caja, en billones. Acumulado ene–nov: $ 4,93 bill.",
      "sl": [
+      "dic 25",
       "ene 26",
       "feb 26",
       "mar 26",
@@ -474,11 +484,12 @@
       "jul 26",
       "ago 26",
       "sept 26",
-      "oct 26"
+      "oct 26",
+      "nov 26"
      ],
      "su": "bill. $",
-     "px": "~16/12",
-     "ch": "▲ 205 % i.a.",
+     "px": null,
+     "ch": "▼ 94 % i.a.",
      "ds": {
       "id": "379.9_RESULTADO_017__18_38",
       "f": "m",
@@ -494,31 +505,37 @@
        "u12"
       ],
       "def": "nivel"
-     }
+     },
+     "per": "2026-11-01",
+     "nuevo": true,
+     "nuevo_d": "2026-12-22"
     },
     {
      "n": "Gasto primario",
-     "v": "$ 13,79 bill.",
-     "p": "oct. 26",
-     "c": "▲ 23,6 % i.a. · −7,2 % real",
+     "v": "$ 13,12 bill.",
+     "p": "nov. 26",
+     "c": "▲ 41,5 % i.a. · +7,3 % real",
      "g": 0,
      "s": [
-      11.392,
-      10.382,
+      14.943,
+      11.391,
+      10.379,
       10.911,
-      12.779,
-      12.607,
-      14.858,
-      14.132,
+      12.776,
+      12.606,
+      14.856,
+      14.131,
       13.037,
-      14.457,
-      13.794
+      14.456,
+      13.793,
+      13.124
      ],
      "fuente": "Secretaría de Hacienda; IPC INDEC",
-     "url": "https://www.argentina.gob.ar/sites/default/files/2026/11/imig_octubre_2026_0.xlsx",
-     "proximo": "mediados de dic.",
-     "nota": "La variación real no la informa Economía: se deflacta por el IPC de octubre (+33,1 % i.a.). Acumulado ene–oct +29,4 % nominal.",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=379.9_GTOS_PRIMA017__37_33&format=csv",
+     "proximo": null,
+     "nota": "Variación real: deflactada por el IPC i.a. de noviembre (31,9 %), cálculo propio.",
      "sl": [
+      "dic 25",
       "ene 26",
       "feb 26",
       "mar 26",
@@ -528,11 +545,12 @@
       "jul 26",
       "ago 26",
       "sept 26",
-      "oct 26"
+      "oct 26",
+      "nov 26"
      ],
      "su": "bill. $",
-     "px": "~16/12",
-     "ch": "−7,2 % real",
+     "px": null,
+     "ch": "+7,3 % real",
      "ds": {
       "id": "379.9_GTOS_PRIMA017__37_33",
       "f": "m",
@@ -550,7 +568,10 @@
        "u12"
       ],
       "def": "nivel"
-     }
+     },
+     "per": "2026-11-01",
+     "nuevo": true,
+     "nuevo_d": "2026-12-22"
     },
     {
      "n": "Recaudación (ARCA)",
@@ -787,23 +808,23 @@
    "items": [
     {
      "n": "Reservas brutas",
-     "v": "USD 51.577 M",
-     "p": "17/12 · BCRA",
+     "v": "USD 51.833 M",
+     "p": "18/12 · BCRA",
      "c": "serie diaria BCRA",
      "g": 1,
      "s": [
-      49412.0,
-      47482.0,
-      49125.0,
-      49723.0,
-      50228.0,
-      50603.0,
-      50437.0,
-      49474.0,
-      48819.0,
-      49371.0,
-      49601.0,
-      51577.0
+      48928.0,
+      46092.0,
+      49133.0,
+      50043.0,
+      50169.0,
+      50164.0,
+      49586.0,
+      49741.0,
+      48748.0,
+      48805.0,
+      49688.0,
+      51833.0
      ],
      "sl": [
       "nov 25",
@@ -821,7 +842,7 @@
       "nov 26"
      ],
      "su": "USD M",
-     "per": "2026-12-17"
+     "per": "2026-12-18"
     },
     {
      "n": "Reservas netas",
@@ -1504,6 +1525,21 @@
  ],
  "novedades": [
   {
+   "f": "Fiscal",
+   "x": "Resultado primario de nov. 26: +$ 2,03 bill., ▼ 5 % i.a. · acum. ene–nov $ 17,66 bill.",
+   "d": "2026-12-22"
+  },
+  {
+   "f": "Fiscal",
+   "x": "Resultado financiero de nov. 26: +$ 0,03 bill., ▼ 94 % i.a. · acum. ene–nov $ 4,93 bill.",
+   "d": "2026-12-22"
+  },
+  {
+   "f": "Fiscal",
+   "x": "Gasto primario de nov. 26: $ 13,12 bill., ▲ 41,5 % i.a. · +7,3 % real",
+   "d": "2026-12-22"
+  },
+  {
    "f": "Actividad",
    "x": "EMAE de oct. 26: −1,8 % i.a., ▼ 0,0 % mensual s.e.",
    "d": "2026-12-21"
@@ -1527,21 +1563,6 @@
    "f": "Precios",
    "x": "Canasta básica total de nov. 26: $ 549.233, ▲ 0,4 % mensual · 35,0 % i.a.",
    "d": "2026-12-18"
-  },
-  {
-   "f": "Precios",
-   "x": "Salario real de oct. 26: 0,0 % i.a., registrados −1,4 % i.a. · −0,1 % en el mes",
-   "d": "2026-12-18"
-  },
-  {
-   "f": "Empleo",
-   "x": "Empleo privado registrado de sept. 26: 6,09 M, ▼ 86 mil desde dic. 25 · −2,1 % i.a.",
-   "d": "2026-12-18"
-  },
-  {
-   "f": "Actividad",
-   "x": "Crecimiento del PBI de 3.er trim. 26: −1,3 % i.a., ▼ −1,6 % trimestral s.e.",
-   "d": "2026-12-16"
   }
  ]
 }
