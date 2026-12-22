@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-18",
+ "actualizado": "2026-12-21",
  "ejemplo": false,
- "ultimo_dato": "Canasta básica total (nov. 26): $ 549.233 · ▲ 0,4 % mens. · fuente oficial",
+ "ultimo_dato": "EMAE (oct. 26): −1,8 % i.a. · ▼ 0,0 % mens. · fuente oficial",
  "proximo": {
   "nombre": "Canasta básica (noviembre)",
   "fecha": "2026-12-15T16:00:00"
@@ -72,30 +72,29 @@
     },
     {
      "n": "EMAE",
-     "v": "−1,2 % i.a.",
-     "p": "sept. 26",
-     "c": "▲ +1,1 % mensual s.e. · 3.er trim. −1,8 %",
-     "g": 0,
+     "v": "−1,8 % i.a.",
+     "p": "oct. 26",
+     "c": "▼ 0,0 % mensual s.e.",
+     "g": -1,
      "s": [
-      3.2,
       -0.1,
       3.5,
       2.0,
       -1.5,
-      6.4,
+      6.5,
       2.1,
       0.7,
       3.1,
+      -1.3,
       -1.5,
-      -1.6,
-      -1.2
+      -1.1,
+      -1.8
      ],
      "fuente": "INDEC, Estimador mensual de actividad económica",
-     "url": "https://www.indec.gob.ar/uploads/informesdeprensa/emae_11_26C3D902DB86.pdf",
-     "proximo": "21/12",
-     "nota": "Serie: variación i.a. oct. 25 – sept. 26. Tendencia-ciclo 0,0 %. Acumulado ene–sept +1,0 %. El −1,8 % del 3.er trimestre es el promedio trimestral desestacionalizado del EMAE (cálculo propio), no el PBI.",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=143.3_NO_PR_2004_A_21&format=csv",
+     "proximo": null,
+     "nota": "Serie: variación i.a. nov 25 – oct 26. Variación mensual desestacionalizada: 0,0 %.",
      "sl": [
-      "oct 25",
       "nov 25",
       "dic 25",
       "ene 26",
@@ -106,11 +105,12 @@
       "jun 26",
       "jul 26",
       "ago 26",
-      "sept 26"
+      "sept 26",
+      "oct 26"
      ],
      "su": "% i.a.",
-     "px": "21/12",
-     "ch": "▲ 1,1 % mens.",
+     "px": null,
+     "ch": "▼ 0,0 % mens.",
      "ds": {
       "id": "143.3_NO_PR_2004_A_21",
       "idd": "143.3_NO_PR_2004_A_31",
@@ -129,7 +129,8 @@
       "def": "ia"
      },
      "nuevo": true,
-     "nuevo_d": "2026-12-15"
+     "nuevo_d": "2026-12-21",
+     "per": "2026-10-01"
     },
     {
      "n": "PBI nominal",
@@ -786,23 +787,23 @@
    "items": [
     {
      "n": "Reservas brutas",
-     "v": "USD 50.251 M",
-     "p": "16/12 · BCRA",
+     "v": "USD 51.577 M",
+     "p": "17/12 · BCRA",
      "c": "serie diaria BCRA",
      "g": 1,
      "s": [
-      48845.0,
-      48288.0,
-      49323.0,
-      50244.0,
-      50208.0,
-      48565.0,
-      49336.0,
-      49553.0,
-      48733.0,
-      49167.0,
-      49734.0,
-      50251.0
+      49412.0,
+      47482.0,
+      49125.0,
+      49723.0,
+      50228.0,
+      50603.0,
+      50437.0,
+      49474.0,
+      48819.0,
+      49371.0,
+      49601.0,
+      51577.0
      ],
      "sl": [
       "nov 25",
@@ -820,7 +821,7 @@
       "nov 26"
      ],
      "su": "USD M",
-     "per": "2026-12-16"
+     "per": "2026-12-17"
     },
     {
      "n": "Reservas netas",
@@ -950,31 +951,31 @@
    "items": [
     {
      "n": "Desempleo",
-     "v": "7,9 %",
-     "p": "2.º trim. 26",
-     "c": "▲ 0,3 p.p. i.a. (no significativo)",
+     "v": "8,3 %",
+     "p": "3.er trim. 26",
+     "c": "▲ 1,7 p.p. i.a.",
      "g": -1,
      "s": [
-      7.6,
       6.6,
       7.5,
       7.8,
-      7.9
+      7.9,
+      8.3
      ],
      "fuente": "INDEC, EPH",
-     "url": "https://www.indec.gob.ar/uploads/informesdeprensa/mercado_trabajo_eph_2trim26433FCBC5A8.pdf",
-     "proximo": "18/12",
-     "nota": "Actividad 48,9 %, empleo 45,0 %. Serie 2T 25 – 2T 26.",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=45.2_ECTDT_0_T_33&format=csv",
+     "proximo": null,
+     "nota": "Actividad 48,6 %, empleo 44,6 %. Serie 3T 25 – 3T 26.",
      "sl": [
-      "2T 25",
       "3T 25",
       "4T 25",
       "1T 26",
-      "2T 26"
+      "2T 26",
+      "3T 26"
      ],
      "su": "%",
-     "px": "18/12",
-     "ch": "▲ 0,3 p.p.",
+     "px": null,
+     "ch": "▲ 1,7 p.p.",
      "ds": {
       "id": "45.2_ECTDT_0_T_33",
       "f": "q",
@@ -988,18 +989,20 @@
        "dper"
       ],
       "def": "nivel"
-     }
+     },
+     "per": "2026-07-01",
+     "nuevo": true,
+     "nuevo_d": "2026-12-21"
     },
     {
      "n": "Tasa de actividad",
-     "v": "48,9 %",
-     "p": "2.º trim. 26",
+     "v": "48,6 %",
+     "p": "3.er trim. 26",
      "c": "población económicamente activa",
      "g": 0,
      "fuente": "INDEC, EPH",
-     "url": "https://www.indec.gob.ar/uploads/informesdeprensa/mercado_trabajo_eph_2trim26433FCBC5A8.pdf",
-     "px": "18/12",
-     "nota": "31 aglomerados urbanos.",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=43.2_ECTAT_0_T_33&format=csv",
+     "px": null,
      "ch": "",
      "ds": {
       "id": "43.2_ECTAT_0_T_33",
@@ -1014,18 +1017,21 @@
        "dper"
       ],
       "def": "nivel"
-     }
+     },
+     "per": "2026-07-01",
+     "nuevo": true,
+     "nuevo_d": "2026-12-21",
+     "proximo": null
     },
     {
      "n": "Tasa de empleo",
-     "v": "45,0 %",
-     "p": "2.º trim. 26",
+     "v": "44,6 %",
+     "p": "3.er trim. 26",
      "c": "ocupados sobre población total",
      "g": 0,
      "fuente": "INDEC, EPH",
-     "url": "https://www.indec.gob.ar/uploads/informesdeprensa/mercado_trabajo_eph_2trim26433FCBC5A8.pdf",
-     "px": "18/12",
-     "nota": "31 aglomerados urbanos.",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=44.2_ECTET_0_T_30&format=csv",
+     "px": null,
      "ch": "",
      "ds": {
       "id": "44.2_ECTET_0_T_30",
@@ -1040,7 +1046,11 @@
        "dper"
       ],
       "def": "nivel"
-     }
+     },
+     "per": "2026-07-01",
+     "nuevo": true,
+     "nuevo_d": "2026-12-21",
+     "proximo": null
     },
     {
      "n": "Empleo privado registrado",
@@ -1494,6 +1504,26 @@
  ],
  "novedades": [
   {
+   "f": "Actividad",
+   "x": "EMAE de oct. 26: −1,8 % i.a., ▼ 0,0 % mensual s.e.",
+   "d": "2026-12-21"
+  },
+  {
+   "f": "Empleo",
+   "x": "Desempleo de 3.er trim. 26: 8,3 %, ▲ 1,7 p.p. i.a.",
+   "d": "2026-12-21"
+  },
+  {
+   "f": "Empleo",
+   "x": "Tasa de actividad de 3.er trim. 26: 48,6 %, población económicamente activa",
+   "d": "2026-12-21"
+  },
+  {
+   "f": "Empleo",
+   "x": "Tasa de empleo de 3.er trim. 26: 44,6 %, ocupados sobre población total",
+   "d": "2026-12-21"
+  },
+  {
    "f": "Precios",
    "x": "Canasta básica total de nov. 26: $ 549.233, ▲ 0,4 % mensual · 35,0 % i.a.",
    "d": "2026-12-18"
@@ -1512,25 +1542,6 @@
    "f": "Actividad",
    "x": "Crecimiento del PBI de 3.er trim. 26: −1,3 % i.a., ▼ −1,6 % trimestral s.e.",
    "d": "2026-12-16"
-  },
-  {
-   "f": "Actividad",
-   "x": "PBI nominal de 3.er trim. 26: $ 1.164 bill., anualizado · últimos 4 trim.: $ 1.054,1 bill.",
-   "d": "2026-12-16"
-  },
-  {
-   "f": "Actividad",
-   "x": "PBI per cápita de 4T 25 – 3T 26: USD 15.726, $ 22,7 M por habitante · cálculo propio",
-   "d": "2026-12-16"
-  },
-  {
-   "f": "Inversión",
-   "x": "Inversión bruta fija de 3.er trim. 26: −11,3 % i.a., ▼ −4,1 % trimestral s.e.",
-   "d": "2026-12-16"
-  },
-  {
-   "f": "INDEC",
-   "x": "Inflación de noviembre: 1,5 % mensual y 31,9 % interanual. Octubre había sido 2,2 %"
   }
  ]
 }
