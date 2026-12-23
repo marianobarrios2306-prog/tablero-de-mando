@@ -232,9 +232,7 @@
       2.2,
       1.5
      ],
-     "px": "ene.",
-     "nuevo": true,
-     "nuevo_d": "2026-12-15"
+     "px": "ene."
     },
     {
      "n": "Inflación interanual",
@@ -632,9 +630,7 @@
        "u12"
       ],
       "def": "nivel"
-     },
-     "nuevo": true,
-     "nuevo_d": "2026-12-15"
+     }
     },
     {
      "n": "Presión tributaria",
