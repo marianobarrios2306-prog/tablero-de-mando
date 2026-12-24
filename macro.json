@@ -66,9 +66,7 @@
       ],
       "def": "ia"
      },
-     "per": "2026-07-01",
-     "nuevo": true,
-     "nuevo_d": "2026-12-16"
+     "per": "2026-07-01"
     },
     {
      "n": "EMAE",
@@ -184,9 +182,7 @@
       ],
       "def": "nivel"
      },
-     "per": "2026-07-01",
-     "nuevo": true,
-     "nuevo_d": "2026-12-16"
+     "per": "2026-07-01"
     },
     {
      "n": "PBI per cápita",
@@ -201,8 +197,6 @@
      "nota": "PBI corriente de los últimos 4 trimestres sobre 46,47 M de habitantes (proyección INDEC 2026), al dólar mayorista promedio del período (BCRA A 3500, 1.442).",
      "ch": "",
      "per": "2026-07-01",
-     "nuevo": true,
-     "nuevo_d": "2026-12-16",
      "proximo": null
     }
    ]
@@ -1327,9 +1321,7 @@
       ],
       "def": "ia"
      },
-     "per": "2026-07-01",
-     "nuevo": true,
-     "nuevo_d": "2026-12-16"
+     "per": "2026-07-01"
     },
     {
      "n": "Crédito privado / PBI",
