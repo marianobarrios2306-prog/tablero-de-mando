@@ -308,9 +308,7 @@
       ],
       "def": "nivel"
      },
-     "per": "2026-11-01",
-     "nuevo": true,
-     "nuevo_d": "2026-12-18"
+     "per": "2026-11-01"
     },
     {
      "n": "Salario real",
@@ -369,9 +367,7 @@
       "def": "iar",
       "fuente": "INDEC, Índice de salarios (total), deflactado por IPC"
      },
-     "per": "2026-10-01",
-     "nuevo": true,
-     "nuevo_d": "2026-12-18"
+     "per": "2026-10-01"
     }
    ]
   },
@@ -1122,8 +1118,6 @@
       "def": "desest"
      },
      "per": "2026-09-01",
-     "nuevo": true,
-     "nuevo_d": "2026-12-18",
      "px": null,
      "proximo": null
     },
