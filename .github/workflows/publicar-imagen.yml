@@ -1,0 +1,43 @@
+# Publica lo que sube la tarea de los lunes (rama claude/imagen-*): controla y pasa a main solo los datos de imagen y el PDF.
+name: Publicar el corte de imagen
+on:
+  push:
+    branches: ["claude/imagen-*"]
+permissions:
+  contents: write
+concurrency:
+  group: publicar-imagen
+  cancel-in-progress: false
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      RAMA: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Controlar y publicar
+        run: |
+          cp seguimientos.json /tmp/antes.json
+          git checkout "origin/$RAMA" -- seguimientos.json informe/monitor-imagen.pdf
+          python3 - <<'EOF'
+          import json
+          a, b = (json.load(open(f, encoding="utf-8")) for f in ("/tmp/antes.json", "seguimientos.json"))
+          mal = [k for k in a.keys() | b.keys() if k not in ("imagen", "seguimiento") and a.get(k) != b.get(k)]
+          assert not mal, f"cambió algo que no es de imagen: {mal}"
+          A, B = ([s["corte"] for s in x["seguimiento"]["semanas"]] for x in (a, b))
+          assert B[:len(A)] == A, "se perdieron semanas del registro"
+          assert all(s["med"] for s in b["seguimiento"]["semanas"]), "hay un corte sin mediana"
+          assert open("informe/monitor-imagen.pdf", "rb").read(4) == b"%PDF"
+          EOF
+          python3 actualizar/vigia_imagen.py
+          git config user.name "tablero-de-mando (automático)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --cached --quiet; then echo "sin cambios"; else
+            git commit -qm "Tablero de imagen: corte de la semana (automático)"
+            ok=; for i in 1 2 3; do git pull --rebase -q && git push -q && ok=1 && break; sleep 5; done; test -n "$ok"
+          fi
+          git push -q origin --delete "$RAMA"
