@@ -17,20 +17,20 @@
   "url": "https://datos.gob.ar/dataset/sspm-asalariados-registrados-sector-privado-por-provincia"
  },
  "imagen": {
-  "corte": "Datos al 21 de diciembre",
+  "corte": "Datos al 28 de diciembre",
   "n": 17,
   "kicillof": {
-   "pos": 39.1,
-   "neg": 52.5,
+   "pos": 38.6,
+   "neg": 52.2,
    "rango_neg": [
     49,
     59
    ],
-   "n": 12
+   "n": 13
   },
   "milei": {
    "pos": 35.2,
-   "neg": 58.0,
+   "neg": 57.7,
    "rango_neg": [
     52,
     63.8
@@ -69,6 +69,11 @@
     "m": 58.7
    },
    {
+    "c": "Zentrix",
+    "k": 50.4,
+    "m": 55.3
+   },
+   {
     "c": "Management & Fit",
     "k": 49.2,
     "m": 54.1
@@ -84,11 +89,6 @@
     "m": 56.7
    },
    {
-    "c": "Zentrix",
-    "k": 54,
-    "m": 58
-   },
-   {
     "c": "D'Alessio IROL–Berensztein",
     "k": 59,
     "m": 62
@@ -97,9 +97,14 @@
     "c": "Giacobbe",
     "k": 54,
     "m": 56.5
+   },
+   {
+    "c": "UdeSA (ESPOP)",
+    "k": 59,
+    "m": 60
    }
   ],
-  "k_menos_rechazo": 12
+  "k_menos_rechazo": 13
  },
  "seguimiento": {
   "semanas": [
@@ -713,11 +718,58 @@
       "c": 17
      }
     }
+   },
+   {
+    "semana": "21–27 dic",
+    "corte": "28/12",
+    "k": {
+     "c": 13,
+     "p": [
+      31,
+      45
+     ],
+     "n": [
+      49,
+      59
+     ],
+     "s": [
+      -26,
+      -4
+     ]
+    },
+    "m": {
+     "c": 17,
+     "p": [
+      31,
+      41
+     ],
+     "n": [
+      52,
+      63.8
+     ],
+     "s": [
+      -28.8,
+      -14
+     ]
+    },
+    "nov": "Rondas nuevas de UdeSA (3–10 dic, ahora con Kicillof) y Zentrix (24 nov–1 dic). No salen filas.",
+    "med": {
+     "k": {
+      "p": 38.6,
+      "n": 52.2,
+      "c": 13
+     },
+     "m": {
+      "p": 35.2,
+      "n": 57.7,
+      "c": 17
+     }
+    }
    }
   ],
   "informe": {
-   "corte": "21/12",
-   "paginas": 6,
+   "corte": "28/12",
+   "paginas": 7,
    "url": "informe/monitor-imagen.pdf"
   }
  },
