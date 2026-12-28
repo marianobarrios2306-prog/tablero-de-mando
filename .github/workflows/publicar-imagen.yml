@@ -34,6 +34,13 @@ jobs:
           assert open("informe/monitor-imagen.pdf", "rb").read(4) == b"%PDF"
           EOF
           python3 actualizar/vigia_imagen.py
+          # achica el PDF (en la nube sale de 4 MB); si no se puede, queda como vino
+          pip install -q pymupdf && python3 -c "
+          import pymupdf
+          f = 'informe/monitor-imagen.pdf'
+          b = pymupdf.open(f).tobytes(garbage=4, deflate=True, deflate_images=True, deflate_fonts=True)
+          open(f, 'wb').write(b)" || echo "PDF sin comprimir"
+          git add informe/monitor-imagen.pdf
           git config user.name "tablero-de-mando (automático)"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git diff --cached --quiet; then echo "sin cambios"; else
