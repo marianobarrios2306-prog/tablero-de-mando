@@ -1,0 +1,16 @@
+# Alarma: si un lunes el tablero de imagen no tiene el corte de la semana, la corrida termina en error y GitHub avisa por mail.
+name: Alarma del tablero de imagen
+on:
+  schedule:
+    - cron: "10 17 * * 1"  # lunes 14:10 de Argentina (GitHub puede atrasarla unas horas)
+    - cron: "10 12 * * 2"  # martes 9:10: insiste si sigue atrasado
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  controlar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 actualizar/vigia_imagen.py
