@@ -126,8 +126,6 @@
       ],
       "def": "ia"
      },
-     "nuevo": true,
-     "nuevo_d": "2026-12-21",
      "per": "2026-10-01"
     },
     {
@@ -997,9 +995,7 @@
       ],
       "def": "nivel"
      },
-     "per": "2026-07-01",
-     "nuevo": true,
-     "nuevo_d": "2026-12-21"
+     "per": "2026-07-01"
     },
     {
      "n": "Tasa de actividad",
@@ -1026,8 +1022,6 @@
       "def": "nivel"
      },
      "per": "2026-07-01",
-     "nuevo": true,
-     "nuevo_d": "2026-12-21",
      "proximo": null
     },
     {
@@ -1055,8 +1049,6 @@
       "def": "nivel"
      },
      "per": "2026-07-01",
-     "nuevo": true,
-     "nuevo_d": "2026-12-21",
      "proximo": null
     },
     {
